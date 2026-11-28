@@ -1,5 +1,5 @@
 /* 유통기한 알람 - 오프라인에서도 앱 화면이 열리도록 캐시 */
-const CACHE = 'expiry-alarm-v4';
+const CACHE = 'expiry-alarm-v5';
 const ASSETS = [
   './',
   './index.html',

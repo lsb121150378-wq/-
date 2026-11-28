@@ -826,6 +826,7 @@
           acc = 0;
           for (var b = 255; b >= 0; b--) { acc += hist[b]; if (acc > cut) { hi = b; break; } }
           var span = Math.max(1, hi - lo);
+          if (span < 48) { lo = 0; hi = 255; span = 255; }   // 글자가 화면의 극히 일부일 때(흰 바탕 라벨) 과보정으로 사진이 검게 뭉개지는 것 방지
           for (var j = 0; j < px.length; j += 4) {
             var v = (px[j] - lo) * 255 / span;
             v = Math.max(0, Math.min(255, (v - 128) * 1.06 + 128));   // 과한 대비 확대는 얇은 한글 획을 끊는다
@@ -1087,7 +1088,8 @@
     if (scored.length && !scored[0].labeled) {
       var top0 = scored[0];
       for (var q = 0; q < kept.length; q++) {
-        if (kept[q].idx !== top0.idx + 1) continue;
+        // 바로 다음 줄이거나, 사이에 1글자 잡음(로고·조각)만 끼어 있는 정도까지 합친다
+        if (kept[q].idx <= top0.idx || kept[q].idx > top0.idx + 2) continue;
         var nx = kept[q];
         if (nx.labeled || /\d/.test(nx.text)) break;
         if ((nx.text.match(/[가-힣]/g) || []).length < 2) break;
