@@ -797,6 +797,23 @@
 
   // 사진 → 그레이스케일 + 대비 확대 + 적당한 크기
   // 작은 한글(껑/폴 등)이 뭉개지지 않도록 해상도를 넉넉히 남기고, 대비 확대는 약하게
+  function otsuThreshold(hist, total) {
+    var sum = 0, i;
+    for (i = 0; i < 256; i++) sum += i * hist[i];
+    var sumB = 0, wB = 0, best = -1, t = 128;
+    for (i = 0; i < 256; i++) {
+      wB += hist[i];
+      if (!wB) continue;
+      var wF = total - wB;
+      if (!wF) break;
+      sumB += i * hist[i];
+      var mB = sumB / wB, mF = (sum - sumB) / wF;
+      var between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > best) { best = between; t = i; }
+    }
+    return t;
+  }
+
   function preprocess(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
@@ -821,12 +838,14 @@
             px[i] = px[i + 1] = px[i + 2] = g;
             hist[g]++;
           }
-          var total = cw * ch, cut = total * 0.02, acc = 0, lo = 0, hi = 255;
-          for (var a = 0; a < 256; a++) { acc += hist[a]; if (acc > cut) { lo = a; break; } }
-          acc = 0;
-          for (var b = 255; b >= 0; b--) { acc += hist[b]; if (acc > cut) { hi = b; break; } }
+          // Otsu 임계값으로 글자와 바탕을 나눠 밝기 범위를 정한다.
+          //   퍼센타일 방식은 글자가 화면의 극히 일부일 때(흰 바탕 라벨) 임계값이 바탕쪽으로 쏠려
+          //   사진이 통째로 검게 뭉개지고 글자를 하나도 못 읽는 일이 있었다.
+          var total = cw * ch;
+          var t = otsuThreshold(hist, total);
+          var lo = Math.max(0, t - 80), hi = Math.min(255, t + 80);
+          if (hi - lo < 96) lo = Math.max(0, hi - 96);
           var span = Math.max(1, hi - lo);
-          if (span < 48) { lo = 0; hi = 255; span = 255; }   // 글자가 화면의 극히 일부일 때(흰 바탕 라벨) 과보정으로 사진이 검게 뭉개지는 것 방지
           for (var j = 0; j < px.length; j += 4) {
             var v = (px[j] - lo) * 255 / span;
             v = Math.max(0, Math.min(255, (v - 128) * 1.06 + 128));   // 과한 대비 확대는 얇은 한글 획을 끊는다
@@ -1065,6 +1084,7 @@
         continue;
       }
       if (NAME_LABEL_RE.test(line)) continue;                    // 안내 문구·날짜 라벨·포장재질
+      if (/[ㄱ-ㅎㅏ-ㅣ]/.test(line)) continue;                     // 낱자로 깨진 줄은 상품명이 아니다
       if (letterCount(line) < 2) continue;                       // 1글자 이하·기호만 노이즈
       var digits = (line.match(/\d/g) || []).length;
       if (digits > letterCount(line) * 2 || digits === line.length) continue;
@@ -1092,7 +1112,11 @@
         if (kept[q].idx <= top0.idx || kept[q].idx > top0.idx + 2) continue;
         var nx = kept[q];
         if (nx.labeled || /\d/.test(nx.text)) break;
+        if (/[ㄱ-ㅎㅏ-ㅣ]/.test(nx.text)) break;                 // 깨진 줄은 합치지 않는다
         if ((nx.text.match(/[가-힣]/g) || []).length < 2) break;
+        var nxHangul = (nx.text.match(/[가-힣]/g) || []).length;
+        var nxLetters = nxHangul + (nx.text.match(/[A-Za-z]/g) || []).length;
+        if (nxLetters && nxHangul / nxLetters < 0.7) break;      // 영문·숫자 조각이 섞인 줄은 합치지 않는다
         if (nx.text.length > 14 || (top0.text + ' ' + nx.text).length > 30) break;
         var merged = top0.text + ' ' + nx.text;
         if (scored.some(function (c) { return c.text === merged; })) break;
