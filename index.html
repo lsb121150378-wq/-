@@ -142,6 +142,7 @@
   }
   .chip.on{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
   .chip small{font-weight:700;opacity:.75;margin-left:3px}
+  .chip.plain{border-style:dashed;border-color:#cfe0d8;color:#3d4f48;background:#fbfdfc}
   details.raw{margin-top:9px;font-size:12px;color:var(--sub)}
   details.raw summary{cursor:pointer;font-weight:700}
   details.raw pre{
@@ -315,6 +316,7 @@
       <input type="text" id="nameInput" placeholder="예) 서울우유 1L" autocomplete="off" enterkeyhint="next">
     </div>
     <div class="chips name-chips" id="nameChips"></div>
+    <div class="chips name-chips recent-chips" id="recentChips"></div>
 
     <div class="field">
       <label for="expiry">유통기한</label>
@@ -373,6 +375,8 @@
 
   var STORE_KEY = 'expiryAlarm.items.v1';
   var PREF_KEY = 'expiryAlarm.prefs.v1';
+  var RECENT_KEY = 'expiryAlarm.names.v1';
+  var RECENT_MAX = 12;
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var items = [];
   var filter = 'all';
@@ -694,11 +698,13 @@
     };
     items.push(item);
     save();
+    pushRecent(item.name);
 
     prefs.days = days; prefs.time = time; savePrefs();
 
     $('nameInput').value = ''; $('memo').value = ''; $('expiry').value = '';
     clearPhoto(false);
+    renderRecentChips();
     render();
 
     var d = dday(expiry);
@@ -790,16 +796,17 @@
   }
 
   // 사진 → 그레이스케일 + 대비 확대 + 적당한 크기
+  // 작은 한글(껑/폴 등)이 뭉개지지 않도록 해상도를 넉넉히 남기고, 대비 확대는 약하게
   function preprocess(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function () {
         try {
-          var MAX = 1600;
+          var MAX = 2200;
           var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-          var scale = Math.min(2, MAX / Math.max(w, h));
-          if (Math.max(w, h) < 900) scale = Math.min(3, 900 / Math.max(w, h));
+          var scale = Math.min(2.5, MAX / Math.max(w, h));
+          if (Math.max(w, h) < 900) scale = Math.min(4, 1200 / Math.max(w, h));
           var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
           var c = document.createElement('canvas');
           c.width = cw; c.height = ch;
@@ -821,12 +828,13 @@
           var span = Math.max(1, hi - lo);
           for (var j = 0; j < px.length; j += 4) {
             var v = (px[j] - lo) * 255 / span;
-            v = Math.max(0, Math.min(255, (v - 128) * 1.18 + 128));
+            v = Math.max(0, Math.min(255, (v - 128) * 1.06 + 128));   // 과한 대비 확대는 얇은 한글 획을 끊는다
             px[j] = px[j + 1] = px[j + 2] = v;
           }
           ctx.putImageData(data, 0, 0);
           URL.revokeObjectURL(url);
-          resolve(c.toDataURL('image/jpeg', 0.92));
+          // 압축 손실이 작은 고품질로 넘긴다(작은 글씨 보존)
+          resolve(c.toDataURL('image/jpeg', 0.95));
         } catch (e) { URL.revokeObjectURL(url); reject(e); }
       };
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('사진을 열지 못했어요. 다른 사진으로 다시 해보세요.')); };
@@ -896,6 +904,8 @@
     var today = todayStart();
     while ((m4 = re4.exec(text))) {
       if (!atBoundary(m4.index, m4.index + m4[0].length)) continue;
+      // 내용량·무게 표기(1.2kg, 0.5L)는 날짜가 아니다
+      if (/^\s?(?:kg|g|ml|mg|l|cm|mm|oz|%|\u2103|\u00b0)/i.test(text.slice(m4.index + m4[0].length, m4.index + m4[0].length + 4))) continue;
       var mo = Number(m4[1]), dy = Number(m4[2]);
       var y = today.getFullYear();
       if (!validDate(y, mo, dy)) continue;
@@ -916,8 +926,10 @@
   }
 
   /* ---------- 상품명 자동 추출 ---------- */
-  // 라벨에 흔히 찍히는 안내 문구 (상품명이 아님)
-  var NAME_LABEL_RE = /(유통\s*기한|소비\s*기한|유효\s*기간|제조\s*일자|제조\s*년\s*월\s*일|보관\s*방법|보관\s*조건|냉장\s*보관|냉동\s*보관|실온\s*보관|원재료\s*명?|내용량|영양\s*정보|바코드|제조원|판매원|소비자\s*상담|고객\s*상담|반품|교환|섭취\s*방법|조리\s*방법|개봉\s*후|까지|품질\s*유지|수입자|원산지|알레르기|주의\s*사항|www\.|https?:|@)/i;
+  // 라벨에 흔히 찍히는 안내 문구 (상품명이 아님) — 날짜·보관·영양·원재료·포장재질·고객센터 안내
+  var NAME_LABEL_RE = /(유통\s*기한|소비\s*기한|유효\s*기간|제조\s*일자|제조\s*년\s*월\s*일|보관\s*방법|보관\s*조건|냉장\s*보관|냉동\s*보관|실온\s*보관|상온\s*보관|원재료\s*명?|내용량|영양\s*정보|바코드|제조원|판매원|소비자\s*상담|고객\s*(?:상담|센터)|반품|교환|섭취\s*방법|조리\s*방법|개봉\s*후|까지|품질\s*유지|수입자|수입원|원산지|알레르기|주의\s*사항|www\.|https?:|@|[폴플]리\s*(?:프로필렌|에틸렌|스티렌|염화)|프로필렌|에틸렌|스티렌|테레프탈레이트|알루미늄|스테인리스|플라스틱|뚜[껑펌벅]|용기|내포장|외포장|포장\s*재질|재질|비닐류|종이팩|페트|분리\s*배출|재활용|부정\s*불량|품목\s*보고\s*번호|유통\s*전문|소재지|전화\s*번호|\b(?:TEL|FAX|E-?MAIL)\b|기타\s*가공품|즉석\s*섭취|나트륨|탄수화물|단백질|콜레스테롤|포화\s*지방|트랜스\s*지방|직사광선|서늘한|1일\s*영양|고형분)/i;
+  // 상품명 라벨과 다음 항목 라벨을 가르는 기준
+  var FIELD_CUT_RE = /(유통\s*기한|소비\s*기한|유효\s*기간|제조\s*일자|내용량|원재료\s*명?|보관\s*방법|포장\s*재질|제조원|제조업소|수입원|판매원|품목\s*보고\s*번호|영양\s*정보|반품\s*[/·,]?\s*교환|고객\s*(?:상담|센터))/;
   // 단위만 있는 줄 (예: 1L, 500ml) — 앞의 상품명에 붙인다
   var UNIT_RE = /^\d+(?:[.,]\d+)?\s?(?:l|ml|g|kg|mg|oz|ea|개입|개|매|팩|병|캔|봉|컵|입)$/i;
 
@@ -942,16 +954,47 @@
     return false;
   }
 
-  function nameScore(line, idx) {
+  // 깨진 조각 줄 감점 (예: "이 a io8 aus")
+  function noisePenalty(line) {
+    var hangul = (line.match(/[가-힣]/g) || []).length;
+    var latin = (line.match(/[A-Za-z]/g) || []).length;
+    var digits = (line.match(/\d/g) || []).length;
+    var jamo = (line.match(/[ㄱ-ㅎㅏ-ㅣ]/g) || []).length;
+    var letters = hangul + latin + digits;
+    if (!letters) return -40;
+    var hr = hangul / letters;
+    var tokens = line.split(/\s+/).filter(function (t) { return t; });
+    var short = tokens.filter(function (t) {
+      return t.replace(/[^0-9A-Za-z가-힣]/g, '').length <= 2;
+    }).length;
+    var punct = (line.match(/[^0-9A-Za-z가-힣\s]/g) || []).length;
+    var p = 0;
+    if (jamo > 0) p -= Math.min(jamo * 6, 24);                       // 낱자로 깨진 한글
+    if (hr < 0.5 && tokens.length >= 3 && short >= Math.ceil(tokens.length / 2)) p -= 22;
+    if (hr === 0 && tokens.length >= 2) p -= 12;
+    if (hangul < 2 && hr < 0.34) p -= 20;                            // 영문·숫자 조각 위주 줄
+    if (punct > line.length * 0.34) p -= 20;                         // 기호가 절반 가까이
+    return p;
+  }
+
+  function nameScore(line, idx, meta) {
+    meta = meta || {};
     var hangul = (line.match(/[가-힣]/g) || []).length;
     var latin = (line.match(/[A-Za-z]/g) || []).length;
     var digits = (line.match(/\d/g) || []).length;
     var s = Math.min(hangul, 12) * 3 + Math.min(latin, 10) * 1.5;
-    if (idx === 0) s += 12; else if (idx === 1) s += 8; else if (idx === 2) s += 4;
+    if (meta.labeled) s += 100;                                 // 제품명: / 품명: / 상품명: 라벨은 최우선
+    if (idx === 0) s += 10; else if (idx === 1) s += 6; else if (idx === 2) s += 3;
     var len = line.length;
     if (len >= 3 && len <= 20) s += 10; else if (len > 20) s -= Math.min(len - 20, 12);
     if (digits > hangul + latin) s -= 12;                       // 숫자가 더 많은 줄은 후편
     if (/^[A-Z0-9\s.,가-힣\-]+$/.test(line) && !/[가-힣]/.test(line) && len > 12) s -= 6;
+    if (meta.hRatio >= 1.6) s += 18;                            // 사진에서 큰 글씨 = 상품명일 확률 높음
+    else if (meta.hRatio >= 1.2) s += 10;
+    if (typeof meta.conf === 'number') {
+      if (meta.conf < 40) s -= 15; else if (meta.conf >= 80) s += 6;
+    }
+    s += noisePenalty(line);
     return s;
   }
 
@@ -974,20 +1017,45 @@
     return src;
   }
 
+  // "제품명: 맛있는 도시락 포장재질: ..." → 앞의 라벨을 떼고 첫 항목 값만 남긴다
+  function isLabeledLine(s) {
+    var lm = /(?:제품명|상품명|품명)\s*[:：]?\s*/.exec(s);
+    return !!lm && lm.index <= 4;
+  }
+  function nameValue(s) {
+    var line = cleanLine(s);
+    var lm = /(?:제품명|상품명|품명)\s*[:：]?\s*/.exec(line);
+    if (lm && lm.index <= 4) {
+      line = line.slice(lm.index + lm[0].length);
+      var cut = line.search(FIELD_CUT_RE);
+      if (cut > 1) line = line.slice(0, cut);
+    }
+    return cleanLine(line).replace(/[\s\-–—:;,.·•]+$/, '').trim();
+  }
+
   // OCR 글자 → 상품명 후보 목록 (점수 높은 순, 최대 4개)
   function parseNames(raw, lines) {
     var src = splitLines(raw, lines);
+    // 줄 높이 중앙값 — 큰 글씨일수록 상품명일 확률이 높다
+    var heights = [];
+    for (var z = 0; z < src.length; z++) {
+      var bb = src[z].bbox;
+      if (bb && bb.y1 > bb.y0) heights.push(bb.y1 - bb.y0);
+    }
+    heights.sort(function (a, b) { return a - b; });
+    var medH = heights.length ? heights[Math.floor(heights.length / 2)] : 0;
+
     var kept = [];
     for (var i = 0; i < src.length; i++) {
-      var line = cleanLine(src[i].text);
+      var rawLine = cleanLine(src[i].text);
+      if (!rawLine) continue;
+
+      // "제품명: 맛있는 도시락" 처럼 라벨이 붙은 줄은 라벨을 떼고 값을 쓴다
+      var labeled = isLabeledLine(rawLine);
+      var line = nameValue(rawLine);
       if (!line) continue;
-      line = line.replace(/^(?:품명|상품명|제품명|상품)\s*[:：]?\s*/, '').trim();
-      if (!line) continue;
+
       if (isDateLine(line)) continue;
-      if (NAME_LABEL_RE.test(line)) continue;                    // 안내 문구·날짜 라벨
-      if (letterCount(line) < 2) continue;                       // 1글자 이하·기호만 노이즈
-      var digits = (line.match(/\d/g) || []).length;
-      if (digits > letterCount(line) * 2 || digits === line.length) continue;
       if (UNIT_RE.test(line)) {                                  // "1L"만 있는 줄은 앞 후보에 붙임
         var prev = kept[kept.length - 1];
         if (prev && i - prev.idx <= 2 && (prev.text + ' ' + line).length <= 24) {
@@ -995,16 +1063,52 @@
         }
         continue;
       }
+      if (NAME_LABEL_RE.test(line)) continue;                    // 안내 문구·날짜 라벨·포장재질
+      if (letterCount(line) < 2) continue;                       // 1글자 이하·기호만 노이즈
+      var digits = (line.match(/\d/g) || []).length;
+      if (digits > letterCount(line) * 2 || digits === line.length) continue;
+      if (!labeled && noisePenalty(line) <= -35) continue;        // 깨진 조각 줄은 후보에서 버림
       if (line.length > 40) line = line.slice(0, 40).trim();
       if (kept.some(function (k) { return k.text === line; })) continue;
-      kept.push({ text: line, idx: i, conf: src[i].conf, bbox: src[i].bbox });
+      var box = src[i].bbox;
+      kept.push({
+        text: line, idx: i, conf: src[i].conf, bbox: box, labeled: labeled,
+        hRatio: (medH && box && box.y1 > box.y0) ? (box.y1 - box.y0) / medH : 0
+      });
     }
     var scored = kept.map(function (k) {
-      return { text: k.text, idx: k.idx, conf: k.conf, bbox: k.bbox, score: nameScore(k.text, k.idx) };
+      return {
+        text: k.text, idx: k.idx, conf: k.conf, bbox: k.bbox, labeled: k.labeled, hRatio: k.hRatio,
+        score: nameScore(k.text, k.idx, { labeled: k.labeled, hRatio: k.hRatio, conf: k.conf })
+      };
     });
     scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+    // 앞면에서 상품명이 두 줄로 나뉠 때 (예: 프렌치카페 / 커피믹스) 합친 후보를 하나 더 보여 준다
+    if (scored.length && !scored[0].labeled) {
+      var top0 = scored[0];
+      for (var q = 0; q < kept.length; q++) {
+        if (kept[q].idx !== top0.idx + 1) continue;
+        var nx = kept[q];
+        if (nx.labeled || /\d/.test(nx.text)) break;
+        if ((nx.text.match(/[가-힣]/g) || []).length < 2) break;
+        if (nx.text.length > 14 || (top0.text + ' ' + nx.text).length > 30) break;
+        var merged = top0.text + ' ' + nx.text;
+        if (scored.some(function (c) { return c.text === merged; })) break;
+        scored.splice(1, 0, {
+          text: merged, idx: top0.idx, conf: top0.conf, bbox: top0.bbox, labeled: false,
+          hRatio: top0.hRatio,
+          score: top0.score - 1
+        });
+        // 두 줄 모두 상품명처럼 큰 글씨면 합친 쪽을 1순위로
+        if (top0.hRatio >= 1.2 && nx.hRatio >= 1.2) {
+          var mergedEntry = scored.splice(1, 1)[0];
+          scored.unshift(mergedEntry);
+        }
+        break;
+      }
+    }
     // 신뢰도가 너무 낮은 줄은 후보 칩에서 뺀다 (1순위는 남김)
-    var out = scored.filter(function (c, i) { return i === 0 || c.conf == null || c.conf >= 50; });
+    var out = scored.filter(function (c, i) { return i === 0 || c.labeled || c.conf == null || c.conf >= 50; });
     return out.slice(0, 4);
   }
 
@@ -1049,6 +1153,43 @@
     });
   }
 
+
+  /* ---------- 최근 등록한 상품명 (반복 등록·뒷면에 상품명이 없을 때) ---------- */
+  function loadRecent() {
+    try {
+      var a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (n) { return typeof n === 'string' && n.trim(); }).slice(0, RECENT_MAX);
+    } catch (e) { return []; }
+  }
+  function pushRecent(name) {
+    var n = String(name || '').trim();
+    if (!n || n === '상품') return;
+    var list = loadRecent().filter(function (x) { return x !== n; });
+    list.unshift(n);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX))); } catch (e) {}
+  }
+  function renderRecentChips() {
+    var box = $('recentChips');
+    if (!box) return;
+    var cur = $('nameInput').value.trim();
+    var list = loadRecent().filter(function (n) { return n !== cur; });
+    if (!list.length) { box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.classList.add('show');
+    box.innerHTML = '<span class="cap">최근 상품 · 눌러서 바로 채우기</span>' +
+      list.map(function (n) {
+        return '<button type="button" class="chip plain" data-recent="' + esc(n) + '">' + esc(n) + '</button>';
+      }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (btn) {
+      btn.addEventListener('click', function () {
+        var picked = btn.getAttribute('data-recent') || '';
+        $('nameInput').value = picked;
+        lastAutoName = picked;
+        renderRecentChips();
+        if (!$('expiry').value) $('expiry').focus();
+      });
+    });
+  }
 
   var nameCandidates = [];
   var lastAutoName = '';
@@ -1168,7 +1309,7 @@
             await w.setParameters({ tessedit_char_whitelist: '', tessedit_pageseg_mode: '7' });
             var rc = await w.recognize(cropUrl);
             await w.setParameters({ tessedit_char_whitelist: '', tessedit_pageseg_mode: '3' });
-            var fixed = cleanLine(((rc && rc.data && rc.data.text) || '').replace(/\r?\n/g, ' '));
+            var fixed = nameValue(((rc && rc.data && rc.data.text) || '').replace(/\r?\n/g, ' '));
             var fixedConf = Math.round((rc && rc.data && rc.data.confidence) || 0);
             var baseConf = names[0].conf == null ? 0 : names[0].conf;
             var fixedHangul = (fixed.match(/[가-힣]/g) || []).length;
@@ -1244,6 +1385,7 @@
     });
 
     $('addBtn').addEventListener('click', addItem);
+    $('nameInput').addEventListener('input', renderRecentChips);
 
     $('list').addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-act]');
@@ -1299,6 +1441,7 @@
     $('alarmTime').value = prefs.time;
     bind();
     render();
+    renderRecentChips();
 
     try {
       if ('serviceWorker' in navigator) {
@@ -1316,6 +1459,11 @@
       window.__expiryDebug = {
         parseDates: parseDates,
         parseNames: parseNames,
+        nameScore: nameScore,
+        noisePenalty: noisePenalty,
+        preprocess: preprocess,
+        runOCR: runOCR,
+        recent: loadRecent,
         cropLine: cropLine,
         buildICS: buildICS,
         dday: dday,
