@@ -1,50 +1,34 @@
-/* 유통기한 알람 - 오프라인에서도 앱 화면이 열리도록 캐시 */
-const CACHE = 'expiry-alarm-v8';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png'
-];
+/* 상범님 비서실 — 이전 유통기한 앱 캐시를 모두 지우고 새 화면으로 넘깁니다.
+   새 오피스는 캐시하지 않습니다(항상 네트워크에서 최신 화면). */
+const VERSION = 'pickle-office-v1';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    let hadOld = false;
+    try {
+      const keys = await caches.keys();
+      hadOld = keys.length > 0;
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    } catch (e) {}
+    try { await self.clients.claim(); } catch (e) {}
+    if (hadOld) {
+      try {
+        const list = await self.clients.matchAll({ type: 'window' });
+        for (const c of list) {
+          if (!c.url.includes('from=sw')) {
+            const sep = c.url.includes('?') ? '&' : '?';
+            try { c.navigate(c.url.split('#')[0] + sep + 'from=sw'); } catch (e) {}
+          }
+        }
+      } catch (e) {}
+    }
+  })());
 });
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // Tesseract.js 등 외부 파일은 그대로 인터넷 사용
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => hit))
-  );
+self.addEventListener('message', (event) => {
+  if (event.data === 'skip-waiting') self.skipWaiting();
 });
