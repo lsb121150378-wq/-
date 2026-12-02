@@ -46,6 +46,8 @@
     --accent:#f0522c;
     --accent-deep:#d8411e;
     --accent-soft:#fff1eb;
+    --npay:#03c75a;
+    --npay-deep:#02b150;
     --radius:18px;
     --shadow:0 1px 2px rgba(40,44,38,.04), 0 10px 24px -18px rgba(40,44,38,.35);
   }
@@ -92,7 +94,7 @@
   .badge-live .dot{width:6px;height:6px;border-radius:50%;background:#4e9a6a}
 
   /* ---------- hero ---------- */
-  .hero{padding:38px 0 22px}
+  .hero{padding:38px 0 18px}
   .eyebrow{
     display:inline-flex;align-items:center;gap:7px;
     font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:-.1px;
@@ -109,6 +111,76 @@
     font-size:11.5px;color:#8b9187;letter-spacing:-.1px;
   }
   .hero .stamp svg{width:13px;height:13px;flex:0 0 auto;color:#a9aea5}
+
+  /* ---------- search ---------- */
+  .search-area{margin:20px 0 6px}
+  .search-box{
+    display:flex;align-items:center;gap:9px;
+    padding:0 10px 0 14px;height:52px;
+    background:#fff;border:1px solid var(--line);border-radius:15px;
+    box-shadow:0 1px 2px rgba(40,44,38,.03), 0 8px 20px -18px rgba(40,44,38,.45);
+    transition:border-color .16s, box-shadow .16s;
+  }
+  .search-box:focus-within{
+    border-color:#cdbfa7;
+    box-shadow:0 0 0 3px rgba(240,82,44,.09), 0 8px 20px -18px rgba(40,44,38,.45);
+  }
+  .search-ico{width:17px;height:17px;flex:0 0 auto;color:#a9aea5}
+  .search-box:focus-within .search-ico{color:var(--accent)}
+  #dealSearch{
+    flex:1 1 auto;min-width:0;height:100%;border:0;background:transparent;outline:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-.2px;color:var(--ink);
+    -webkit-appearance:none;appearance:none;
+  }
+  #dealSearch::placeholder{color:#a9aea5;font-weight:500}
+  #dealSearch::-webkit-search-cancel-button,#dealSearch::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .search-clear{
+    display:none;flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:0;
+    background:#f2eee6;color:#7d8479;cursor:pointer;place-items:center;
+  }
+  .search-clear.show{display:grid}
+  .search-clear:hover{background:#eae4d9;color:#3f463e}
+  .search-clear svg{width:11px;height:11px}
+  .quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 2px 0}
+  .quick span{font-size:11px;color:#a3a89e;letter-spacing:-.05px;margin-right:1px}
+  .quick button{
+    padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fffdfa;
+    font-size:11.5px;font-weight:700;color:#6d746b;letter-spacing:-.15px;cursor:pointer;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .quick button:hover{background:#f7f4ed;border-color:#dcd4c6;color:#3f463e}
+  .impact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .search-state{margin:0;font-size:11.5px;color:#93998f;letter-spacing:-.1px}
+  .search-state b{color:#6d746b;font-weight:800}
+  .past-toggle{
+    flex:0 0 auto;padding:6px 11px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:#fffdfa;color:#6d746b;
+    font-size:11.5px;font-weight:800;letter-spacing:-.15px;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .past-toggle:hover{background:#f7f4ed;border-color:#dcd4c6;color:#3f463e}
+  .past-toggle[aria-pressed="true"]{background:#1c211d;border-color:#1c211d;color:#fff}
+
+  /* ---------- npay banner ---------- */
+  .npay-banner{
+    display:flex;align-items:center;gap:11px;
+    margin:16px 0 4px;padding:13px 15px;border-radius:15px;
+    background:linear-gradient(135deg,#04c95c 0%,#03b852 100%);
+    color:#fff;box-shadow:0 10px 22px -16px rgba(3,199,90,.85);
+    transition:filter .16s,transform .12s;
+  }
+  .npay-banner:hover{filter:brightness(1.03)}
+  .npay-banner:active{transform:scale(.995)}
+  .nb-n{
+    flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:#fff;color:var(--npay);
+    display:grid;place-items:center;font-size:14px;font-weight:900;font-style:italic;line-height:1;
+    font-family:Arial,Helvetica,sans-serif;padding-bottom:1px;
+  }
+  .nb-txt{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.35}
+  .nb-txt b{font-size:13px;font-weight:800;letter-spacing:-.25px}
+  .nb-txt span{font-size:11.5px;color:rgba(255,255,255,.92);letter-spacing:-.15px}
+  .nb-emoji{flex:0 0 auto;font-size:15px;line-height:1;margin-left:auto}
+  .nb-arrow{flex:0 0 auto;width:15px;height:15px;color:rgba(255,255,255,.9)}
 
   /* ---------- filters ---------- */
   .filters{
@@ -149,6 +221,7 @@
     color:#c9c6bc;font-variant-numeric:tabular-nums;
     text-align:center;line-height:1.25;padding-top:1px;
   }
+  .rank.past{font-size:11px;letter-spacing:-.3px;color:#b5b1a6;padding-top:4px}
   .item.top .rank{color:var(--accent)}
   .item.top{background:linear-gradient(180deg,#fffdf9,#fffaf5)}
   .body{min-width:0}
@@ -162,6 +235,11 @@
   .cat.tech{background:#eceefb;color:#40498c}
   .cat.store{background:#f3ecfb;color:#6a459c}
   .cat.life{background:#fdf0da;color:#8d5f26}
+  .past-tag{
+    display:inline-flex;align-items:center;padding:4px 8px;border-radius:7px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.15px;
+    background:#f2eee6;color:#8b9187;
+  }
   .item h3{
     margin:8px 0 0;font-size:16.5px;line-height:1.4;letter-spacing:-.45px;font-weight:800;color:#191e19;
   }
@@ -202,9 +280,10 @@
   .empty{
     display:none;padding:54px 20px;text-align:center;
     border:1px dashed var(--line);border-radius:var(--radius);
-    color:var(--muted);font-size:13.5px;background:#fffdfa;
+    color:var(--muted);font-size:13.5px;background:#fffdfa;line-height:1.7;
   }
   .empty.show{display:block}
+  .empty .hint{display:block;margin-top:6px;font-size:12px;color:#a9aea5}
 
   /* ---------- about ---------- */
   .about{
@@ -241,6 +320,8 @@
     padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fffdfa;
   }
   .ops .sns a:hover{color:#4d554b;border-color:#dcd4c6}
+  .ops .sns a.shop{color:#0a8f45;border-color:#cde9d6;background:#f2fbf5}
+  .ops .sns a.shop:hover{color:#067a3a;border-color:#b6dfc4}
   .ops .sns svg{width:12px;height:12px}
   .fineprint{margin:18px 0 0;font-size:11px;line-height:1.7;color:#a3a89e;letter-spacing:-.05px}
   .copy{margin:10px 0 0;font-size:11px;color:#b3b8ae}
@@ -300,6 +381,14 @@
   .links a.primary:hover{background:var(--accent-deep)}
   .links a.ghost{background:#fff;border:1px solid var(--line);color:#3f463e}
   .links a.ghost:hover{border-color:#dcd4c6;background:#fbf9f4}
+  .links a.npay{background:var(--npay);color:#fff;box-shadow:0 8px 18px -14px rgba(3,199,90,.9)}
+  .links a.npay:hover{background:var(--npay-deep)}
+  .links a.npay .nb-n{
+    width:19px;height:19px;border-radius:5px;display:grid;place-items:center;
+    background:#fff;color:var(--npay);font-size:11.5px;font-weight:900;font-style:italic;
+    font-family:Arial,Helvetica,sans-serif;flex:0 0 auto;
+  }
+  .links a.npay .lab{display:flex;align-items:center;gap:7px;min-width:0}
   .sheet .tip{margin:11px 0 0;font-size:11px;line-height:1.6;color:#a3a89e;letter-spacing:-.05px}
   .sheet .close{
     display:block;width:100%;margin-top:14px;padding:11px;
@@ -314,14 +403,20 @@
     .head-in{height:56px}
     .brand-txt span{display:none}
     .badge-live{font-size:10px;padding:5px 9px}
-    .hero{padding:28px 0 18px}
+    .hero{padding:28px 0 16px}
     .hero p{font-size:13.5px}
+    .search-box{height:48px}
+    #dealSearch{font-size:14px}
+    .npay-banner{margin-top:14px;padding:12px 13px;gap:9px;border-radius:14px}
+    .nb-txt b{font-size:12.5px}
+    .nb-txt span{font-size:11px}
     .filters{position:static;padding:2px 0 14px;background:transparent}
     .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible}
     .chip{justify-content:center;padding:10px 8px;font-size:13px}
     .chip[data-filter="all"]{grid-column:1 / -1}
     .item{grid-template-columns:40px minmax(0,1fr);padding:15px 14px 14px 4px;border-radius:16px}
     .rank{font-size:17px;letter-spacing:-.6px;padding-top:0;text-align:left;padding-left:6px}
+    .rank.past{font-size:10px;padding-top:2px}
     .item h3{font-size:15.5px;margin-top:7px}
     .sum{font-size:13px}
     .why{padding:8px 10px;font-size:12px}
@@ -365,6 +460,42 @@
     </span>
   </section>
 
+  <section class="search-area" aria-label="꿀템 검색">
+    <div class="search-box">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+      </svg>
+      <input id="dealSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false"
+             placeholder="찾으시는 꿀템 검색 (예: 청소기, 충전기, 로션, 손난로...)" aria-label="꿀템 검색">
+      <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="quick" aria-label="인기 검색어">
+      <span>인기</span>
+      <button type="button" data-q="청소기">청소기</button>
+      <button type="button" data-q="충전기">충전기</button>
+      <button type="button" data-q="로션">로션</button>
+      <button type="button" data-q="손난로">손난로</button>
+      <button type="button" data-q="수납">수납</button>
+      <button type="button" data-q="텀블러">텀블러</button>
+    </div>
+    <div class="impact">
+      <p class="search-state" id="searchState" aria-live="polite">오늘 꿀템 8개</p>
+      <button class="past-toggle" id="pastToggle" type="button" aria-pressed="false">지난 꿀템 보기</button>
+    </div>
+  </section>
+
+  <a class="npay-banner" href="https://cshop.naver.com/udt23" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 포인트 결제는? 픽딜 크리에이터샵 바로가기 (새 창)">
+    <span class="nb-n" aria-hidden="true">N</span>
+    <span class="nb-txt">
+      <b>네이버페이 포인트 결제는?</b>
+      <span>픽딜 크리에이터샵 바로가기</span>
+    </span>
+    <span class="nb-emoji" aria-hidden="true">🛍️</span>
+    <svg class="nb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+
   <nav class="filters" aria-label="카테고리 필터">
     <div class="chips" role="tablist">
       <button class="chip" role="tab" aria-selected="true" data-filter="all">전체 <span class="n">8</span></button>
@@ -375,169 +506,7 @@
     </div>
   </nav>
 
-  <ul class="list" id="list">
-
-    <li class="item top" data-cat="tech" data-id="vacuum">
-      <div class="rank">01</div>
-      <div class="body">
-        <div class="meta"><span class="cat tech">가전·테크</span></div>
-        <h3><a href="#" data-open="vacuum">샤오미 미지아 차량용 핸디 무선 청소기 SSXCQ01XY</a></h3>
-        <p class="sum">책상·차량 틈새를 30초에 훑는 500g 무선 청소기.</p>
-        <p class="why"><b>왜 픽했나</b>대청소 대신 매일 1분, 원룸 책상과 차 안에서 가장 자주 손이 가는 청소 도구예요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>5만원 안팎</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="vacuum" type="button">자세히</button>
-            <a class="go" href="https://newtip.net/click.php?m=gmarket&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%25EB%25AF%25B8%25EC%25A7%2580%25EC%2595%2584%2520%25ED%2595%25B8%25EB%2594%2594%2520%25EB%25AC%25B4%25EC%2584%25A0%25EC%25B2%25AD%25EC%2586%258C%25EA%25B8%25B0" target="_blank" rel="noopener sponsored">최저가 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item top" data-cat="tech" data-id="charger">
-      <div class="rank">02</div>
-      <div class="body">
-        <div class="meta"><span class="cat tech">가전·테크</span></div>
-        <h3><a href="#" data-open="charger">앤커 735 나노 II 65W 3포트 충전기 (A2667)</a></h3>
-        <p class="sum">노트북·폰·이어폰을 한 콘센트에 몰아 꽂는 105g 충전기.</p>
-        <p class="why"><b>왜 픽했나</b>출근 가방에 충전기 하나만 넣고 다니려는 직장인이 가장 많이 찾는 구성이에요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>6만원 안팎</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="charger" type="button">자세히</button>
-            <a class="go" href="https://newtip.net/click.php?m=gmarket&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%25EC%2595%25A4%25EC%25BB%25A4%252065W%25203%25ED%258F%25AC%25ED%258A%25B8%2520%25EC%25B6%25A9%25EC%25A0%2584%25EA%25B8%25B0" target="_blank" rel="noopener sponsored">최저가 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item top" data-cat="store" data-id="skubb">
-      <div class="rank">03</div>
-      <div class="body">
-        <div class="meta"><span class="cat store">수납·정리</span></div>
-        <h3><a href="#" data-open="skubb">이케아 SKUBB 수납함 6종 세트</a></h3>
-        <p class="sum">서랍 하나를 여섯 칸으로 나누는 9,900원 정리함.</p>
-        <p class="why"><b>왜 픽했나</b>양말·속옷·충전기까지 종류별로 갈라 담을 수 있어 서랍 정리의 첫 단계로 가장 많이 추천되는 제품이에요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>9,900원</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="skubb" type="button">자세히</button>
-            <a class="go" href="https://www.ikea.com/kr/ko/p/skubb-box-set-of-6-white-20428553/" target="_blank" rel="noopener">이케아에서 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item" data-cat="store" data-id="raskog">
-      <div class="rank">04</div>
-      <div class="body">
-        <div class="meta"><span class="cat store">수납·정리</span></div>
-        <h3><a href="#" data-open="raskog">이케아 RÅSKOG 트롤리 35×45×77cm</a></h3>
-        <p class="sum">주방·책상 옆 3단 수납을 통째로 끌고 다니는 이동식 카트.</p>
-        <p class="why"><b>왜 픽했나</b>수납장을 놓을 자리가 없는 원룸에서 '바퀴 달린 서랍' 역할을 해 줘요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>4만 3천원</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="raskog" type="button">자세히</button>
-            <a class="go" href="https://www.ikea.com/kr/ko/p/raskog-trolley-white-20586788/" target="_blank" rel="noopener">이케아에서 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item" data-cat="life" data-id="tumbler">
-      <div class="rank">05</div>
-      <div class="body">
-        <div class="meta"><span class="cat life">생활·주방</span></div>
-        <h3><a href="#" data-open="tumbler">락앤락 NEW 메트로 밀폐 머그 텀블러 475ml (LHC4263)</a></h3>
-        <p class="sum">뚜껑을 닫으면 가방에 넣어도 새지 않는 475ml 머그.</p>
-        <p class="why"><b>왜 픽했나</b>사무실 책상에 두고 하루 두세 번 커피를 마시는 직장인에게 용량과 밀폐력이 딱 맞아요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>2만 2천원 안팎</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="tumbler" type="button">자세히</button>
-            <a class="go" href="https://newtip.net/click.php?m=gmarket&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%25EB%259D%25BD%25EC%2595%25A4%25EB%259D%25BD%2520%25EB%25A9%2594%25ED%258A%25B8%25EB%25A1%259C%2520%25EB%25A8%25B8%25EA%25B7%25B8%2520%25ED%2585%2580%25EB%25B8%2594%25EB%259F%25AC%2520475ml" target="_blank" rel="noopener sponsored">최저가 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item" data-cat="life" data-id="warmer">
-      <div class="rank">06</div>
-      <div class="body">
-        <div class="meta"><span class="cat life">생활·주방</span></div>
-        <h3><a href="#" data-open="warmer">알로코리아 알밤 WM503 충전식 손난로 5,000mAh</a></h3>
-        <p class="sum">주머니에 넣고 다니는 130g 손난로 겸 보조배터리.</p>
-        <p class="why"><b>왜 픽했나</b>12월 출퇴근길, 일회용 핫팩을 매일 뜯는 대신 한 번 사서 쓰는 쪽으로 많이 넘어왔어요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>2만원 안팎</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="warmer" type="button">자세히</button>
-            <a class="go" href="https://newtip.net/click.php?m=gmarket&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%25EC%2595%258C%25EB%25A1%259C%25EC%25BD%2594%25EB%25A6%25AC%25EC%2595%2584%2520%25EC%2595%258C%25EB%25B0%25A4%2520%25EC%2586%2590%25EB%2582%259C%25EB%25A1%259C" target="_blank" rel="noopener sponsored">최저가 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item" data-cat="care" data-id="illiyoon">
-      <div class="rank">07</div>
-      <div class="body">
-        <div class="meta"><span class="cat care">데일리 케어</span></div>
-        <h3><a href="#" data-open="illiyoon">일리윤 세라마이드 아토 로션 350ml</a></h3>
-        <p class="sum">샤워 후 얼굴·팔·다리에 한 번에 바르는 350ml 대용량 로션.</p>
-        <p class="why"><b>왜 픽했나</b>자취생이 가장 먼저 사는 '한 통으로 끝나는' 보습 로션이에요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>1만 5천원 안팎</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="illiyoon" type="button">자세히</button>
-            <a class="go" href="https://newtip.net/click.php?m=gmarket&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%25EC%259D%25BC%25EB%25A6%25AC%25EC%259C%25A4%2520%25EC%2584%25B8%25EB%259D%25BC%25EB%25A7%2588%25EC%259D%25B4%25EB%2593%259C%2520%25EC%2595%2584%25ED%2586%25A0%2520%25EB%25A1%259C%25EC%2585%2598%2520350ml" target="_blank" rel="noopener sponsored">최저가 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-    <li class="item" data-cat="care" data-id="roundlab">
-      <div class="rank">08</div>
-      <div class="body">
-        <div class="meta"><span class="cat care">데일리 케어</span></div>
-        <h3><a href="#" data-open="roundlab">라운드랩 1025 독도 토너 200ml</a></h3>
-        <p class="sum">세안 직후 첫 단계에 쓰는 수분 진정 토너.</p>
-        <p class="why"><b>왜 픽했나</b>자극 없이 수분만 채우려는 사람이 가장 많이 재구매하는 토너 중 하나예요.</p>
-        <div class="foot">
-          <span class="price">참고가<b>1만원 안팎</b></span>
-          <div class="cta">
-            <button class="go quiet" data-open="roundlab" type="button">자세히</button>
-            <a class="go" href="https://newtip.net/click.php?m=gmarket&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fbrowse.gmarket.co.kr%2Fsearch%3Fkeyword%3D%25EB%259D%25BC%25EC%259A%25B4%25EB%2593%259C%25EB%259E%25A9%2520%25EB%258F%2585%25EB%258F%2584%2520%25ED%2586%25A0%25EB%2584%2588%2520200ml" target="_blank" rel="noopener sponsored">최저가 보기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-        <p class="admark">광고 · 제휴 링크</p>
-      </div>
-    </li>
-
-  </ul>
+  <ul class="list" id="list"></ul>
 
   <p class="empty" id="empty">이 카테고리는 아직 준비 중이에요. 내일 다시 확인해 주세요.</p>
 
@@ -547,6 +516,7 @@
       <li><b>실제로 많이 팔리는 것만</b> — 판매량과 후기 수가 꾸준한 제품 위주로 고릅니다.</li>
       <li><b>가격 대비 만족도</b> — 같은 용도면 더 비싼 제품 대신 오래 쓰는 쪽을 적습니다.</li>
       <li><b>불편한 점도 같이</b> — 흡입력, 동시 사용 시 출력처럼 사기 전에 알아야 할 점을 카드에 함께 적습니다.</li>
+      <li><b>검색으로 지난 꿀템까지</b> — 오늘 8종 외에 함께 정리해 둔 꿀템도 검색창에서 바로 찾을 수 있어요.</li>
       <li><b>가격은 참고가</b> — 판매처와 시점에 따라 달라지니 결제 전에 최저가를 확인하세요.</li>
     </ul>
   </section>
@@ -574,6 +544,10 @@
         <a href="https://www.threads.com/@pic.kdeal" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.4 0 7-2.8 7-7.4C19 7 16 3 11.7 3 8 3 5.4 5.3 5 8.6"/><path d="M8.5 14.2c.6 1.7 2.1 2.6 4 2.6 2.3 0 3.8-1.3 3.8-3.3 0-2.5-2.4-3.6-4.8-3.6-3 0-4.9 1.8-4.9 4.6 0 2.1 1.1 3.4 2.9 3.4"/></svg>
           스레드 @pic.kdeal
+        </a>
+        <a class="shop" href="https://cshop.naver.com/udt23" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+          네이버 크리에이터샵
         </a>
       </div>
     </div>
@@ -609,7 +583,7 @@
 
     <div class="chk"><b>구매 전 체크</b><span id="sheetChk"></span></div>
 
-    <p class="adnote">광고 · 아래 버튼은 링크프라이스 제휴 링크입니다. 구매하면 픽딜에 커미션이 지급됩니다.</p>
+    <p class="adnote">광고 · G마켓·롯데온·알리 링크는 링크프라이스 제휴 링크로, 구매하면 픽딜에 커미션이 지급됩니다. 크리에이터샵 버튼은 픽딜이 직접 운영하는 네이버 스토리로 연결됩니다.</p>
     <div class="links" id="sheetLinks"></div>
     <p class="tip" id="sheetTip"></p>
 
@@ -632,7 +606,7 @@
       y + "." + m + "." + dd + " (" + days[d.getDay()] + ")";
   } catch (e) {}
 
-  /* 상품 데이터 */
+  /* ---------- 링크 도우미 ---------- */
   var A = "https://ko.aliexpress.com/w/wholesale-";
   var D = "https://search.danawa.com/dsearch.php?query=";
 
@@ -647,11 +621,20 @@
   function LO(keyword) {   /* 롯데온 검색 딥링크 */
     return LP("bestmore.net", "lotteon", "https://www.lotteon.com/csearch/search/search?render=search&platform=pc&q=" + encodeURIComponent(keyword) + "&mallId=1&sort=ranking");
   }
-  var P = {
-    vacuum: {
-      cat: "가전·테크", cls: "tech",
+
+  /* 네이버 크리에이터샵 (NPay 결제) */
+  var SHOP = "https://cshop.naver.com/udt23";
+
+  /* ---------- 상품 데이터 ----------
+     on: "today" = 오늘의 TOP 8 / "past" = 함께 정리해 둔 지난 꿀템
+     새 상품은 이 배열에 추가하면 카드·검색·모달에 자동 반영됩니다. */
+  var DEALS = [
+    {
+      id: "vacuum", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
       name: "샤오미 미지아 차량용 핸디 무선 청소기 SSXCQ01XY",
       brand: "샤오미 · 모델명 SSXCQ01XY",
+      sum: "책상·차량 틈새를 30초에 훑는 500g 무선 청소기.",
+      cardWhy: "대청소 대신 매일 1분, 원룸 책상과 차 안에서 가장 자주 손이 가는 청소 도구예요.",
       price: "5만원 안팎",
       priceNote: "온라인 최저 4만 8,200원 ~ 5만 9,600원대",
       specs: [
@@ -662,17 +645,21 @@
       ],
       why: "본체가 500g대라 한 손으로 들고 책상 위 먼지, 키보드 틈, 차량 시트 사이를 빠르게 훑기 좋아요. 대청소용이 아니라 '매일 30초' 쓰는 용도로 사는 제품입니다.",
       chk: "흡입력 13,000Pa는 대형 무선청소기(20,000Pa 이상)보다 낮아요. 이불·카펫 깊은 청소보다 책상·차량·서랍 틈새용으로 보세요.",
+      cta: { label: "최저가 보기", href: GM("미지아 핸디 무선청소기"), aff: true },
       links: [
         { label: "G마켓 최저가 보기", href: GM("미지아 핸디 무선청소기"), primary: true },
         { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("미지아 핸디 청소기") + ".html" },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("샤오미 미지아 차량용 핸디 무선 청소기") }
       ],
-      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 같은 제품이라도 판매처·배송 국가에 따라 가격이 다르니 결제 전에 확인하세요."
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 같은 제품이라도 판매처·배송 국가에 따라 가격이 다르니 결제 전에 확인하세요.",
+      keywords: ["청소기", "무선청소기", "핸디", "차량", "책상", "먼지", "샤오미", "미지아", "원룸"]
     },
-    charger: {
-      cat: "가전·테크", cls: "tech",
+    {
+      id: "charger", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
       name: "앤커 735 나노 II 65W 3포트 충전기 (A2667)",
       brand: "앤커(Anker) · 모델명 A2667",
+      sum: "노트북·폰·이어폰을 한 콘센트에 몰아 꽂는 105g 충전기.",
+      cardWhy: "출근 가방에 충전기 하나만 넣고 다니려는 직장인이 가장 많이 찾는 구성이에요.",
       price: "6만원 안팎",
       priceNote: "국내 판매가 5만 9,900원 기준",
       specs: [
@@ -683,17 +670,21 @@
       ],
       why: "노트북·휴대폰·이어폰을 한 번에 꽂아도 되는 구성이라, 충전기와 케이블을 여러 개 들고 다니지 않아도 됩니다. 부피가 작아 파우치 한 칸에 들어가요.",
       chk: "3포트를 동시에 쓰면 첫 포트가 40W로 내려가요. 노트북을 최대 속도로 충전할 때는 1~2포트만 쓰세요.",
+      cta: { label: "최저가 보기", href: GM("앤커 65W 3포트 충전기"), aff: true },
       links: [
         { label: "G마켓 최저가 보기", href: GM("앤커 65W 3포트 충전기"), primary: true },
         { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("65W 3포트 충전기") + ".html" },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("앤커 735 65W 3포트 충전기") }
       ],
-      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 알리에서는 같은 사양의 다른 브랜드 제품이 더 저렴한 경우가 많아요."
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 알리에서는 같은 사양의 다른 브랜드 제품이 더 저렴한 경우가 많아요.",
+      keywords: ["충전기", "고속충전", "65w", "노트북", "앤커", "usb-c", "멀티충전기", "출근", "여행"]
     },
-    skubb: {
-      cat: "수납·정리", cls: "store",
+    {
+      id: "skubb", on: "today", cat: "store", catName: "수납·정리", cls: "store",
       name: "이케아 SKUBB 수납함 6종 세트",
       brand: "이케아(IKEA) · 제품번호 204.285.53",
+      sum: "서랍 하나를 여섯 칸으로 나누는 9,900원 정리함.",
+      cardWhy: "양말·속옷·충전기까지 종류별로 갈라 담을 수 있어 서랍 정리의 첫 단계로 가장 많이 추천되는 제품이에요.",
       price: "9,900원",
       priceNote: "이케아 공식 판매가 기준",
       specs: [
@@ -704,17 +695,21 @@
       ],
       why: "서랍 하나를 작은 칸 여러 개로 나눠 주는 것만으로 정리 속도가 달라져요. 크기가 다른 6개가 한 세트라 서랍 폭에 맞춰 조합하기 좋습니다.",
       chk: "뚜껑이 없는 오픈형이라 먼지가 많은 곳에는 서랍 안에 넣어 쓰는 편이 좋아요. 이케아 매장 방문 또는 온라인 주문 시 배송비를 확인하세요.",
+      cta: { label: "이케아에서 보기", href: "https://www.ikea.com/kr/ko/p/skubb-box-set-of-6-white-20428553/", aff: false },
       links: [
         { label: "이케아 공식 페이지", href: "https://www.ikea.com/kr/ko/p/skubb-box-set-of-6-white-20428553/", primary: true },
         { label: "G마켓에서 가격 보기", href: GM("이케아 스쿠브 수납함") },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("이케아 스쿠브 수납함 6종") }
       ],
-      tip: "이케아 제품은 공식 온라인몰과 매장 가격이 같고, 배송비는 주문 금액에 따라 달라집니다."
+      tip: "이케아 제품은 공식 온라인몰과 매장 가격이 같고, 배송비는 주문 금액에 따라 달라집니다.",
+      keywords: ["수납", "정리", "서랍", "수납함", "양말", "속옷", "이케아", "스쿠브", "원룸"]
     },
-    raskog: {
-      cat: "수납·정리", cls: "store",
+    {
+      id: "raskog", on: "today", cat: "store", catName: "수납·정리", cls: "store",
       name: "이케아 RÅSKOG 트롤리 35×45×77cm",
       brand: "이케아(IKEA) · 제품번호 205.867.88",
+      sum: "주방·책상 옆 3단 수납을 통째로 끌고 다니는 이동식 카트.",
+      cardWhy: "수납장을 놓을 자리가 없는 원룸에서 '바퀴 달린 서랍' 역할을 해 줘요.",
       price: "4만 3천원",
       priceNote: "이케아 공식 판매가 42,900원 기준",
       specs: [
@@ -725,17 +720,21 @@
       ],
       why: "주방 조미료, 책상 옆 충전기와 문구, 세면도구까지 한 카트에 모아 두고 필요한 곳으로 끌고 다닐 수 있어요. 수납장을 놓을 자리가 없는 원룸에 특히 잘 맞습니다.",
       chk: "조립이 필요한 제품이에요. 무거운 물건을 위쪽 선반에 몰아 두면 흔들릴 수 있으니 아래쪽에 두세요.",
+      cta: { label: "이케아에서 보기", href: "https://www.ikea.com/kr/ko/p/raskog-trolley-white-20586788/", aff: false },
       links: [
         { label: "이케아 공식 페이지", href: "https://www.ikea.com/kr/ko/p/raskog-trolley-white-20586788/", primary: true },
         { label: "G마켓에서 가격 보기", href: GM("이케아 로스코그 트롤리") },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("이케아 로스코그 트롤리") }
       ],
-      tip: "색상(화이트·블랙)에 따라 재고가 다를 수 있어요. 매장 재고는 이케아 공식 페이지에서 확인할 수 있습니다."
+      tip: "색상(화이트·블랙)에 따라 재고가 다를 수 있어요. 매장 재고는 이케아 공식 페이지에서 확인할 수 있습니다.",
+      keywords: ["수납", "트롤리", "카트", "이동식", "주방", "이케아", "로스코그", "원룸"]
     },
-    tumbler: {
-      cat: "생활·주방", cls: "life",
+    {
+      id: "tumbler", on: "today", cat: "life", catName: "생활·주방", cls: "life",
       name: "락앤락 NEW 메트로 밀폐 머그 텀블러 475ml (LHC4263)",
       brand: "락앤락(Lock&Lock) · 모델명 LHC4263",
+      sum: "뚜껑을 닫으면 가방에 넣어도 새지 않는 475ml 머그.",
+      cardWhy: "사무실 책상에 두고 하루 두세 번 커피를 마시는 직장인에게 용량과 밀폐력이 딱 맞아요.",
       price: "2만 2천원 안팎",
       priceNote: "온라인 판매가 1만 9,200원 ~ 2만 2,750원대",
       specs: [
@@ -746,17 +745,21 @@
       ],
       why: "커피를 자주 리필하는 직장인에게 475ml는 한 번에 넉넉한 양이에요. 뚜껑이 밀폐되는 구조라 회의실이나 이동 중에도 엎지를 걱정이 덜합니다.",
       chk: "뚜껑 패킹을 분리해 씻어야 냄새가 덜 배요. 전자레인지 사용 가능 여부는 제품 표기를 확인하세요.",
+      cta: { label: "최저가 보기", href: GM("락앤락 메트로 머그 텀블러 475ml"), aff: true },
       links: [
         { label: "G마켓 최저가 보기", href: GM("락앤락 메트로 머그 텀블러 475ml"), primary: true },
         { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("락앤락 텀블러") + ".html" },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("락앤락 메트로 밀폐 머그 475ml") }
       ],
-      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 색상별 가격이 다를 수 있어요."
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 색상별 가격이 다를 수 있어요.",
+      keywords: ["텀블러", "머그", "커피", "보온", "보냉", "사무실", "락앤락", "밀폐"]
     },
-    warmer: {
-      cat: "생활·주방", cls: "life",
+    {
+      id: "warmer", on: "today", cat: "life", catName: "생활·주방", cls: "life",
       name: "알로코리아 알밤 WM503 충전식 손난로 5,000mAh",
       brand: "알로코리아(ALLOKOREA) · 모델명 WM503",
+      sum: "주머니에 넣고 다니는 130g 손난로 겸 보조배터리.",
+      cardWhy: "12월 출퇴근길, 일회용 핫팩을 매일 뜯는 대신 한 번 사서 쓰는 쪽으로 많이 넘어왔어요.",
       price: "2만원 안팎",
       priceNote: "2026년 11월 온라인 판매가 2만 900원 기준",
       specs: [
@@ -767,17 +770,21 @@
       ],
       why: "출퇴근길 한두 시간이면 5,000mAh로 충분하고, 무게가 130g이라 코트 주머니에 넣어도 부담이 없어요. 급할 때 휴대폰 충전용으로도 쓸 수 있습니다.",
       chk: "고온으로 오래 피부에 대면 저온 화상 위험이 있어요. 주머니나 파우치에 넣어 쓰고, 잠들 때는 반드시 끄세요.",
+      cta: { label: "최저가 보기", href: GM("알로코리아 알밤 손난로"), aff: true },
       links: [
         { label: "G마켓 최저가 보기", href: GM("알로코리아 알밤 손난로"), primary: true },
         { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("충전식 손난로") + ".html" },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("알로코리아 알밤 WM503") }
       ],
-      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 리튬 배터리 제품은 KC 인증 번호가 표기된 상품인지 확인하세요."
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 리튬 배터리 제품은 KC 인증 번호가 표기된 상품인지 확인하세요.",
+      keywords: ["손난로", "핫팩", "보조배터리", "겨울", "출퇴근", "충전식", "알로코리아"]
     },
-    illiyoon: {
-      cat: "데일리 케어", cls: "care",
+    {
+      id: "illiyoon", on: "today", cat: "care", catName: "데일리 케어", cls: "care",
       name: "일리윤 세라마이드 아토 로션 350ml",
       brand: "일리윤(Illiyoon) · 350ml",
+      sum: "샤워 후 얼굴·팔·다리에 한 번에 바르는 350ml 대용량 로션.",
+      cardWhy: "자취생이 가장 먼저 사는 '한 통으로 끝나는' 보습 로션이에요.",
       price: "1만 5천원 안팎",
       priceNote: "정가 16,900원 · 할인 시 1만 1천원대",
       specs: [
@@ -788,18 +795,22 @@
       ],
       why: "로션·크림을 따로 사지 않고 한 통으로 얼굴과 몸을 해결하려는 자취생에게 가장 무난한 선택이에요. 350ml라 매일 발라도 오래 갑니다.",
       chk: "피부가 예민하면 팔 안쪽에 먼저 테스트하세요. 겨울철 심하게 건조한 다리에는 로션보다 크림 타입이 더 맞을 수 있어요.",
+      cta: { label: "최저가 보기", href: GM("일리윤 세라마이드 아토 로션 350ml"), aff: true },
       links: [
         { label: "G마켓 최저가 보기", href: GM("일리윤 세라마이드 아토 로션 350ml"), primary: true },
         { label: "롯데온에서 보기", href: LO("일리윤 세라마이드 아토 로션 350ml") },
         { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("일리윤 세라마이드") + ".html" },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("일리윤 세라마이드 아토 로션 350ml") }
       ],
-      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 화장품은 판매처별 정품·유통기한 표기를 확인하고 구매하세요."
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 화장품은 판매처별 정품·유통기한 표기를 확인하고 구매하세요.",
+      keywords: ["로션", "보습", "세라마이드", "바디로션", "건조", "겨울", "일리윤", "자취", "대용량"]
     },
-    roundlab: {
-      cat: "데일리 케어", cls: "care",
+    {
+      id: "roundlab", on: "today", cat: "care", catName: "데일리 케어", cls: "care",
       name: "라운드랩 1025 독도 토너 200ml",
       brand: "라운드랩(Round Lab) · 200ml",
+      sum: "세안 직후 첫 단계에 쓰는 수분 진정 토너.",
+      cardWhy: "자극 없이 수분만 채우려는 사람이 가장 많이 재구매하는 토너 중 하나예요.",
       price: "1만원 안팎",
       priceNote: "온라인 최저 8,490원 ~ 1만 5,000원",
       specs: [
@@ -810,45 +821,539 @@
       ],
       why: "세안 후 당김이 남는 사람이 가장 먼저 채우는 단계예요. 자극 없이 수분만 더하려는 용도라 남녀 구분 없이 무난하게 쓰기 좋습니다.",
       chk: "각질·피지 제거용 토너가 아니라 보습용이에요. 모공·피지 관리가 목적이면 다른 제품을 보세요.",
+      cta: { label: "최저가 보기", href: GM("라운드랩 독도 토너 200ml"), aff: true },
       links: [
         { label: "G마켓 최저가 보기", href: GM("라운드랩 독도 토너 200ml"), primary: true },
         { label: "롯데온에서 보기", href: LO("라운드랩 독도 토너 200ml") },
         { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("라운드랩 독도 토너") + ".html" },
         { label: "다나와 최저가 보기", href: D + encodeURIComponent("라운드랩 1025 독도 토너 200ml") }
       ],
-      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 리필 제품이 더 저렴한 경우가 많아요."
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 리필 제품이 더 저렴한 경우가 많아요.",
+      keywords: ["토너", "수분", "진정", "스킨", "라운드랩", "독도", "스킨케어"]
+    },
+
+    /* ---------------- 지난 꿀템 (검색으로 찾는 아카이브) ---------------- */
+    {
+      id: "e10", on: "past", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "샤오미 미지아 로봇청소기 E10",
+      brand: "샤오미 · 모델명 E10",
+      sum: "흡입과 물걸레를 한 번에 하는 4,000Pa 로봇청소기.",
+      cardWhy: "매일 바닥 청소를 로봇에 넘기려는 1~2인 가구가 가장 먼저 비교하는 모델이에요.",
+      price: "17만원 안팎",
+      priceNote: "2026년 11월 말 온라인 최저 16만 7,800원 ~ 19만 3,000원대",
+      specs: [
+        "흡입+물걸레 겸용 · 흡입력 4,000Pa",
+        "배터리 2,600mAh · 최대 사용 시간 약 1시간 50분",
+        "카메라·자이로 센서 · 자동 충전",
+        "325×325×80mm · 문턱 통과 9cm"
+      ],
+      why: "손으로 하던 바닥 청소를 예약으로 돌릴 수 있어요. 물걸레는 직진형이라 넓은 원룸 바닥을 한 번에 훑는 용도로 맞습니다.",
+      chk: "물걸레가 직진형이라 구석 가장자리까지 밀착해서 닦지는 않아요. 가구 다리 사이가 좁으면 센서가 헛도는 경우가 있으니 첫날은 지켜보세요.",
+      cta: { label: "최저가 보기", href: GM("샤오미 로봇청소기 E10"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("샤오미 로봇청소기 E10"), primary: true },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("샤오미 E10 로봇청소기") },
+        { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("샤오미 로봇청소기") + ".html" }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 로봇청소기는 AS 기간과 소모품(필터·걸레) 가격도 함께 비교하세요.",
+      keywords: ["로봇청소기", "청소기", "물걸레", "자동청소", "샤오미", "미지아", "원룸", "1인가구"]
+    },
+    {
+      id: "baseus", on: "past", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "베이스어스 아다만 65W 보조배터리 20,000mAh",
+      brand: "베이스어스(Baseus) · 20,000mAh / 65W",
+      sum: "노트북까지 충전하는 65W·20,000mAh 보조배터리.",
+      cardWhy: "출장·외근이 잦은 직장인이 노트북 충전기 대신 가방에 넣는 구성이에요.",
+      price: "4만원 안팎",
+      priceNote: "해외직구와 국내 판매처 가격 차이가 커요",
+      specs: [
+        "20,000mAh · USB-C 최대 65W (PD)",
+        "USB-A 2포트 합산 최대 30W",
+        "USB-C 입·출력 겸용",
+        "무게 약 450g"
+      ],
+      why: "노트북 PD 충전을 지원해서 어댑터 없이 급할 때 버틸 수 있어요. 휴대폰만 쓰는 날에도 20,000mAh면 하루는 넉넉합니다.",
+      chk: "무게가 450g이라 주머니보다는 가방에 넣는 쪽이 맞아요. 65W는 USB-C 단일 연결에서만 나오고, USB-A 두 포트는 합쳐서 30W예요.",
+      cta: { label: "최저가 보기", href: GM("베이스어스 65W 보조배터리 20000"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("베이스어스 65W 보조배터리 20000"), primary: true },
+        { label: "알리익스프레스에서 찾기", href: A + encodeURIComponent("베이스어스 65W 보조배터리") + ".html" },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("베이스어스 65W 20000mAh 보조배터리") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 리튬 배터리 제품은 KC 인증·기내 반입 기준을 확인하세요.",
+      keywords: ["보조배터리", "충전기", "충전", "65w", "노트북", "출장", "대용량", "usb-c", "베이스어스"]
+    },
+    {
+      id: "m331", on: "past", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "로지텍 M331 무소음 무선 마우스",
+      brand: "로지텍(Logitech) · 모델명 M331",
+      sum: "클릭 소리를 90% 줄인 오른손용 무선 마우스.",
+      cardWhy: "사무실에서 소리 신경 쓰지 않고 쓰려는 직장인이 가장 많이 고르는 무소음 마우스예요.",
+      price: "2만 3천~2만 7천원",
+      priceNote: "2026년 11월 말 온라인 최저 23,180원 기준",
+      specs: [
+        "무소음 클릭(SilentTouch) · 1,000dpi",
+        "2.4GHz USB 리시버 · 최대 10m",
+        "AA 건전지 1개 · 최대 18개월 사용(제조사 표기)",
+        "105.4×67.9×38.4mm · 90g"
+      ],
+      why: "회의 중이나 조용한 사무실에서 클릭 소리가 신경 쓰일 때 바꾸는 가장 쉬운 물건이에요. 리시버만 꽂으면 설정 없이 바로 됩니다.",
+      chk: "오른손 전용 비대칭 디자인이에요. 왼손잡이라면 대칭형인 M330 계열을 보세요.",
+      cta: { label: "최저가 보기", href: GM("로지텍 M331 무소음 마우스"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("로지텍 M331 무소음 마우스"), primary: true },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("로지텍 M331 무소음 무선 마우스") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 정품과 병행수입품의 보증 기간이 다를 수 있어요.",
+      keywords: ["마우스", "무소음", "무선마우스", "사무실", "로지텍", "재택", "조용한"]
+    },
+    {
+      id: "drona", on: "past", cat: "store", catName: "수납·정리", cls: "store",
+      name: "이케아 DRÖNA 드뢰나 수납함 33×38×33cm",
+      brand: "이케아(IKEA) · 제품번호 702.628.28",
+      sum: "칼락스 선반에 딱 맞는 패브릭 수납함.",
+      cardWhy: "선반에 그대로 꽂아 서류·잡동사니를 숨기는 용도로 많이 사는 사이즈예요.",
+      price: "5,900원",
+      priceNote: "이케아 공식 판매가 기준",
+      specs: [
+        "33×38×33cm · 화이트·블랙·다크그레이",
+        "재생 폴리에스테르 소재",
+        "깊이 38cm 이상 선반에 맞는 규격",
+        "필요 없을 때 접어서 보관"
+      ],
+      why: "칼락스 같은 칸 선반에 넣으면 눈에 보이는 잡동사니를 한 칸씩 숨길 수 있어요. 가격이 낮아 여러 개를 사서 칸마다 쓰기 좋습니다.",
+      chk: "뚜껑이 없고 천 재질이라 무거운 물건이나 습한 곳에는 맞지 않아요. 배송비가 붙으면 개당 가격이 올라가니 여러 개를 한 번에 주문하세요.",
+      cta: { label: "이케아에서 보기", href: "https://www.ikea.com/kr/ko/p/droena-box-white-70262828/", aff: false },
+      links: [
+        { label: "이케아 공식 페이지", href: "https://www.ikea.com/kr/ko/p/droena-box-white-70262828/", primary: true },
+        { label: "G마켓에서 가격 보기", href: GM("이케아 드뢰나 수납함") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("이케아 드뢰나 수납함") }
+      ],
+      tip: "이케아 제품은 공식 온라인몰과 매장 가격이 같고, 배송비는 주문 금액에 따라 달라집니다.",
+      keywords: ["수납", "수납함", "정리", "선반", "이케아", "드뢰나", "칼락스", "책장"]
+    },
+    {
+      id: "lack", on: "past", cat: "store", catName: "수납·정리", cls: "store",
+      name: "이케아 LACK 라크 보조테이블 55×55cm",
+      brand: "이케아(IKEA) · 제품번호 104.499.09",
+      sum: "소파 옆·침대 옆에 두는 55cm 보조 테이블.",
+      cardWhy: "원룸에서 협탁·사이드테이블 하나로 쓰려는 사람이 가장 많이 집는 가격대예요.",
+      price: "15,900원",
+      priceNote: "이케아 공식 판매가 기준",
+      specs: [
+        "55×55cm · 높이 45cm",
+        "상판 최대 하중 10kg",
+        "조립식 · 무게 약 4.1kg",
+        "화이트·블랙브라운 등 색상 선택"
+      ],
+      why: "55cm 폭이라 노트북과 컵을 같이 올려도 여유가 있고, 높이 45cm가 소파·침대 옆에 맞습니다.",
+      chk: "상판 하중이 10kg이라 모니터·책을 여러 권 쌓아 두기에는 부족해요. 조립은 쉽지만 상판을 올릴 때는 두 사람이 편해요.",
+      cta: { label: "이케아에서 보기", href: "https://www.ikea.com/kr/ko/p/lack-side-table-white-10449909/", aff: false },
+      links: [
+        { label: "이케아 공식 페이지", href: "https://www.ikea.com/kr/ko/p/lack-side-table-white-10449909/", primary: true },
+        { label: "G마켓에서 가격 보기", href: GM("이케아 라크 보조테이블") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("이케아 LACK 보조테이블 55x55") }
+      ],
+      tip: "이케아 제품은 공식 온라인몰과 매장 가격이 같고, 배송비는 주문 금액에 따라 달라집니다.",
+      keywords: ["협탁", "테이블", "보조테이블", "사이드테이블", "이케아", "라크", "원룸", "가구"]
+    },
+    {
+      id: "bispree", on: "past", cat: "life", catName: "생활·주방", cls: "life",
+      name: "락앤락 비스프리 모듈러 직사각 밀폐용기 450ml 3개",
+      brand: "락앤락(Lock&Lock) · 트라이탄 450ml",
+      sum: "전자레인지·식기세척기 OK인 트라이탄 반찬통.",
+      cardWhy: "냉장고 칸에 맞춰 쌓아 쓰려는 1~2인 가구의 기본 용기예요.",
+      price: "2만 5천원 안팎",
+      priceNote: "3개 세트 24,000~26,900원대",
+      specs: [
+        "450ml × 3개 · 13.6×9.6×7.5cm",
+        "트라이탄 소재 · BPA 프리",
+        "전자레인지·식기세척기·냉동실 사용 가능",
+        "고무 패킹 밀폐 구조"
+      ],
+      why: "트라이탄이라 데우고 씻는 일이 잦은 도시락·반찬 보관에 무리가 없어요. 같은 규격끼리 쌓아 냉장고 정리가 됩니다.",
+      chk: "뚜껑 패킹은 분리해서 씻어야 냄새가 덜 배요. 전자레인지에 돌릴 때는 뚜껑을 완전히 닫지 마세요.",
+      cta: { label: "최저가 보기", href: GM("락앤락 비스프리 모듈러 450ml 3개"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("락앤락 비스프리 모듈러 450ml 3개"), primary: true },
+        { label: "롯데온에서 보기", href: LO("락앤락 비스프리 모듈러") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("락앤락 비스프리 모듈러 직사각 450ml 3개") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 용량·구성(3개/5개)이 다양하니 결제 전 구성을 확인하세요.",
+      keywords: ["밀폐용기", "반찬통", "수납", "냉장고", "도시락", "락앤락", "비스프리", "주방"]
+    },
+    {
+      id: "tefal", on: "past", cat: "life", catName: "생활·주방", cls: "life",
+      name: "테팔 로프트 무선 주전자 1.7L (KO-2501)",
+      brand: "테팔(Tefal) · 모델명 KO-2501",
+      sum: "1.7L를 2,400W로 빠르게 끓이는 무선 주전자.",
+      cardWhy: "사무실·원룸에서 커피와 차를 자주 끓이는 사람이 많이 고르는 1.7L 모델이에요.",
+      price: "4만 5천원 안팎",
+      priceNote: "2026년 12월 온라인 판매가 45,770원 기준",
+      specs: [
+        "1.7L · 2,400W",
+        "스테인리스 스틸 열판 · 플라스틱 몸체",
+        "자동 전원 차단 · 수위 표시창",
+        "360° 회전 받침대 · 분리형 거름망"
+      ],
+      why: "물을 자주 끓이는 곳에서 1.7L면 컵 두세 잔을 한 번에 채울 수 있어요. 자동 차단이 있어 끓고 나서 신경 쓰지 않아도 됩니다.",
+      chk: "몸체가 플라스틱이라 내부까지 모두 스테인리스인 제품을 찾는다면 다른 모델을 보세요. 석회가 끼면 식초를 넣고 한 번 끓여 주세요.",
+      cta: { label: "최저가 보기", href: GM("테팔 로프트 무선주전자"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("테팔 로프트 무선주전자"), primary: true },
+        { label: "롯데온에서 보기", href: LO("테팔 로프트 무선주전자") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("테팔 로프트 무선주전자 KO-2501") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 1.7L는 가득 채우면 무거우니 컵 단위로 끓이는 편이 안전해요.",
+      keywords: ["주전자", "전기포트", "무선주전자", "커피", "차", "테팔", "주방", "사무실"]
+    },
+    {
+      id: "philips", on: "past", cat: "life", catName: "생활·주방", cls: "life",
+      name: "필립스 에센셜 컴팩트 에어프라이어 4.1L (HD9200/90)",
+      brand: "필립스(Philips) · 모델명 HD9200/90",
+      sum: "1~2인용 4.1L 바스켓형 에어프라이어.",
+      cardWhy: "기름 없이 저녁 한 끼를 만들려는 자취생이 가장 먼저 비교하는 4L대 모델이에요.",
+      price: "11만~15만원대",
+      priceNote: "2026년 12월 온라인 최저 10만 9,500원 ~ 14만 8,000원대",
+      specs: [
+        "4.1L(내솥 2.3L) · 1,400W",
+        "온도 80~200℃ · 시간 0~60분 다이얼",
+        "분리형 바스켓 · 논스틱 코팅",
+        "264×360×295mm"
+      ],
+      why: "냉동만두·닭가슴살·감자튀김처럼 자취 저녁에 자주 돌리는 메뉴에 4.1L가 맞아요. 바스켓이 분리돼 설거지가 단순합니다.",
+      chk: "다이얼식이라 예약이나 자동 메뉴가 없어요. 3~4인분을 한 번에 하기에는 4.1L가 빠듯합니다.",
+      cta: { label: "최저가 보기", href: GM("필립스 에어프라이어 HD9200"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("필립스 에어프라이어 HD9200"), primary: true },
+        { label: "롯데온에서 보기", href: LO("필립스 에어프라이어 HD9200") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("필립스 에어프라이어 HD9200") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 같은 4.1L라도 모델명(HD9200/90, /20)에 따라 구성이 달라요.",
+      keywords: ["에어프라이어", "요리", "자취", "주방", "필립스", "튀김", "1인가구", "저녁"]
+    },
+    {
+      id: "cetaphil", on: "past", cat: "care", catName: "데일리 케어", cls: "care",
+      name: "세타필 모이스춰라이징 로션 591ml",
+      brand: "세타필(Cetaphil) · 591ml",
+      sum: "무향·펌프형 591ml 대용량 보습 로션.",
+      cardWhy: "얼굴·몸 겸용 대용량 로션을 찾는 사람이 일리윤 다음으로 많이 비교하는 제품이에요.",
+      price: "1만 2천원대",
+      priceNote: "2026년 12월 온라인 최저 12,130원 기준",
+      specs: [
+        "591ml · 펌프형",
+        "무향 · 모든 피부용(제조사 표기)",
+        "얼굴·몸 겸용",
+        "민감성 피부용 저자극 표기"
+      ],
+      why: "향이 없고 용량이 커서 샤워 후 몸 전체에 부담 없이 바르기 좋아요. 펌프형이라 욕실에 두고 쓰기 편합니다.",
+      chk: "제형이 가벼운 편이라 겨울철 심하게 건조한 부위에는 크림 타입을 덧바르는 편이 좋아요.",
+      cta: { label: "최저가 보기", href: GM("세타필 모이스춰라이징 로션 591ml"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("세타필 모이스춰라이징 로션 591ml"), primary: true },
+        { label: "롯데온에서 보기", href: LO("세타필 모이스춰라이징 로션 591ml") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("세타필 모이스춰라이징 로션 591ml") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 591ml는 펌프형, 473ml는 다른 용기일 수 있어요.",
+      keywords: ["로션", "보습", "바디로션", "무향", "대용량", "세타필", "건조", "민감성", "얼굴"]
+    },
+    {
+      id: "birch", on: "past", cat: "care", catName: "데일리 케어", cls: "care",
+      name: "라운드랩 자작나무 수분 크림 80ml",
+      brand: "라운드랩(Round Lab) · 80ml",
+      sum: "자작나무 수액 기반의 수분 크림.",
+      cardWhy: "토너 다음 단계로 수분 크림 하나만 두려는 사람이 많이 찾아요.",
+      price: "1만 3천~2만 5천원",
+      priceNote: "정가 32,000원 · 할인 시 12,800원대",
+      specs: [
+        "80ml",
+        "자작나무 수액 성분 중심의 수분 라인",
+        "세안 후 토너 다음 단계에 사용",
+        "누적 리뷰 1만 건 이상인 스테디셀러"
+      ],
+      why: "토너로 수분을 채운 뒤 마무리하는 용도로, 끈적임이 적어 아침 화장 전에도 쓰기 좋아요.",
+      chk: "보습 지속력은 로션·에멀전보다 짧을 수 있어요. 건성 피부라면 밤에는 한 겹 더 바르세요.",
+      cta: { label: "최저가 보기", href: GM("라운드랩 자작나무 수분 크림 80ml"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("라운드랩 자작나무 수분 크림 80ml"), primary: true },
+        { label: "롯데온에서 보기", href: LO("라운드랩 자작나무 수분 크림 80ml") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("라운드랩 자작나무 수분 크림 80ml") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 정가 대비 할인 폭이 큰 편이라 판매처별 가격을 비교하세요.",
+      keywords: ["크림", "수분크림", "보습", "라운드랩", "자작나무", "스킨케어", "겨울"]
+    },
+    {
+      id: "drg", on: "past", cat: "care", catName: "데일리 케어", cls: "care",
+      name: "닥터지 레드 블레미쉬 클리어 수딩 크림 50ml",
+      brand: "닥터지(Dr.G) · 50ml",
+      sum: "붉은기·트러블 진정에 쓰는 시카 수분 크림.",
+      cardWhy: "면도 후나 트러블이 올라왔을 때 바르는 진정 크림으로 많이 검색되는 제품이에요.",
+      price: "1만 3천~2만 3천원",
+      priceNote: "2026년 12월 온라인 최저 12,740원 기준(1개)",
+      specs: [
+        "50ml",
+        "민감성·트러블성 피부용",
+        "붉은기 완화·수분 공급 중심",
+        "논코메도제닉 표기"
+      ],
+      why: "자극 없이 수분과 진정만 원할 때 쓰는 크림이에요. 면도 후 턱·볼이 붉어질 때 얇게 바르기 좋습니다.",
+      chk: "피부 진정용이라 주름·미백 같은 기능성은 기대하기 어려워요. 트러블이 심하면 피부과 상담이 먼저입니다.",
+      cta: { label: "최저가 보기", href: GM("닥터지 레드 블레미쉬 수딩 크림"), aff: true },
+      links: [
+        { label: "G마켓 최저가 보기", href: GM("닥터지 레드 블레미쉬 수딩 크림"), primary: true },
+        { label: "롯데온에서 보기", href: LO("닥터지 레드 블레미쉬 수딩 크림") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("닥터지 레드 블레미쉬 클리어 수딩 크림 50ml") }
+      ],
+      tip: "링크는 각 사이트의 검색 결과로 연결됩니다. 50ml 단품과 50+10ml 기획 구성의 개당 가격을 비교해 보세요.",
+      keywords: ["크림", "수딩", "진정", "시카", "트러블", "닥터지", "민감성", "면도"]
     }
-  };
+  ];
 
-  /* 카테고리 필터 */
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
-  var empty = document.getElementById("empty");
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>';
 
-  function applyFilter(cat) {
-    var shown = 0;
-    items.forEach(function (el) {
-      var hit = cat === "all" || el.getAttribute("data-cat") === cat;
-      el.classList.toggle("is-hidden", !hit);
-      if (hit) {
-        shown += 1;
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = "";
+  /* 검색용 색인 (공백 제거 + 소문자) */
+  var byId = {};
+  DEALS.forEach(function (p) {
+    byId[p.id] = p;
+    p._idx = [p.name, p.brand, p.sum, p.cardWhy, p.catName, p.price, p.keywords.join(" ")]
+      .join(" ").toLowerCase().replace(/\s+/g, "");
+  });
+
+  var todayTotal = DEALS.filter(function (p) { return p.on === "today"; }).length;
+  var pastTotal = DEALS.length - todayTotal;
+
+  /* ---------- 카드 렌더 ---------- */
+  var listEl = document.getElementById("list");
+  var visibleEls = [];
+
+  (function renderCards() {
+    var rankNo = 0;
+
+    DEALS.forEach(function (p) {
+      var isPast = p.on === "past";
+      if (!isPast) rankNo += 1;
+
+      var li = document.createElement("li");
+      li.className = "item" + (!isPast && rankNo <= 3 ? " top" : "");
+      li.setAttribute("data-cat", p.cat);
+      li.setAttribute("data-id", p.id);
+      li._p = p;
+
+      var rank = document.createElement("div");
+      rank.className = isPast ? "rank past" : "rank";
+      rank.textContent = isPast ? "지난" : (rankNo < 10 ? "0" + rankNo : String(rankNo));
+
+      var body = document.createElement("div");
+      body.className = "body";
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      var cat = document.createElement("span");
+      cat.className = "cat " + p.cls;
+      cat.textContent = p.catName;
+      meta.appendChild(cat);
+      if (isPast) {
+        var tag = document.createElement("span");
+        tag.className = "past-tag";
+        tag.textContent = "지난 꿀템";
+        meta.appendChild(tag);
       }
+
+      var h3 = document.createElement("h3");
+      var h3a = document.createElement("a");
+      h3a.href = "#";
+      h3a.setAttribute("data-open", p.id);
+      h3a.textContent = p.name;
+      h3.appendChild(h3a);
+
+      var sum = document.createElement("p");
+      sum.className = "sum";
+      sum.textContent = p.sum;
+
+      var why = document.createElement("p");
+      why.className = "why";
+      var whyB = document.createElement("b");
+      whyB.textContent = "왜 픽했나";
+      why.appendChild(whyB);
+      why.appendChild(document.createTextNode(p.cardWhy));
+
+      var foot = document.createElement("div");
+      foot.className = "foot";
+
+      var price = document.createElement("span");
+      price.className = "price";
+      price.appendChild(document.createTextNode("참고가"));
+      var priceB = document.createElement("b");
+      priceB.textContent = p.price;
+      price.appendChild(priceB);
+
+      var cta = document.createElement("div");
+      cta.className = "cta";
+
+      var detail = document.createElement("button");
+      detail.type = "button";
+      detail.className = "go quiet";
+      detail.setAttribute("data-open", p.id);
+      detail.textContent = "자세히";
+
+      var go = document.createElement("a");
+      go.className = "go";
+      go.href = p.cta.href;
+      go.target = "_blank";
+      go.rel = p.cta.aff ? "noopener sponsored" : "noopener";
+      go.innerHTML = "<span></span>" + ARROW;
+      go.firstChild.textContent = p.cta.label;
+
+      cta.appendChild(detail);
+      cta.appendChild(go);
+      foot.appendChild(price);
+      foot.appendChild(cta);
+
+      var admark = document.createElement("p");
+      admark.className = "admark";
+      admark.textContent = p.cta.aff ? "광고 · 제휴 링크" : "가격 참고 · 판매처 공식 링크";
+
+      body.appendChild(meta);
+      body.appendChild(h3);
+      body.appendChild(sum);
+      body.appendChild(why);
+      body.appendChild(foot);
+      body.appendChild(admark);
+
+      li.appendChild(rank);
+      li.appendChild(body);
+      listEl.appendChild(li);
+      visibleEls.push(li);
     });
-    empty.classList.toggle("show", shown === 0);
+  })();
+
+  /* ---------- 필터·검색 상태 ---------- */
+  var state = { cat: "all", q: "", showPast: false };
+  var input = document.getElementById("dealSearch");
+  var clearBtn = document.getElementById("searchClear");
+  var stateEl = document.getElementById("searchState");
+  var pastBtn = document.getElementById("pastToggle");
+  var empty = document.getElementById("empty");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+
+  pastBtn.textContent = "지난 꿀템 " + pastTotal + "개 보기";
+
+  function tokens() {
+    return state.q.trim().toLowerCase().replace(/\s+/g, " ").split(" ").filter(Boolean);
   }
 
+  function apply() {
+    var qs = tokens();
+    var searching = qs.length > 0;
+    var counts = { all: 0, tech: 0, store: 0, life: 0, care: 0 };
+    var shown = 0;
+    var pastHits = 0;
+
+    visibleEls.forEach(function (li) {
+      var p = li._p;
+      var qOk = !searching || qs.every(function (t) { return p._idx.indexOf(t) !== -1; });
+      var whenOk = searching ? true : (p.on === "today" || state.showPast);
+      var catOk = state.cat === "all" || p.cat === state.cat;
+
+      if (qOk && whenOk) {
+        counts[p.cat] += 1;
+        counts.all += 1;
+        if (p.on === "past") pastHits += 1;
+      }
+
+      var vis = qOk && whenOk && catOk;
+      if (vis && li.classList.contains("is-hidden")) {
+        li.style.animation = "none";
+        void li.offsetWidth;
+        li.style.animation = "";
+      }
+      li.classList.toggle("is-hidden", !vis);
+      if (vis) shown += 1;
+    });
+
+    /* 카테고리 칩 숫자 */
+    chips.forEach(function (chip) {
+      var n = chip.querySelector(".n");
+      if (n) n.textContent = counts[chip.getAttribute("data-filter")];
+    });
+
+    /* 상태 문구 */
+    if (searching) {
+      var qLabel = state.q.trim();
+      stateEl.textContent = "‘" + qLabel + "’ 검색 결과 " + shown + "개";
+      if (pastHits > 0) stateEl.textContent += " · 지난 꿀템 " + pastHits + "개 포함";
+    } else if (state.showPast) {
+      stateEl.textContent = "오늘 꿀템 " + todayTotal + "개 + 지난 꿀템 " + pastTotal + "개를 함께 보고 있어요";
+    } else {
+      stateEl.textContent = "오늘 꿀템 " + todayTotal + "개 · 지난 꿀템 " + pastTotal + "개는 검색으로도 찾을 수 있어요";
+    }
+
+    /* 비어 있을 때 */
+    if (shown === 0) {
+      if (searching) {
+        empty.textContent = "‘" + state.q.trim() + "’에 맞는 꿀템을 찾지 못했어요.";
+        var others = counts.all - (state.cat === "all" ? 0 : counts[state.cat]);
+        if (others > 0) {
+          var hint = document.createElement("span");
+          hint.className = "hint";
+          hint.textContent = "다른 카테고리에 " + others + "개 있어요. 위에서 ‘전체’를 눌러 보세요.";
+          empty.appendChild(hint);
+        }
+      } else {
+        empty.textContent = "이 카테고리는 아직 준비 중이에요. 내일 다시 확인해 주세요.";
+      }
+      empty.classList.add("show");
+    } else {
+      empty.classList.remove("show");
+      empty.textContent = "";
+    }
+  }
+
+  /* 검색 입력 */
+  input.addEventListener("input", function () {
+    state.q = input.value;
+    clearBtn.classList.toggle("show", input.value.length > 0);
+    apply();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    input.value = "";
+    state.q = "";
+    clearBtn.classList.remove("show");
+    apply();
+    input.focus();
+  });
+
+  /* 인기 검색어 */
+  Array.prototype.slice.call(document.querySelectorAll(".quick button")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      input.value = b.getAttribute("data-q");
+      state.q = input.value;
+      clearBtn.classList.add("show");
+      apply();
+      input.focus();
+    });
+  });
+
+  /* 지난 꿀템 보기 토글 */
+  pastBtn.addEventListener("click", function () {
+    state.showPast = !state.showPast;
+    pastBtn.setAttribute("aria-pressed", state.showPast ? "true" : "false");
+    pastBtn.textContent = state.showPast ? "오늘 꿀템만 보기" : "지난 꿀템 " + pastTotal + "개 보기";
+    apply();
+  });
+
+  /* 카테고리 필터 */
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       chips.forEach(function (c) { c.setAttribute("aria-selected", "false"); });
       chip.setAttribute("aria-selected", "true");
-      applyFilter(chip.getAttribute("data-filter"));
+      state.cat = chip.getAttribute("data-filter");
+      apply();
     });
   });
 
-  /* 상세 모달 */
+  /* ---------- 상세 모달 ---------- */
   var backdrop = document.getElementById("backdrop");
   var elCat = document.getElementById("sheetCat");
   var elTitle = document.getElementById("sheetTitle");
@@ -863,14 +1368,13 @@
   var closeBtn = document.getElementById("sheetClose");
   var xBtn = document.getElementById("sheetX");
   var lastFocused = null;
-  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>';
 
   function openSheet(id) {
-    var p = P[id];
+    var p = byId[id];
     if (!p) return;
     lastFocused = document.activeElement;
 
-    elCat.textContent = p.cat;
+    elCat.textContent = p.catName;
     elCat.className = "cat " + p.cls;
     elTitle.textContent = p.name;
     elBrand.textContent = p.brand;
@@ -889,13 +1393,37 @@
     elTip.textContent = p.tip;
 
     elLinks.innerHTML = "";
+
+    /* 네이버 크리에이터샵 (NPay) — 초록 버튼 */
+    var npay = document.createElement("a");
+    npay.href = SHOP;
+    npay.target = "_blank";
+    npay.rel = "noopener noreferrer";
+    npay.className = "npay";
+    var npayLab = document.createElement("span");
+    npayLab.className = "lab";
+    var npayN = document.createElement("span");
+    npayN.className = "nb-n";
+    npayN.setAttribute("aria-hidden", "true");
+    npayN.textContent = "N";
+    var npayTxt = document.createElement("span");
+    npayTxt.textContent = "NPay로 사기 (크리에이터샵)";
+    npayLab.appendChild(npayN);
+    npayLab.appendChild(npayTxt);
+    npay.appendChild(npayLab);
+    var npayArrow = document.createElement("span");
+    npayArrow.innerHTML = ARROW;
+    npay.appendChild(npayArrow.firstChild);
+    elLinks.appendChild(npay);
+
+    /* 기존 제휴·판매처 링크 */
     p.links.forEach(function (l) {
       var a = document.createElement("a");
       a.href = l.href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.className = l.primary ? "primary" : "ghost";
-      a.innerHTML = "<span></span>" + arrow;
+      a.innerHTML = "<span></span>" + ARROW;
       a.firstChild.textContent = l.label;
       elLinks.appendChild(a);
     });
@@ -923,8 +1451,19 @@
     if (e.target === backdrop) closeSheet();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && backdrop.classList.contains("open")) closeSheet();
+    if (e.key !== "Escape") return;
+    if (backdrop.classList.contains("open")) {
+      closeSheet();
+    } else if (input.value) {
+      input.value = "";
+      state.q = "";
+      clearBtn.classList.remove("show");
+      apply();
+    }
   });
+
+  /* 첫 상태 */
+  apply();
 })();
 </script>
 </body>
