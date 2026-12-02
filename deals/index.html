@@ -240,8 +240,10 @@
     .badge-test{font-size:10px;padding:5px 9px}
     .hero{padding:28px 0 20px}
     .hero p{font-size:13.5px}
-    .filters{top:56px;padding:8px 0 12px}
-    .filters::after{left:-16px;right:-16px}
+    .filters{position:static;padding:2px 0 14px;background:transparent}
+    .filters::after{display:none}
+    .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible}
+    .chip{justify-content:center;padding:10px 8px;font-size:13px}
     .item{grid-template-columns:40px minmax(0,1fr);padding:15px 14px 14px 4px;border-radius:16px}
     .rank{font-size:17px;letter-spacing:-.6px;padding-top:0}
     .item h3{font-size:15.5px;margin-top:7px}
