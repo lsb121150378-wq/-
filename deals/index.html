@@ -112,13 +112,9 @@
 
   /* ---------- filters ---------- */
   .filters{
-    position:sticky;top:62px;z-index:25;
+    position:sticky;top:63px;z-index:25;
     padding:10px 0 12px;margin-bottom:6px;
     background:var(--bg);
-  }
-  .filters::after{
-    content:"";position:absolute;left:-20px;right:-20px;bottom:-16px;height:16px;
-    background:linear-gradient(var(--bg),rgba(250,247,241,0));pointer-events:none;
   }
   .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
   .chips::-webkit-scrollbar{display:none}
@@ -316,7 +312,6 @@
     .hero{padding:28px 0 18px}
     .hero p{font-size:13.5px}
     .filters{position:static;padding:2px 0 14px;background:transparent}
-    .filters::after{display:none}
     .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible}
     .chip{justify-content:center;padding:10px 8px;font-size:13px}
     .chip[data-filter="all"]{grid-column:1 / -1}
