@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f1">
+<title>픽딜 · 오늘 뜨는 꿀템 TOP 8</title>
+<meta name="description" content="남자 스킨케어·가전·생활꿀템 중 지금 반응 좋은 것만 골라 순서대로 정리한 데일리 큐레이션. (테스트 시안)">
+<meta name="robots" content="noindex">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#faf7f1;
+    --card:#fffdfa;
+    --ink:#1c211d;
+    --ink-2:#3c433d;
+    --muted:#82887e;
+    --line:#e9e3d8;
+    --line-2:#f1ece3;
+    --accent:#f0522c;
+    --accent-deep:#d8411e;
+    --accent-soft:#fff1eb;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(40,44,38,.04), 0 10px 24px -18px rgba(40,44,38,.35);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    word-break:keep-all;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:30;
+    background:rgba(250,247,241,.88);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .mark{
+    width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(145deg,#ff6b3d,#e8401b);
+    box-shadow:0 6px 14px -8px rgba(224,64,27,.9);
+    display:grid;place-items:center;
+  }
+  .mark svg{width:19px;height:19px;display:block}
+  .brand-txt{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .brand-txt b{font-size:17.5px;letter-spacing:-.5px;font-weight:800;white-space:nowrap}
+  .brand-txt span{font-size:9.5px;font-weight:800;letter-spacing:1.4px;color:#a8ada2;text-transform:uppercase;white-space:nowrap}
+  .badge-test{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 11px;border-radius:999px;white-space:nowrap;
+    font-size:11px;font-weight:700;letter-spacing:-.1px;
+    color:#7a6a3c;background:#fdf6e2;border:1px solid #eee0b8;
+  }
+  .badge-test .dot{width:6px;height:6px;border-radius:50%;background:#e2b437}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 26px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:-.1px;
+  }
+  .eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;opacity:.55}
+  .hero h1{
+    margin:10px 0 0;font-size:clamp(27px,5vw,40px);line-height:1.22;
+    letter-spacing:-1.4px;font-weight:800;color:#171c17;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:12px 0 0;font-size:14.5px;color:var(--muted);max-width:52ch;letter-spacing:-.15px}
+
+  /* ---------- filters ---------- */
+  .filters{
+    position:sticky;top:62px;z-index:25;
+    padding:10px 0 12px;margin-bottom:6px;
+    background:linear-gradient(var(--bg) 82%,rgba(250,247,241,0));
+  }
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    padding:9px 15px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;
+    font-size:13.5px;font-weight:700;color:#5c635b;letter-spacing:-.2px;
+    transition:background .16s,border-color .16s,color .16s,transform .16s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip .n{font-size:11px;font-weight:800;color:#a9aea5;font-variant-numeric:tabular-nums}
+  .chip:hover{border-color:#dcd4c6}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-selected="true"]{background:#1c211d;border-color:#1c211d;color:#fff}
+  .chip[aria-selected="true"] .n{color:rgba(255,255,255,.55)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- list ---------- */
+  .list{list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column;gap:10px}
+  .item{
+    display:grid;grid-template-columns:58px minmax(0,1fr);
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:18px 18px 16px 10px;
+    animation:rise .26s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .item.is-hidden{display:none}
+  .rank{
+    font-size:22px;font-weight:800;letter-spacing:-1px;
+    color:#c9c6bc;font-variant-numeric:tabular-nums;
+    text-align:center;line-height:1.25;padding-top:1px;
+  }
+  .item.top .rank{color:var(--accent)}
+  .item.top{background:linear-gradient(180deg,#fffdf9,#fffaf5)}
+  .body{min-width:0}
+  .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .cat{
+    display:inline-flex;align-items:center;
+    padding:4px 9px;border-radius:7px;
+    font-size:11px;font-weight:800;letter-spacing:-.15px;
+  }
+  .cat.skin{background:#e9f3ef;color:#2c6b58}
+  .cat.tech{background:#eceefb;color:#40498c}
+  .cat.life{background:#fdf0da;color:#8d5f26}
+  .item h3{
+    margin:8px 0 0;font-size:16.5px;line-height:1.4;letter-spacing:-.45px;font-weight:800;color:#191e19;
+  }
+  .sum{margin:4px 0 0;font-size:13.5px;color:#6d746b;letter-spacing:-.15px}
+  .why{
+    margin:10px 0 0;padding:9px 12px;border-radius:10px;
+    background:#f7f4ed;font-size:12.5px;line-height:1.5;color:#575f56;
+    letter-spacing:-.1px;
+  }
+  .why b{
+    display:inline-block;margin-right:6px;font-size:10.5px;font-weight:800;
+    color:var(--accent);letter-spacing:0;
+  }
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2);
+  }
+  .price{font-size:12px;color:var(--muted);letter-spacing:-.1px}
+  .price b{font-size:13.5px;font-weight:800;color:#2c332c;margin-left:5px;letter-spacing:-.2px}
+  .go{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    padding:9px 14px;border-radius:10px;border:1px solid #ead9d0;
+    background:var(--accent-soft);color:var(--accent-deep);
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+    transition:background .16s,color .16s,border-color .16s,transform .12s;
+  }
+  .go svg{width:13px;height:13px;transition:transform .16s}
+  .go:hover{background:#ffe4d9;border-color:#f3c9b8}
+  .go:hover svg{transform:translateX(2px)}
+  .go:active{transform:scale(.97)}
+  .go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .empty{
+    display:none;padding:54px 20px;text-align:center;
+    border:1px dashed var(--line);border-radius:var(--radius);
+    color:var(--muted);font-size:13.5px;background:#fffdfa;
+  }
+  .empty.show{display:block}
+
+  /* ---------- footer ---------- */
+  .site-foot{margin-top:34px;padding:26px 0 40px;border-top:1px solid var(--line)}
+  .notice{
+    display:flex;gap:11px;padding:14px 16px;border-radius:14px;
+    background:#f4f1e9;border:1px solid #e7e0d2;
+  }
+  .notice .ico{flex:0 0 auto;width:18px;height:18px;margin-top:1px;color:#9aa090}
+  .notice p{margin:0;font-size:12px;line-height:1.65;color:#6d736a;letter-spacing:-.1px}
+  .notice p b{color:#4d554b;font-weight:700}
+  .foot-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .foot-row small{font-size:11.5px;color:#a3a89e;letter-spacing:-.05px}
+  .foot-row .home{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#8b9287;
+    padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fffdfa;
+  }
+  .foot-row .home:hover{color:#4d554b;border-color:#dcd4c6}
+
+  /* ---------- modal ---------- */
+  .backdrop{
+    position:fixed;inset:0;z-index:80;display:none;
+    align-items:center;justify-content:center;padding:20px;
+    background:rgba(26,30,26,.42);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  .backdrop.open{display:flex;animation:fade .18s ease both}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{
+    width:100%;max-width:400px;background:#fffdfa;
+    border-radius:20px;padding:24px 22px 18px;
+    box-shadow:0 30px 60px -28px rgba(20,24,20,.55);
+    animation:pop .2s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .sheet-ico{
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent-deep);margin-bottom:14px;
+  }
+  .sheet-ico svg{width:20px;height:20px}
+  .sheet h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.4px}
+  .sheet .target{
+    margin:7px 0 0;font-size:13px;font-weight:700;color:#5f665d;
+    letter-spacing:-.2px;padding:8px 11px;background:#f7f4ed;border-radius:8px;
+  }
+  .sheet .msg{
+    margin:13px 0 0;font-size:13.5px;line-height:1.62;color:#3f463e;letter-spacing:-.2px;
+  }
+  .sheet .msg code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:#fff1eb;color:var(--accent-deep);padding:1px 5px;border-radius:5px;
+  }
+  .sheet .sub{margin:9px 0 0;font-size:12px;line-height:1.6;color:#8b9187;letter-spacing:-.1px}
+  .sheet .close{
+    display:block;width:100%;margin-top:18px;padding:12px;
+    border:0;border-radius:12px;background:#1c211d;color:#fff;
+    font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+  }
+  .sheet .close:hover{background:#2b322b}
+  .sheet .close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .head-in{height:56px}
+    .brand-txt span{display:none}
+    .badge-test{font-size:10px;padding:5px 9px}
+    .hero{padding:28px 0 20px}
+    .hero p{font-size:13.5px}
+    .filters{top:56px;padding:8px 0 10px}
+    .item{grid-template-columns:40px minmax(0,1fr);padding:15px 14px 14px 4px;border-radius:16px}
+    .rank{font-size:17px;letter-spacing:-.6px;padding-top:0}
+    .item h3{font-size:15.5px;margin-top:7px}
+    .sum{font-size:13px}
+    .why{padding:8px 10px;font-size:12px}
+    .foot{flex-wrap:wrap;gap:9px}
+    .go{padding:9px 13px}
+    .rank{text-align:left;padding-left:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/>
+          <path d="M8.5 8V6.8a3.5 3.5 0 0 1 7 0V8"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>픽딜</b><span>Pickdeal</span></span>
+    </div>
+    <span class="badge-test"><span class="dot" aria-hidden="true"></span>테스트 시안 · GitHub Pages</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">오늘의 큐레이션 · <span id="today">2026.12.02 (수)</span></span>
+    <h1>오늘 뜨는 꿀템 <em>TOP 8</em></h1>
+    <p>남자 스킨케어·가전·생활꿀템 중에서 요즘 반응 좋은 것만 골라 순서대로 정리했어요. 하루 한 번, 이 여덟 개만 보면 됩니다.</p>
+  </section>
+
+  <nav class="filters" aria-label="카테고리 필터">
+    <div class="chips" role="tablist">
+      <button class="chip" role="tab" aria-selected="true" data-filter="all">전체 <span class="n">8</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="skin">남자 스킨케어 <span class="n">3</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="tech">가전·테크 <span class="n">3</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="life">생활꿀템 <span class="n">2</span></button>
+    </div>
+  </nav>
+
+  <ul class="list" id="list">
+
+    <li class="item top" data-cat="skin">
+      <div class="rank">01</div>
+      <div class="body">
+        <div class="meta"><span class="cat skin">남자 스킨케어</span></div>
+        <h3>남성 올인원 스킨 로션 150ml</h3>
+        <p class="sum">세안 후 한 번만 발라도 당김이 덜한 수분 로션.</p>
+        <p class="why"><b>왜 뜨는지</b>아침 준비 시간을 줄이려는 30~40대가 가장 먼저 사는 기본템이에요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>1만 5천원대</b></span>
+          <button class="go" data-name="남성 올인원 스킨 로션 150ml">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item top" data-cat="tech">
+      <div class="rank">02</div>
+      <div class="body">
+        <div class="meta"><span class="cat tech">가전·테크</span></div>
+        <h3>핸디형 무선 미니 청소기</h3>
+        <p class="sum">책상·차량 틈새를 30초에 훑는 소형 무선청소기.</p>
+        <p class="why"><b>왜 뜨는지</b>주말 대청소 대신 매일 1분 청소를 찾는 흐름과 맞아떨어져요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>3만~5만원대</b></span>
+          <button class="go" data-name="핸디형 무선 미니 청소기">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item top" data-cat="life">
+      <div class="rank">03</div>
+      <div class="body">
+        <div class="meta"><span class="cat life">생활꿀템</span></div>
+        <h3>접이식 패브릭 수납 바구니 3종</h3>
+        <p class="sum">안 쓸 땐 접어서 서랍에 넣는 가벼운 정리 바구니.</p>
+        <p class="why"><b>왜 뜨는지</b>이사·계절 정리철마다 다시 찾게 되는, 실패 없는 정리템이에요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>1만원 안팎</b></span>
+          <button class="go" data-name="접이식 패브릭 수납 바구니 3종">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item" data-cat="skin">
+      <div class="rank">04</div>
+      <div class="body">
+        <div class="meta"><span class="cat skin">남자 스킨케어</span></div>
+        <h3>약산성 남성 클렌징 폼 150ml</h3>
+        <p class="sum">세안 뒤 당김과 건조함이 적은 데일리 클렌저.</p>
+        <p class="why"><b>왜 뜨는지</b>피지는 잡고 싶고 얼굴은 당기지 않았으면 하는 남성 클렌저로 꾸준히 회자돼요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>1만원대</b></span>
+          <button class="go" data-name="약산성 남성 클렌징 폼 150ml">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item" data-cat="tech">
+      <div class="rank">05</div>
+      <div class="body">
+        <div class="meta"><span class="cat tech">가전·테크</span></div>
+        <h3>65W 3포트 초소형 충전기</h3>
+        <p class="sum">노트북·폰·이어폰을 한 콘센트에 몰아 꽂는 PD 충전기.</p>
+        <p class="why"><b>왜 뜨는지</b>출장·카페 작업이 늘면서 충전기 하나로 끝내려는 수요가 커졌어요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>2만~3만원대</b></span>
+          <button class="go" data-name="65W 3포트 초소형 충전기">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item" data-cat="life">
+      <div class="rank">06</div>
+      <div class="body">
+        <div class="meta"><span class="cat life">생활꿀템</span></div>
+        <h3>실리콘 접이식 도시락통</h3>
+        <p class="sum">먹고 나면 납작하게 접어 가방에 넣는 도시락통.</p>
+        <p class="why"><b>왜 뜨는지</b>도시락·샐러드 준비는 늘었는데 가방 부피는 줄이고 싶은 사람이 많아요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>1만~2만원대</b></span>
+          <button class="go" data-name="실리콘 접이식 도시락통">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item" data-cat="skin">
+      <div class="rank">07</div>
+      <div class="body">
+        <div class="meta"><span class="cat skin">남자 스킨케어</span></div>
+        <h3>수분 진정 시트 마스크 10매</h3>
+        <p class="sum">주 1~2회, 10분 붙이고 끝내는 진정 마스크.</p>
+        <p class="why"><b>왜 뜨는지</b>면도 후 자극과 건조를 달래려는 남성용 마스크 수요가 이어지고 있어요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>1만원대</b></span>
+          <button class="go" data-name="수분 진정 시트 마스크 10매">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="item" data-cat="tech">
+      <div class="rank">08</div>
+      <div class="body">
+        <div class="meta"><span class="cat tech">가전·테크</span></div>
+        <h3>오픈형 블루투스 이어폰</h3>
+        <p class="sum">귀를 막지 않아 통화와 주변 소리 확인이 편한 오픈형.</p>
+        <p class="why"><b>왜 뜨는지</b>운동·출퇴근용으로 귀가 아프지 않은 이어폰을 찾는 사람이 늘었어요.</p>
+        <div class="foot">
+          <span class="price">참고가<b>3만~6만원대</b></span>
+          <button class="go" data-name="오픈형 블루투스 이어폰">보러가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+
+  <p class="empty" id="empty">이 카테고리는 아직 준비 중이에요. 내일 다시 확인해 주세요.</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="notice">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>
+      </svg>
+      <p><b>※ 현재는 테스트용 시안입니다.</b> 실제 운영 시 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </div>
+    <div class="foot-row">
+      <small>픽딜 · 하루 한 번 꿀템 큐레이션 · 테스트 시안</small>
+      <a class="home" href="../">← 비서실 홈</a>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetMsg">
+  <div class="sheet" role="document">
+    <div class="sheet-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+      </svg>
+    </div>
+    <h2 id="sheetTitle">테스트 시안 안내</h2>
+    <p class="target" id="sheetTarget">선택한 상품</p>
+    <p class="msg" id="sheetMsg">여기에 상범님의 쿠팡파트너스 단축 링크(<code>link.coupang.com/...</code>)가 연결됩니다.</p>
+    <p class="sub">지금은 테스트용 시안이라 외부 쇼핑몰로 이동하지 않습니다. 실제 운영 시에는 상품마다 단축 링크가 붙고, 이 버튼을 누른 기록이 수수료로 이어집니다.</p>
+    <button class="close" id="sheetClose" type="button">확인했어요</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 오늘 날짜 표기 */
+  try {
+    var d = new Date();
+    var days = ["일", "월", "화", "수", "목", "금", "토"];
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var dd = String(d.getDate()).padStart(2, "0");
+    document.getElementById("today").textContent =
+      y + "." + m + "." + dd + " (" + days[d.getDay()] + ")";
+  } catch (e) {}
+
+  /* 카테고리 필터 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+  var empty = document.getElementById("empty");
+
+  function applyFilter(cat) {
+    var shown = 0;
+    items.forEach(function (el) {
+      var hit = cat === "all" || el.getAttribute("data-cat") === cat;
+      el.classList.toggle("is-hidden", !hit);
+      if (hit) {
+        shown += 1;
+        /* 다시 그릴 때 살짝 떠오르는 효과 */
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
+      }
+    });
+    empty.classList.toggle("show", shown === 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.setAttribute("aria-selected", "false"); });
+      chip.setAttribute("aria-selected", "true");
+      applyFilter(chip.getAttribute("data-filter"));
+    });
+  });
+
+  /* 보러가기 → 링크 안내 모달 */
+  var backdrop = document.getElementById("backdrop");
+  var target = document.getElementById("sheetTarget");
+  var closeBtn = document.getElementById("sheetClose");
+  var lastFocused = null;
+
+  function openSheet(name) {
+    lastFocused = document.activeElement;
+    target.textContent = name || "선택한 상품";
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function closeSheet() {
+    backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  document.querySelectorAll(".go").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openSheet(btn.getAttribute("data-name"));
+    });
+  });
+  closeBtn.addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", function (e) {
+    if (e.target === backdrop) closeSheet();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeSheet();
+  });
+})();
+</script>
+</body>
+</html>
