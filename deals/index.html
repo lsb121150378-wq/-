@@ -83,7 +83,11 @@
   .filters{
     position:sticky;top:62px;z-index:25;
     padding:10px 0 12px;margin-bottom:6px;
-    background:linear-gradient(var(--bg) 82%,rgba(250,247,241,0));
+    background:var(--bg);
+  }
+  .filters::after{
+    content:"";position:absolute;left:-20px;right:-20px;bottom:-16px;height:16px;
+    background:linear-gradient(var(--bg),rgba(250,247,241,0));pointer-events:none;
   }
   .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
   .chips::-webkit-scrollbar{display:none}
@@ -145,7 +149,7 @@
   }
   .foot{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2);
+    margin-top:13px;padding-top:12px;border-top:1px dashed #e5dccb;
   }
   .price{font-size:12px;color:var(--muted);letter-spacing:-.1px}
   .price b{font-size:13.5px;font-weight:800;color:#2c332c;margin-left:5px;letter-spacing:-.2px}
@@ -236,7 +240,8 @@
     .badge-test{font-size:10px;padding:5px 9px}
     .hero{padding:28px 0 20px}
     .hero p{font-size:13.5px}
-    .filters{top:56px;padding:8px 0 10px}
+    .filters{top:56px;padding:8px 0 12px}
+    .filters::after{left:-16px;right:-16px}
     .item{grid-template-columns:40px minmax(0,1fr);padding:15px 14px 14px 4px;border-radius:16px}
     .rank{font-size:17px;letter-spacing:-.6px;padding-top:0}
     .item h3{font-size:15.5px;margin-top:7px}
