@@ -219,7 +219,7 @@
     position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;
     background:#fff;border:1px solid var(--line-2);
   }
-  .thumb img{display:block;width:100%;height:100%;object-fit:contain}
+  .thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
   .thumb.is-empty{display:none}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .item.is-hidden{display:none}
@@ -351,10 +351,10 @@
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
   .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .sheet-thumb{
-    margin:14px 0 0;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
+    position:relative;margin:14px 0 0;height:170px;border-radius:12px;overflow:hidden;
     background:#fff;border:1px solid var(--line-2);
   }
-  .sheet-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+  .sheet-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
   .sheet-thumb.is-empty{display:none}
   .sheet .cat{font-size:10.5px}
   .sheet h2{margin:8px 0 0;font-size:17px;font-weight:800;letter-spacing:-.45px;line-height:1.4}
@@ -2066,7 +2066,8 @@
 
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
-    closeBtn.focus();
+    document.querySelector(".sheet").scrollTop = 0;
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
   }
 
   function closeSheet() {

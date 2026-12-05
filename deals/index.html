@@ -208,12 +208,19 @@
   /* ---------- list ---------- */
   .list{list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column;gap:10px}
   .item{
-    display:grid;grid-template-columns:58px minmax(0,1fr);
+    display:grid;grid-template-columns:42px 176px minmax(0,1fr);column-gap:16px;
     background:var(--card);border:1px solid var(--line);
     border-radius:var(--radius);box-shadow:var(--shadow);
     padding:18px 18px 16px 10px;
     animation:rise .26s ease both;
   }
+  .thumb{
+    grid-column:2;grid-row:1;align-self:start;
+    position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;
+    background:#fff;border:1px solid var(--line-2);
+  }
+  .thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+  .thumb.is-empty{display:none}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .item.is-hidden{display:none}
   .rank{
@@ -224,7 +231,7 @@
   .rank.past{font-size:11px;letter-spacing:-.3px;color:#b5b1a6;padding-top:4px}
   .item.top .rank{color:var(--accent)}
   .item.top{background:linear-gradient(180deg,#fffdf9,#fffaf5)}
-  .body{min-width:0}
+  .body{grid-column:3;grid-row:1;min-width:0}
   .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .cat{
     display:inline-flex;align-items:center;
@@ -343,6 +350,12 @@
   }
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
   .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sheet-thumb{
+    position:relative;margin:14px 0 0;height:170px;border-radius:12px;overflow:hidden;
+    background:#fff;border:1px solid var(--line-2);
+  }
+  .sheet-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+  .sheet-thumb.is-empty{display:none}
   .sheet .cat{font-size:10.5px}
   .sheet h2{margin:8px 0 0;font-size:17px;font-weight:800;letter-spacing:-.45px;line-height:1.4}
   .sheet .brandline{margin:5px 0 0;font-size:12px;color:#8b9187;letter-spacing:-.1px}
@@ -414,9 +427,11 @@
     .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible}
     .chip{justify-content:center;padding:10px 8px;font-size:13px}
     .chip[data-filter="all"]{grid-column:1 / -1}
-    .item{grid-template-columns:40px minmax(0,1fr);padding:15px 14px 14px 4px;border-radius:16px}
-    .rank{font-size:17px;letter-spacing:-.6px;padding-top:0;text-align:left;padding-left:6px}
+    .item{grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:10px;padding:14px 14px 14px 4px;border-radius:16px}
+    .rank{grid-column:1;grid-row:1;font-size:17px;letter-spacing:-.6px;padding-top:0;text-align:left;padding-left:6px}
     .rank.past{font-size:10px;padding-top:2px}
+    .thumb{grid-column:2;grid-row:1;aspect-ratio:16/10;border-radius:12px}
+    .body{grid-column:2;grid-row:2}
     .item h3{font-size:15.5px;margin-top:7px}
     .sum{font-size:13px}
     .why{padding:8px 10px;font-size:12px}
@@ -572,6 +587,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+
+    <div class="sheet-thumb" id="sheetThumb"><img id="sheetImg" alt=""></div>
 
     <div class="pricebox"><span>참고가</span><b id="sheetPrice"></b><span id="sheetPriceNote"></span></div>
 
@@ -1743,6 +1760,18 @@
       rank.className = isPast ? "rank past" : "rank";
       rank.textContent = isPast ? "지난" : (rankNo < 10 ? "0" + rankNo : String(rankNo));
 
+      var thumb = document.createElement("div");
+      thumb.className = "thumb";
+      var timg = document.createElement("img");
+      timg.src = "./img/" + p.id + ".webp";
+      timg.alt = p.name;
+      timg.width = 176;
+      timg.height = 176;
+      timg.loading = "lazy";
+      timg.decoding = "async";
+      timg.onerror = function () { thumb.className = "thumb is-empty"; };
+      thumb.appendChild(timg);
+
       var body = document.createElement("div");
       body.className = "body";
 
@@ -1821,6 +1850,7 @@
       body.appendChild(admark);
 
       li.appendChild(rank);
+      li.appendChild(thumb);
       li.appendChild(body);
       listEl.appendChild(li);
       visibleEls.push(li);
@@ -1965,6 +1995,8 @@
   var elChk = document.getElementById("sheetChk");
   var elLinks = document.getElementById("sheetLinks");
   var elTip = document.getElementById("sheetTip");
+  var elThumb = document.getElementById("sheetThumb");
+  var elImg = document.getElementById("sheetImg");
   var closeBtn = document.getElementById("sheetClose");
   var xBtn = document.getElementById("sheetX");
   var lastFocused = null;
@@ -1976,6 +2008,10 @@
 
     elCat.textContent = p.catName;
     elCat.className = "cat " + p.cls;
+    elThumb.className = "sheet-thumb";
+    elImg.onerror = function () { elThumb.className = "sheet-thumb is-empty"; };
+    elImg.src = "./img/" + p.id + ".webp";
+    elImg.alt = p.name + " 상품 이미지";
     elTitle.textContent = p.name;
     elBrand.textContent = p.brand;
     elPrice.textContent = p.price;
@@ -2030,7 +2066,8 @@
 
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
-    closeBtn.focus();
+    document.querySelector(".sheet").scrollTop = 0;
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
   }
 
   function closeSheet() {
