@@ -111,6 +111,19 @@
     font-size:11.5px;color:#8b9187;letter-spacing:-.1px;
   }
   .hero .stamp svg{width:13px;height:13px;flex:0 0 auto;color:#a9aea5}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+  .hero-meta .stamp{margin-top:0}
+  /* 투데이·누적 방문자 배지 */
+  .visits{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;white-space:nowrap;
+    font-size:11.5px;font-weight:700;letter-spacing:-.1px;
+    color:#6d7468;background:#fff;border:1px solid var(--line);
+    box-shadow:0 1px 2px rgba(40,44,38,.04);
+  }
+  .visits svg{width:13px;height:13px;flex:0 0 auto;color:#9aa094}
+  .visits b{font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .visits[hidden]{display:none}
 
   /* ---------- search ---------- */
   .search-area{margin:20px 0 6px}
@@ -418,6 +431,8 @@
     .badge-live{font-size:10px;padding:5px 9px}
     .hero{padding:28px 0 16px}
     .hero p{font-size:13.5px}
+    .hero-meta{gap:7px 9px;margin-top:11px}
+    .visits{font-size:10.5px;padding:4px 9px}
     .search-box{height:48px}
     #dealSearch{font-size:14px}
     .npay-banner{margin-top:14px;padding:12px 13px;gap:9px;border-radius:14px}
@@ -469,10 +484,17 @@
     <span class="eyebrow">오늘의 큐레이션 · <span id="today">2026.12.08 (화)</span></span>
     <h1>오늘 뜨는 꿀템 <em>TOP 8</em></h1>
     <p>직장인·자취생이 실제로 많이 사는 가전·수납·생활·데일리 케어 제품만 골랐어요. 가격과 스펙, 사기 전에 확인할 점까지 한 카드에 정리했습니다.</p>
-    <span class="stamp">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      가격은 2026년 12월 8일 확인 기준 참고가예요
-    </span>
+    <div class="hero-meta">
+      <span class="stamp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        가격은 2026년 12월 8일 확인 기준 참고가예요
+      </span>
+      <!-- 픽딜 방문자 배지 (한국 시간 기준 오늘·누적) : 자정 상품 교체 시 이 블록과 아래 방문자 스크립트를 지우지 마세요 -->
+      <span class="visits" id="visitBadge" hidden title="한국 시간 기준 오늘 방문자 수와 누적 방문자 수">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>
+        오늘 <b id="visitsToday">–</b> · 누적 <b id="visitsTotal">–</b>
+      </span>
+    </div>
   </section>
 
   <section class="search-area" aria-label="꿀템 검색">
@@ -2707,6 +2729,73 @@
 
   /* 첫 상태 */
   apply();
+})();
+</script>
+
+<!-- 픽딜 방문자 카운터 (무료 카운터 API abacus.jasoncameron.dev, 비동기).
+     실패해도 페이지 본문·상품 카드 렌더링에는 전혀 영향을 주지 않습니다.
+     자정 상품 교체 작업 때도 이 스크립트와 위의 .visits 배지(#visitBadge)는 지우지 마세요. -->
+<script>
+(function () {
+  "use strict";
+  var API = "https://abacus.jasoncameron.dev";
+  var NS = "pickdeal-deals";
+  var badge = document.getElementById("visitBadge");
+  var elToday = document.getElementById("visitsToday");
+  var elTotal = document.getElementById("visitsTotal");
+  if (!badge || !elToday || !elTotal || !window.fetch) return;
+
+  /* 한국 시간(Asia/Seoul) 기준 YYYY-MM-DD */
+  function kstDate() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2);
+    }
+  }
+
+  function sGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sSet(k) { try { window.sessionStorage.setItem(k, "1"); } catch (e) {} }
+
+  function call(path) {
+    return fetch(API + "/" + path, { cache: "no-store", mode: "cors" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || typeof j.value !== "number" || !isFinite(j.value)) throw new Error("bad payload");
+        return j.value;
+      });
+  }
+
+  /* 같은 세션에서는 1회만 증가시키고, 이후에는 현재 값만 읽기 */
+  function count(key, flag) {
+    if (sGet(flag)) {
+      return call("get/" + NS + "/" + key).catch(function () {
+        return call("hit/" + NS + "/" + key).then(function (v) { sSet(flag); return v; });
+      });
+    }
+    return call("hit/" + NS + "/" + key).then(function (v) { sSet(flag); return v; });
+  }
+
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+
+  var day = kstDate();
+  var got = {};
+  var left = 2;
+  function done() {
+    if (--left > 0) return;
+    try {
+      if (got.day == null && got.total == null) return;  /* 둘 다 실패하면 배지를 띄우지 않음 */
+      if (got.day != null) elToday.textContent = fmt(got.day);
+      if (got.total != null) elTotal.textContent = fmt(got.total);
+      badge.hidden = false;
+    } catch (e) {}
+  }
+
+  try {
+    count("today-" + day, "pd_visit_day_" + day).then(function (v) { got.day = v; done(); }, function () { done(); });
+    count("total-visits", "pd_visit_total").then(function (v) { got.total = v; done(); }, function () { done(); });
+  } catch (e) {}
 })();
 </script>
 </body>
