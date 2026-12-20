@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#120e36">
 <meta name="format-detection" content="telephone=no">
-<title>픽딜 게임 모음 · 타워 스택 · 스틱 브릿지 · 스핀 핀</title>
-<meta name="description" content="한 손가락으로 즐기는 5초 타이밍 게임 3종. 타워 스택, 스틱 브릿지, 스핀 핀을 바로 플레이하고 오늘의 픽딜 꿀템도 구경하세요.">
-<meta property="og:title" content="픽딜 게임 모음 · 타워 스택 · 스틱 브릿지 · 스핀 핀">
-<meta property="og:description" content="한 손가락으로 즐기는 5초 타이밍 게임 3종! 오늘의 픽딜 꿀템도 함께 구경하세요.">
+<title>픽딜 게임 모음 · 무료 미니게임 6종 (타워 스택 · 스틱 브릿지 · 스핀 핀 · 지그재그 대시 · 나이프 샷 · 스카이 홉)</title>
+<meta name="description" content="한 손가락으로 즐기는 무료 미니게임 6종. 타워 스택, 스틱 브릿지, 스핀 핀, 지그재그 대시, 나이프 샷, 스카이 홉을 바로 플레이하고 오늘의 픽딜 꿀템도 구경하세요.">
+<meta property="og:title" content="픽딜 게임 모음 · 무료 미니게임 6종">
+<meta property="og:description" content="한 손가락으로 즐기는 무료 미니게임 6종! 오늘의 픽딜 꿀템도 함께 구경하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lsb121150378-wq.github.io/-/games/">
 <link rel="canonical" href="https://lsb121150378-wq.github.io/-/games/">
@@ -147,6 +147,10 @@ body::before {
 .game-card.c-tower { --glow: rgba(255, 166, 63, 0.26); --ico-bg: linear-gradient(180deg, rgba(255, 224, 138, 0.36), rgba(255, 140, 60, 0.22)); --tag-bg: #FFD76A; --tag-fg: #3C1A00; }
 .game-card.c-bridge { --glow: rgba(86, 190, 255, 0.24); --ico-bg: linear-gradient(180deg, rgba(159, 231, 255, 0.34), rgba(58, 166, 240, 0.20)); --tag-bg: #9FE7FF; --tag-fg: #08324A; }
 .game-card.c-spin { --glow: rgba(125, 227, 255, 0.22); --ico-bg: linear-gradient(180deg, rgba(140, 255, 210, 0.32), rgba(52, 200, 164, 0.20)); --tag-bg: #8CFFD2; --tag-fg: #063B2C; }
+.game-card.c-zig { --glow: rgba(255, 92, 240, 0.22); --ico-bg: linear-gradient(180deg, rgba(255, 190, 250, 0.34), rgba(180, 90, 255, 0.20)); --tag-bg: #FFD166; --tag-fg: #3C1A00; }
+.game-card.c-knife { --glow: rgba(255, 110, 140, 0.20); --ico-bg: linear-gradient(180deg, rgba(255, 180, 196, 0.32), rgba(255, 93, 110, 0.18)); --tag-bg: #FF9DB0; --tag-fg: #4A0A16; }
+.game-card.c-sky { --glow: rgba(140, 255, 210, 0.22); --ico-bg: linear-gradient(180deg, rgba(185, 255, 228, 0.34), rgba(64, 200, 160, 0.20)); --tag-bg: #8CFFD2; --tag-fg: #063B2C; }
+.game-tag.new-tag { background: #FF5D6E; color: #fff; box-shadow: 0 2px 8px rgba(255, 93, 110, 0.45); }
 
 /* ---------- deals button (게임 목록 한가운데 자동 배치) ---------- */
 .deals-btn {
@@ -206,7 +210,7 @@ body::before {
   <header class="hero">
     <span class="eyebrow">한 손가락 5초 타이밍 게임</span>
     <h1>픽딜 <em>게임 모음</em></h1>
-    <p>설치 없이 탭 한 번으로 시작하는 타임 킬러 3종!<br>최고 기록에 도전해 보세요.</p>
+    <p>설치 없이 탭 한 번으로 시작하는 무료 미니게임 6종!<br>주간 TOP 3 최고 기록에 도전해 보세요.</p>
   </header>
 
   <nav class="games" aria-label="픽딜 게임 목록과 꿀템 링크">
@@ -230,13 +234,6 @@ body::before {
       <span class="game-play">플레이</span>
     </a>
 
-    <!-- 게임 카드가 늘어나면 아래 스크립트가 항상 한가운데(Math.ceil(n/2)번째 카드 뒤)로 옮겨 둡니다 -->
-    <a class="deals-btn" href="../deals/" aria-label="오늘의 픽딜 꿀템 보러가기">
-      <span class="deals-badge" aria-hidden="true">PICK</span>
-      <span aria-hidden="true">🛍️</span>
-      <span>오늘의 픽딜 꿀템 보러가기</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
 
     <a class="game-card c-spin" href="../game3/" aria-label="스핀 핀 게임 시작하기">
       <span class="game-ico" aria-hidden="true">🎯</span>
@@ -247,10 +244,48 @@ body::before {
       </span>
       <span class="game-play">플레이</span>
     </a>
+
+    <!-- 게임 카드가 늘어나면 아래 스크립트가 항상 한가운데(Math.ceil(n/2)번째 카드 뒤)로 옮겨 둡니다 -->
+    <a class="deals-btn" href="../deals/" aria-label="오늘의 픽딜 꿀템 보러가기">
+      <span class="deals-badge" aria-hidden="true">PICK</span>
+      <span aria-hidden="true">🛍️</span>
+      <span>오늘의 픽딜 꿀템 보러가기</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="game-card c-zig" href="../game4/" aria-label="지그재그 대시 게임 시작하기">
+      <span class="game-ico" aria-hidden="true">⚡</span>
+      <span class="game-info">
+        <span class="game-name">지그재그 대시 <span class="game-tag">코너링</span> <span class="game-tag new-tag">NEW</span></span>
+        <span class="game-desc">탭 한 번으로 90° 방향 전환! 좁은 네온 길 위를 코너링하며 질주해요.</span>
+        <span class="game-best" data-best="zig_dash_best_score" data-unit="칸" hidden>최고 기록 <b>0</b>칸</span>
+      </span>
+      <span class="game-play">플레이</span>
+    </a>
+
+    <a class="game-card c-knife" href="../game5/" aria-label="나이프 샷 게임 시작하기">
+      <span class="game-ico" aria-hidden="true">🔪</span>
+      <span class="game-info">
+        <span class="game-name">나이프 샷 <span class="game-tag">조준</span> <span class="game-tag new-tag">NEW</span></span>
+        <span class="game-desc">돌아가는 타겟의 빈칸에 타이밍 맞춰 칼을 꽂아요. 칼끼리 부딪히면 끝!</span>
+        <span class="game-best" data-best="knife_shot_best_score" data-unit="개" hidden>최고 기록 <b>0</b>개</span>
+      </span>
+      <span class="game-play">플레이</span>
+    </a>
+
+    <a class="game-card c-sky" href="../game6/" aria-label="스카이 홉 게임 시작하기">
+      <span class="game-ico" aria-hidden="true">🦘</span>
+      <span class="game-info">
+        <span class="game-name">스카이 홉 <span class="game-tag">컨트롤</span> <span class="game-tag new-tag">NEW</span></span>
+        <span class="game-desc">누른 만큼 점프해서 하늘 발판을 건너요. 중앙 착지면 PERFECT 콤보!</span>
+        <span class="game-best" data-best="sky_hop_best_score" data-unit="발판" hidden>최고 기록 <b>0</b>발판</span>
+      </span>
+      <span class="game-play">플레이</span>
+    </a>
   </nav>
 
   <footer class="foot">
-    <p>픽딜 게임 3종은 무료로 즐길 수 있어요 · <a href="https://www.instagram.com/pic.kdeal/" target="_blank" rel="noopener noreferrer">@pic.kdeal</a></p>
+    <p>픽딜 게임 6종은 무료로 즐길 수 있어요 · <a href="https://www.instagram.com/pic.kdeal/" target="_blank" rel="noopener noreferrer">@pic.kdeal</a></p>
   </footer>
 </main>
 
