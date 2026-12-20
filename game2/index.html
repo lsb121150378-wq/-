@@ -355,6 +355,163 @@ body {
     box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 90px rgba(120, 90, 255, 0.16);
   }
 }
+
+/* ---------- 픽딜 5초 광고 오버레이 (3번째 판부터) ---------- */
+.pkad {
+  position: absolute; inset: 0; z-index: 60;
+  display: flex; flex-direction: column;
+  pointer-events: auto;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 184, 63, 0.22), rgba(255, 184, 63, 0) 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(255, 107, 107, 0.15), rgba(255, 107, 107, 0) 60%),
+    linear-gradient(180deg, #15103c 0%, #0a0724 55%, #05040f 100%);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+  -webkit-user-select: none; user-select: none;
+}
+.pkad.show { opacity: 1; visibility: visible; }
+.pkad::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.075) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.12));
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.12));
+}
+.pkad-inner {
+  position: relative; z-index: 1;
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 12px);
+}
+.pkad-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkad-brand {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; letter-spacing: 0.02em; color: #FFE08A;
+}
+.pkad-logo {
+  width: 22px; height: 22px; border-radius: 7px;
+  background: linear-gradient(180deg, #FFE38B, #FF9B2E); color: #3C1A00;
+  display: grid; place-items: center; font-family: 'Black Han Sans', 'Jua', sans-serif; font-size: 13px; line-height: 1;
+  box-shadow: 0 2px 0 #C26A14;
+}
+.pkad-timer {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px 6px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.20);
+  font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.86);
+}
+.pkad-timer b {
+  display: inline-block; min-width: 20px; text-align: center;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 800; font-size: 22px; line-height: 1;
+  color: #FFD76A; font-variant-numeric: tabular-nums;
+}
+.pkad-timer b.tick { animation: pkadTick 0.34s cubic-bezier(0.2, 0.8, 0.3, 1.2); }
+@keyframes pkadTick { 0% { transform: scale(1.35); color: #fff; } 100% { transform: scale(1); } }
+.pkad-head { text-align: center; padding: 2px 0 0; }
+.pkad-eyebrow {
+  display: inline-block; margin-bottom: 7px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255, 211, 102, 0.14); border: 1px solid rgba(255, 211, 102, 0.35);
+  color: #FFE08A; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+}
+.pkad-title {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400;
+  font-size: clamp(24px, 7.2vw, 30px); line-height: 1.22; letter-spacing: -0.01em;
+  color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+.pkad-title em { font-style: normal; color: #FFD76A; }
+.pkad-sub { margin: 7px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, 0.72); }
+.pkad-cards {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  overflow: hidden;
+}
+.pkad-card {
+  display: flex; align-items: stretch; gap: 12px; padding: 10px;
+  border-radius: 20px; text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.pkad-card:active { transform: scale(0.985); background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.09)); }
+.pkad-thumb {
+  flex: none; width: 96px; height: 96px; border-radius: 14px; overflow: hidden;
+  background: #fff; display: grid; place-items: center;
+}
+.pkad-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pkad-thumb.is-empty::after { content: '🛍️'; font-size: 34px; background: #2a2358; }
+.pkad-thumb.is-empty { background: #2a2358; }
+.pkad-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 2px 2px 2px 0; }
+.pkad-cat {
+  align-self: flex-start; padding: 2px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+  color: #FFE08A; background: rgba(255, 211, 102, 0.14); border: 1px solid rgba(255, 211, 102, 0.28);
+}
+.pkad-name {
+  margin: 0; font-size: 14px; font-weight: 700; line-height: 1.32; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pkad-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.pkad-price {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 800; font-size: 19px; line-height: 1;
+  color: #FFD76A; white-space: nowrap;
+}
+.pkad-cta {
+  flex: none; display: inline-flex; align-items: center;
+  padding: 6px 10px; border-radius: 999px;
+  background: linear-gradient(180deg, #FFE38B 0%, #FFB83F 100%);
+  color: #3C1A00; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12.5px; letter-spacing: 0.01em; white-space: nowrap;
+  box-shadow: 0 3px 0 #C26A14;
+}
+.pkad-empty {
+  margin: 0; padding: 22px 16px; text-align: center; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07); border: 1px dashed rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.82); font-size: 14px; line-height: 1.5;
+}
+.pkad-progress { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.pkad-progress i {
+  display: block; height: 100%; width: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #FFE38B, #FFB83F);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+.pkad-continue {
+  pointer-events: auto; width: 100%; height: 50px; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; letter-spacing: 0.01em;
+  cursor: default;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.pkad-continue:disabled { opacity: 0.72; }
+.pkad-continue.ready {
+  cursor: pointer; color: #3C1A00; border-color: transparent;
+  background: linear-gradient(180deg, #FFE38B 0%, #FFB83F 58%, #FF9B2E 100%);
+  box-shadow: 0 4px 0 #C26A14, 0 10px 22px rgba(255, 150, 50, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+.pkad-continue.ready:active { transform: translateY(2px); }
+.pkad-all {
+  display: block; text-align: center; padding: 10px 8px; border-radius: 14px;
+  font-size: 13.5px; font-weight: 700; color: rgba(255, 255, 255, 0.86); text-decoration: none;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.pkad-all:active { background: rgba(255, 255, 255, 0.14); }
+.pkad-note { margin: 0; text-align: center; font-size: 10.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.45); }
+@media (max-height: 720px) {
+  .pkad-thumb { width: 78px; height: 78px; }
+  .pkad-name { font-size: 13px; }
+  .pkad-title { font-size: 22px; }
+  .pkad-sub { display: none; }
+  .pkad-note { display: none; }
+  .pkad-continue { height: 46px; font-size: 16.5px; }
+  .pkad-inner { gap: 8px; }
+}
+@media (max-width: 350px) {
+  .pkad-thumb { width: 80px; height: 80px; }
+  .pkad-cta { font-size: 11.5px; padding: 5px 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -453,6 +610,25 @@ body {
       </a>
     </div>
   </section>
+
+  <section id="pkAd" class="pkad" hidden role="dialog" aria-modal="true" aria-label="오늘의 픽딜 꿀템 광고">
+    <div class="pkad-inner">
+      <div class="pkad-top">
+        <span class="pkad-brand"><span class="pkad-logo" aria-hidden="true">P</span>픽딜 PICKDEAL</span>
+        <span class="pkad-timer"><span>다음 판까지</span><b id="pkAdCount">5</b><span>초</span></span>
+      </div>
+      <div class="pkad-head">
+        <span class="pkad-eyebrow">오늘의 꿀템 · 광고</span>
+        <h2 class="pkad-title">잠깐, 다음 판 가기 전에<br><em>오늘의 픽딜 꿀템</em> 어때요?</h2>
+        <p class="pkad-sub">직장인·자취생이 실제로 많이 사는 오늘의 꿀템만 모았어요</p>
+      </div>
+      <div id="pkAdCards" class="pkad-cards" aria-live="polite"></div>
+      <div class="pkad-progress" aria-hidden="true"><i id="pkAdBar"></i></div>
+      <button id="pkAdContinue" class="pkad-continue" type="button" disabled>바로 계속하기</button>
+      <a id="pkAdAll" class="pkad-all" href="https://lsb121150378-wq.github.io/-/deals/" target="_blank" rel="noopener noreferrer">오늘의 픽딜 꿀템 전체 보기 →</a>
+      <p class="pkad-note">광고 · 제휴 링크로 구매하면 픽딜에 일정 수수료가 지급됩니다</p>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -482,6 +658,250 @@ body {
     newRecord: document.getElementById('newRecord'),
     retryBtn: document.getElementById('retryBtn'),
   };
+
+  /* ============================================================
+     픽딜 5초 광고 (3번째 판부터 '다시 하기' 시 노출)
+     ============================================================ */
+  const KEY_PLAY_COUNT = 'stick_bridge_play_count';
+  const DEALS_URL = '../deals/';
+  const DEALS_FALLBACK_URL = 'https://lsb121150378-wq.github.io/-/deals/';
+  const AD_SECONDS = 5;
+  const AD_DEALS_BASE = '../deals/img/';
+
+  let playCount = 1;
+  try {
+    const savedPc = parseInt(sessionStorage.getItem(KEY_PLAY_COUNT) || '', 10);
+    if (Number.isFinite(savedPc) && savedPc >= 1) playCount = savedPc;
+  } catch (e) {}
+  function savePlayCount() {
+    try { sessionStorage.setItem(KEY_PLAY_COUNT, String(playCount)); } catch (e) {}
+  }
+  savePlayCount();
+
+  const adEls = {
+    root: document.getElementById('pkAd'),
+    count: document.getElementById('pkAdCount'),
+    bar: document.getElementById('pkAdBar'),
+    cards: document.getElementById('pkAdCards'),
+    continueBtn: document.getElementById('pkAdContinue'),
+    allLink: document.getElementById('pkAdAll'),
+  };
+  const adState = { open: false, onDone: null, raf: 0, timer: 0, deals: null, loading: false, promise: null };
+
+  function jstr(raw) {
+    return String(raw).replace(/\\(["\\\/])/g, '$1').replace(/\\n/g, ' ').trim();
+  }
+  function parseDealsHtml(html) {
+    const out = [];
+    try {
+      const readMap = (name) => {
+        const map = {};
+        const mm = html.match(new RegExp('var\\s+' + name + '\\s*=\\s*\\{([\\s\\S]*?)\\}'));
+        if (!mm) return map;
+        const re = /(\w+)\s*:\s*"([^"]+)"/g;
+        let kv;
+        while ((kv = re.exec(mm[1]))) map[kv[1]] = kv[2];
+        return map;
+      };
+      const OH = readMap('OH');
+      const ALI = readMap('ALI');
+      const LP = (host, merchant, target) => 'https://' + host + '/click.php?m=' + merchant +
+        '&a=A100710980&l=9999&l_cd1=3&l_cd2=0&tu=' + encodeURIComponent(target);
+      const GM = (kw) => LP('newtip.net', 'gmarket', 'https://browse.gmarket.co.kr/search?keyword=' + encodeURIComponent(kw));
+      const LO = (kw) => LP('bestmore.net', 'lotteon', 'https://www.lotteon.com/csearch/search/search?render=search&platform=pc&q=' + encodeURIComponent(kw) + '&mallId=1&sort=ranking');
+      const entryRe = /\{\s*id:\s*"([^"]+)",\s*on:\s*"(today|past)",\s*cat:\s*"([^"]*)",\s*catName:\s*"([^"]*)",\s*cls:\s*"([^"]*)",([\s\S]*?)keywords:\s*\[[^\]]*\]/g;
+      let m;
+      while ((m = entryRe.exec(html))) {
+        if (m[2] !== 'today') continue;
+        const body = m[6];
+        const nameM = body.match(/\bname:\s*"((?:[^"\\]|\\.)*)"/);
+        const priceM = body.match(/\bprice:\s*"((?:[^"\\]|\\.)*)"/);
+        const ctaM = body.match(/\bcta:\s*\{[^}]*?\bhref:\s*([^,}]+)/);
+        const name = nameM ? jstr(nameM[1]) : '';
+        const price = priceM ? jstr(priceM[1]) : '';
+        let href = '';
+        if (ctaM) {
+          const expr = ctaM[1].trim();
+          let x;
+          if ((x = expr.match(/^"([^"]+)"$/))) href = jstr(x[1]);
+          else if ((x = expr.match(/^OH\.(\w+)$/))) href = OH[x[1]] || '';
+          else if ((x = expr.match(/^ALI\.(\w+)$/))) href = ALI[x[1]] || '';
+          else if ((x = expr.match(/^GM\(\s*"((?:[^"\\]|\\.)*)"\s*\)$/))) href = GM(jstr(x[1]));
+          else if ((x = expr.match(/^LO\(\s*"((?:[^"\\]|\\.)*)"\s*\)$/))) href = LO(jstr(x[1]));
+          else if ((x = expr.match(/^CJ\(\s*"((?:[^"\\]|\\.)*)"\s*\)$/))) href = LP('linkmoa.kr', 'cjbrand', jstr(x[1]));
+          else if ((x = expr.match(/^D\s*\+\s*encodeURIComponent\(\s*"((?:[^"\\]|\\.)*)"\s*\)$/))) href = 'https://search.danawa.com/dsearch.php?query=' + encodeURIComponent(jstr(x[1]));
+        }
+        if (!name || !/^https?:\/\//.test(href)) continue;
+        out.push({ id: m[1], catName: jstr(m[4]), cls: m[5], name: name, price: price, href: href });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function fetchDeals(url) {
+    return fetch(url, { cache: 'no-cache' }).then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(parseDealsHtml);
+  }
+  function loadDeals() {
+    if (adState.deals && adState.deals.length) return Promise.resolve(adState.deals);
+    if (adState.loading) return adState.promise;
+    adState.loading = true;
+    adState.promise = fetchDeals(DEALS_URL)
+      .catch(() => fetchDeals(DEALS_FALLBACK_URL))
+      .then((list) => {
+        adState.loading = false;
+        if (list && list.length) adState.deals = list;
+        return adState.deals || [];
+      })
+      .catch(() => { adState.loading = false; return adState.deals || []; });
+    return adState.promise;
+  }
+  function pickAdDeals() {
+    const list = (adState.deals || []).slice();
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    if (!list.length) return [];
+    const n = list.length >= 2 && Math.random() < 0.6 ? 2 : 1;
+    return list.slice(0, n);
+  }
+  function renderAdCards(list) {
+    if (!adEls.cards) return;
+    adEls.cards.innerHTML = '';
+    if (!list.length) {
+      const p = document.createElement('p');
+      p.className = 'pkad-empty';
+      p.textContent = '지금은 오늘의 꿀템을 불러오지 못했어요. 아래 버튼으로 오늘의 꿀템을 확인해 주세요!';
+      adEls.cards.appendChild(p);
+      return;
+    }
+    list.forEach((d) => {
+      const a = document.createElement('a');
+      a.className = 'pkad-card';
+      a.href = d.href;
+      a.target = '_blank';
+      a.rel = 'noopener sponsored';
+      a.setAttribute('aria-label', d.name + ' 최저가 보러가기 (새 창)');
+      a.dataset.dealId = d.id;
+
+      const thumb = document.createElement('div');
+      thumb.className = 'pkad-thumb';
+      const img = document.createElement('img');
+      img.src = AD_DEALS_BASE + d.id + '.webp';
+      img.alt = d.name;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      img.onerror = function () { img.remove(); thumb.classList.add('is-empty'); };
+      thumb.appendChild(img);
+
+      const body = document.createElement('div');
+      body.className = 'pkad-body';
+      if (d.catName) {
+        const cat = document.createElement('span');
+        cat.className = 'pkad-cat';
+        cat.textContent = d.catName;
+        body.appendChild(cat);
+      }
+      const nm = document.createElement('h3');
+      nm.className = 'pkad-name';
+      nm.textContent = d.name;
+      body.appendChild(nm);
+
+      const foot = document.createElement('div');
+      foot.className = 'pkad-foot';
+      const pr = document.createElement('b');
+      pr.className = 'pkad-price';
+      pr.textContent = d.price || '';
+      foot.appendChild(pr);
+      const cta = document.createElement('span');
+      cta.className = 'pkad-cta';
+      cta.textContent = '최저가 보러가기 →';
+      foot.appendChild(cta);
+      body.appendChild(foot);
+
+      a.appendChild(thumb);
+      a.appendChild(body);
+      adEls.cards.appendChild(a);
+    });
+  }
+  function finishAdCountdown() {
+    if (!adState.open) return;
+    cancelAnimationFrame(adState.raf);
+    if (adEls.count) adEls.count.textContent = '0';
+    if (adEls.bar) adEls.bar.style.transform = 'scaleX(1)';
+    if (adEls.continueBtn) {
+      adEls.continueBtn.disabled = false;
+      adEls.continueBtn.classList.add('ready');
+      adEls.continueBtn.textContent = '바로 계속하기 →';
+    }
+    clearTimeout(adState.timer);
+    adState.timer = setTimeout(closeDealsAd, 320);
+  }
+  function closeDealsAd() {
+    if (!adState.open) return;
+    adState.open = false;
+    cancelAnimationFrame(adState.raf);
+    clearTimeout(adState.timer);
+    adEls.root.classList.remove('show');
+    adEls.root.hidden = true;
+    const cb = adState.onDone;
+    adState.onDone = null;
+    if (cb) cb();
+  }
+  function showDealsAd(onDone) {
+    if (adState.open || !adEls.root) { if (onDone) onDone(); return; }
+    adState.open = true;
+    adState.onDone = onDone;
+    if (adEls.continueBtn) {
+      adEls.continueBtn.disabled = true;
+      adEls.continueBtn.classList.remove('ready');
+      adEls.continueBtn.textContent = '바로 계속하기';
+    }
+    adEls.root.hidden = false;
+    adEls.root.classList.remove('show');
+    void adEls.root.offsetWidth;
+    adEls.root.classList.add('show');
+    if (adEls.count) adEls.count.textContent = String(AD_SECONDS);
+    if (adEls.bar) adEls.bar.style.transform = 'scaleX(0)';
+
+    if (adState.deals && adState.deals.length) {
+      renderAdCards(pickAdDeals());
+    } else {
+      renderAdCards([]);
+      loadDeals().then((list) => { if (adState.open && list && list.length) renderAdCards(pickAdDeals()); });
+    }
+
+    const t0 = performance.now();
+    const dur = AD_SECONDS * 1000;
+    let lastShown = String(AD_SECONDS);
+    cancelAnimationFrame(adState.raf);
+    clearTimeout(adState.timer);
+    const tick = (now) => {
+      if (!adState.open) return;
+      const elapsed = Math.min(dur, Math.max(0, now - t0));
+      const remain = dur - elapsed;
+      const txt = String(Math.max(0, Math.ceil(remain / 1000)));
+      if (adEls.count && txt !== lastShown) {
+        lastShown = txt;
+        adEls.count.textContent = txt;
+        adEls.count.classList.remove('tick');
+        void adEls.count.offsetWidth;
+        adEls.count.classList.add('tick');
+      }
+      if (adEls.bar) adEls.bar.style.transform = 'scaleX(' + (elapsed / dur).toFixed(4) + ')';
+      if (remain <= 0) { finishAdCountdown(); return; }
+      adState.raf = requestAnimationFrame(tick);
+    };
+    adState.raf = requestAnimationFrame(tick);
+  }
+  if (adEls.continueBtn) {
+    adEls.continueBtn.addEventListener('click', () => {
+      if (adState.open && !adEls.continueBtn.disabled) closeDealsAd();
+    });
+  }
+
 
   /* ============================================================
      Constants
@@ -955,10 +1375,17 @@ body {
   }
 
   function retry() {
-    if (!overReady) return;
+    if (!overReady || adState.open) return;
     ensureAudio();
     overReady = false;
-    resetAndPlay();
+    if (playCount >= 2) {
+      // 3번째 판부터: 5초 픽딜 광고를 띄운 뒤 다음 판 시작
+      showDealsAd(() => { playCount++; savePlayCount(); resetAndPlay(); });
+    } else {
+      playCount++;
+      savePlayCount();
+      resetAndPlay();
+    }
   }
 
   /* ============================================================
@@ -1468,7 +1895,7 @@ body {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.isPrimary === false) return;
     const t = e.target;
-    if (t && t.closest && (t.closest('button') || t.closest('.over-sheet') || t.closest('a'))) return;
+    if (t && t.closest && (t.closest('button') || t.closest('.over-sheet') || t.closest('.pkad') || t.closest('a'))) return;
     if (gstate === 'ready') { e.preventDefault(); startGame(); }
     else if (gstate === 'playing') { e.preventDefault(); beginGrow(); }
     else if (gstate === 'over' && overReady) { e.preventDefault(); retry(); }
@@ -1529,6 +1956,9 @@ body {
           walkResult,
           startShown: !$.startScreen.classList.contains('gone'),
           overShown: !$.overScreen.hidden && $.overScreen.classList.contains('show'),
+          playCount: playCount,
+          adShown: adState.open && !adEls.root.hidden,
+          adCount: adEls.count ? adEls.count.textContent : null,
           toastShown: !$.toast.hidden && $.toast.classList.contains('show'),
           storedBest: (function () { try { return localStorage.getItem(KEY_BEST); } catch (e) { return null; } })(),
         };
@@ -1546,6 +1976,7 @@ body {
   applyMute();
   lastT = performance.now();
   requestAnimationFrame(frame);
+  loadDeals();
 })();
 </script>
 </body>
