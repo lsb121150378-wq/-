@@ -532,6 +532,64 @@ body {
   .pkad-cta { font-size: 11.5px; padding: 5px 8px; }
 }
 
+/* ---------- 주간 TOP 3 랭킹 카드 (KST 매주 월요일 00:00 자동 리셋) ---------- */
+.wk-rank {
+  pointer-events: none;
+  width: 100%;
+  max-width: 354px;
+  margin: 0 auto;
+  padding: 9px 11px 8px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(9, 13, 42, 0.62) 0%, rgba(9, 13, 42, 0.46) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: 0 10px 28px rgba(4, 6, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  display: flex; flex-direction: column; gap: 5px;
+  text-align: left;
+}
+.wk-rank-over {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.wk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
+.wk-title {
+  font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 15px; line-height: 1.1;
+  color: #FFE08A; letter-spacing: 0.01em; white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+.wk-meta { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.64); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wk-rows { display: flex; flex-direction: column; gap: 3px; }
+.wk-row {
+  display: flex; align-items: center; gap: 7px;
+  height: 24px; padding: 0 8px; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.wk-row.me {
+  background: linear-gradient(90deg, rgba(255, 211, 102, 0.30) 0%, rgba(255, 152, 46, 0.18) 100%);
+  border-color: rgba(255, 214, 110, 0.66);
+  box-shadow: 0 0 14px rgba(255, 190, 70, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.wk-medal { width: 18px; flex: none; text-align: center; font-size: 14px; line-height: 1; }
+.wk-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-row.me .wk-name { color: #FFF0BE; font-weight: 800; }
+.wk-score { flex: none; font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700; font-size: 16px; line-height: 1; color: #FFD76A; font-variant-numeric: tabular-nums; }
+.wk-row.me .wk-score { color: #fff; }
+.wk-foot { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 1px 2px 0; font-size: 11.5px; line-height: 1.25; white-space: nowrap; }
+.wk-mine { color: rgba(255, 255, 255, 0.68); font-weight: 500; }
+.wk-mine b { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 15px; font-weight: 700; color: #fff; }
+.wk-cue { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 12px; color: #FFD76A; }
+@media (max-height: 700px) {
+  .wk-rank { padding: 7px 10px 6px; gap: 4px; border-radius: 16px; }
+  .wk-row { height: 21px; }
+  .wk-title { font-size: 13.5px; }
+  .wk-meta { font-size: 10px; }
+  .wk-name { font-size: 11.5px; }
+  .wk-score { font-size: 14.5px; }
+  .wk-foot { font-size: 10.5px; }
+  .wk-cue { font-size: 11px; }
+}
 </style>
 </head>
 <body>
@@ -571,6 +629,7 @@ body {
       <h1 class="start-title">타워 <span>스택</span></h1>
       <p class="start-tagline">한 번의 터치, 완벽한 타이밍!</p>
     </div>
+    <div class="wk-rank wk-rank-start" data-wk="start" aria-label="이번 주 TOP 3 랭킹"></div>
     <div class="start-bottom">
       <div class="how-card">
         <div class="how-row">
@@ -614,6 +673,7 @@ body {
         <span id="newRecord" class="new-record" hidden>신기록!</span>
         <span class="over-best">최고 기록 <b id="overBest">0</b>층</span>
       </div>
+      <div class="wk-rank wk-rank-over" data-wk="over" aria-label="이번 주 TOP 3 랭킹"></div>
       <button id="retryBtn" class="btn-primary" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
@@ -929,6 +989,141 @@ body {
   const TAU = Math.PI * 2;
   const KEY_BEST = 'stack_tower_best_score';
   const KEY_MUTE = 'stack_tower_mute';
+
+  /* ============================================================
+     주간 TOP 3 랭킹 (KST 매주 월요일 00:00 자동 리셋)
+     - 이번 주 개인 최고기록: localStorage 'pk_week_best_tower' = {"week":"YYYY-MM-DD(월)","best":N}
+     - 주차 시드로 가상 1~3위 기준 기록·한국어 닉네임이 매주 조금씩 바뀜
+     ============================================================ */
+  const WEEK_BEST_KEY = 'pk_week_best_tower';
+  const WEEK_GAME_ID = 'tower';
+  const WEEK_UNIT = '층';
+  const WEEK_BASE = [29, 23, 18];
+  const WEEK_NAMES = ['스택장인', '탑쌓는곰', '퇴근후한판', '여수밤바다', '오늘도칼퇴', '손가락천재', '한판만더', '주말취미러', '커피한잔', '밤샘직장인'];
+  const WEEK_KST_MS = 9 * 3600 * 1000;
+  const WEEK_MEDALS = ['🥇', '🥈', '🥉'];
+  let weekCache = { key: '', range: '', remain: 0 };
+  let weekTargets = [0, 0, 0];
+  let weekNames = ['', '', ''];
+  let weekBest = 0;
+
+  function weekPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function weekInfo(nowMs) {
+    const now = nowMs == null ? Date.now() : nowMs;
+    const k = new Date(now + WEEK_KST_MS);
+    const dow = (k.getUTCDay() + 6) % 7;               // 월=0 … 일=6
+    const monUTC = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - dow);
+    const sunUTC = monUTC + 6 * 86400000;
+    const nextUTC = monUTC + 7 * 86400000;
+    const km = new Date(monUTC), ks = new Date(sunUTC);
+    return {
+      key: km.getUTCFullYear() + '-' + weekPad2(km.getUTCMonth() + 1) + '-' + weekPad2(km.getUTCDate()),
+      range: (km.getUTCMonth() + 1) + '/' + km.getUTCDate() + '~' + (ks.getUTCMonth() + 1) + '/' + ks.getUTCDate(),
+      remain: Math.max(0, nextUTC - (now + WEEK_KST_MS)),
+    };
+  }
+  function weekHash(s) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function weekRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function weekResetText(ms) {
+    if (ms <= 0) return '곧 초기화';
+    const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    if (h >= 24) { const d = Math.floor(h / 24), rh = h % 24; return '초기화까지 ' + d + '일' + (rh ? ' ' + rh + '시간' : ''); }
+    if (h >= 1) return '초기화까지 ' + h + '시간';
+    return '초기화까지 ' + Math.max(1, m) + '분';
+  }
+  function weekGapText(n) { return n + '층'; }
+  function weekRankOf(best) {
+    for (let i = 0; i < 3; i++) if (best >= weekTargets[i]) return i + 1;
+    return 0;
+  }
+  function weekRefresh(nowMs) {
+    const info = weekInfo(nowMs);
+    if (info.key !== weekCache.key) {
+      const rnd = weekRng(weekHash(info.key + '|' + WEEK_GAME_ID));
+      const j = function (lo, hi) { return lo + Math.floor(rnd() * (hi - lo + 1)); };
+      let t1 = WEEK_BASE[0] + j(-2, 2);
+      let t2 = WEEK_BASE[1] + j(-4, 1);
+      let t3 = WEEK_BASE[2] + j(-1, 1);
+      if (t2 > t1 - 3) t2 = t1 - 3;
+      if (t3 > t2 - 2) t3 = t2 - 2;
+      if (t3 < 5) t3 = 5;
+      weekTargets = [t1, t2, t3];
+      const pool = WEEK_NAMES.slice();
+      const picked = [];
+      while (picked.length < 3 && pool.length) picked.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+      weekNames = picked;
+      weekCache = info;
+      // 주차가 바뀌면 주간 개인 최고기록 자동 리셋
+      let stored = null;
+      try { stored = JSON.parse(localStorage.getItem(WEEK_BEST_KEY) || 'null'); } catch (e) {}
+      if (stored && stored.week === info.key && Number.isFinite(+stored.best)) {
+        weekBest = Math.max(0, Math.floor(+stored.best));
+      } else {
+        weekBest = 0;
+        try { localStorage.setItem(WEEK_BEST_KEY, JSON.stringify({ week: info.key, best: 0 })); } catch (e) {}
+      }
+    } else {
+      weekCache = info;
+    }
+    return info;
+  }
+  function recordWeeklyBest(score) {
+    const info = weekRefresh();
+    const sc = Math.max(0, Math.floor(score || 0));
+    if (sc > weekBest) {
+      weekBest = sc;
+      try { localStorage.setItem(WEEK_BEST_KEY, JSON.stringify({ week: info.key, best: weekBest })); } catch (e) {}
+    }
+    renderWeekCards();
+    return weekBest;
+  }
+  const weekCards = document.querySelectorAll('.wk-rank');
+  function renderWeekCards() {
+    if (!weekCards.length) return;
+    const info = weekRefresh();
+    const my = weekRankOf(weekBest);
+    let rows = '';
+    for (let i = 0; i < 3; i++) {
+      const me = my === i + 1;
+      rows += '<div class="wk-row' + (me ? ' me' : '') + '">' +
+        '<span class="wk-medal" aria-hidden="true">' + WEEK_MEDALS[i] + '</span>' +
+        '<span class="wk-name">' + (me ? '나 (이번 주 내 최고기록)' : weekNames[i]) + '</span>' +
+        '<span class="wk-score">' + (me ? weekBest : weekTargets[i]) + WEEK_UNIT + '</span>' +
+      '</div>';
+    }
+    let foot;
+    if (my === 0) {
+      foot = '<span class="wk-mine">내 기록 <b>' + weekBest + WEEK_UNIT + '</b></span>' +
+        '<span class="wk-cue">🔥 3등까지 ' + weekGapText(weekTargets[2] - weekBest) + ' 남았어요!</span>';
+    } else if (my === 1) {
+      foot = '<span class="wk-cue">👑 이번 주 1위! 1등 자리를 지켜보세요</span>';
+    } else if (my === 2) {
+      foot = '<span class="wk-cue">🔥 1등까지 ' + weekGapText(weekTargets[0] - weekBest) + ' 남았어요!</span>';
+    } else {
+      foot = '<span class="wk-cue">🔥 2등까지 ' + weekGapText(weekTargets[1] - weekBest) + ' 남았어요!</span>';
+    }
+    const html =
+      '<div class="wk-head"><span class="wk-title">🏆 이번 주 TOP 3</span>' +
+      '<span class="wk-meta">' + info.range + ' · ' + weekResetText(info.remain) + '</span></div>' +
+      '<div class="wk-rows">' + rows + '</div>' +
+      '<div class="wk-foot">' + foot + '</div>';
+    for (let i = 0; i < weekCards.length; i++) weekCards[i].innerHTML = html;
+  }
+  weekRefresh();
+  renderWeekCards();
+  setInterval(function () { renderWeekCards(); }, 30000);
   const BASE_COLOR = '#4A57A8';
   const BLOCK_COLORS = ['#FF6B6B', '#38BDF8', '#FFD166', '#8B7BFF', '#3DDC97', '#FF7EB6', '#FF9F43', '#2DD4BF'];
   const DROP_DUR = 0.072;        // block drop animation (s)
@@ -1550,6 +1745,7 @@ body {
   function gameOver() {
     state = 'over';
     const score = floor;
+    recordWeeklyBest(score);
     const isNew = score > best;
     if (isNew) {
       best = score;
@@ -2155,6 +2351,8 @@ body {
           pieces: pieces.length, camX: cam.x, camY: cam.y,
           speed: moving ? moving.speed : 0,
           storedBest: (function () { try { return localStorage.getItem(KEY_BEST); } catch (e) { return null; } })(),
+          weekKey: weekCache.key, weekBest: weekBest, weekRank: weekRankOf(weekBest),
+          weekTargets: weekTargets.slice(), weekNames: weekNames.slice(),
           storedMute: (function () { try { return localStorage.getItem(KEY_MUTE); } catch (e) { return null; } })(),
           startShown: !$.startScreen.classList.contains('gone'),
           overShown: !$.overScreen.hidden && $.overScreen.classList.contains('show'),
