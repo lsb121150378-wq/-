@@ -1459,8 +1459,8 @@ const app = document.getElementById('app');
   }
 
   function resolveImpact(nowMs) {
-    const elapsed = nowMs - flight.start;
-    const thetaAtHit = flight.thetaStart + omega * (elapsed / 1000);
+    // 비행 시간은 항상 정확히 FLIGHT_MS — 프레임 타이밍에 따라 착탄 각도가 흔들리지 않게 고정
+    const thetaAtHit = flight.thetaStart + omega * (FLIGHT_MS / 1000);
     const phiNew = norm(LAUNCH_ANGLE - thetaAtHit);
     let minD = 999, near = null;
     for (let i = 0; i < knives.length; i++) {
