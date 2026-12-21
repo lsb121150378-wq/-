@@ -1953,6 +1953,7 @@ const app = document.getElementById('app');
         return {
           state: gstate, score: score, best: best, muted: muted,
           gx: gx, gy: gy, dir: dir, cellIdx: cellIdx, cellA: pathCells[cellIdx] ? pathCells[cellIdx].a : 0, cellB: pathCells[cellIdx] ? pathCells[cellIdx].b : 0,
+          cellFrac: dir === 'A' ? gx - Math.floor(gx) : gy - Math.floor(gy),
           straightOK: sd === dir, inCorner: sd !== dir, exitDir: sd || null,
           speed: speedFor(cellIdx), turns: turns,
           pathLen: pathCells.length,
