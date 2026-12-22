@@ -1317,7 +1317,7 @@ const app = document.getElementById('app');
   let distM = 0, score = 0, speed = 200;
   let lane = 2, px = 195, py = 608, laneW = 78, playerW = 42, playerH = 48;
   let obstacles = [];
-  let nextRowM = 2, curA = 1;
+  let nextRowM = 2, curA = 1, rowSeq = 0;
   let particles = [], trail = [], stars = [], snow = [], tufts = [], sidePines = [];
   let shake = 0, flash = 0, redFlash = 0;
   let milestoneFired = false;
@@ -1362,7 +1362,7 @@ const app = document.getElementById('app');
     distM = 0; score = 0; speed = speedAt(0);
     lane = 2; px = (lane + 0.5) * laneW;
     obstacles = []; particles = []; trail = [];
-    nextRowM = 2; curA = 1;
+    nextRowM = 2; curA = 1; rowSeq = 0;
     shake = 0; flash = 0; redFlash = 0;
     milestoneFired = false; crashType = '';
     clearTimeout(overDelay);
@@ -1445,12 +1445,13 @@ const app = document.getElementById('app');
     const free = {};
     for (let i = 0; i < fc; i++) free[curA + i] = true;
     const types = ['tree', 'snowman', 'rock', 'gift', 'tree'];
+    const rid = ++rowSeq;
     for (let l = 0; l < LANES; l++) {
       if (free[l]) continue;
       const type = types[(Math.random() * types.length) | 0];
       const w = laneW * (type === 'tree' ? 0.80 : type === 'snowman' ? 0.70 : type === 'rock' ? 0.70 : 0.62);
       const h = (type === 'tree' ? 70 : type === 'snowman' ? 62 : type === 'rock' ? 50 : 52) * scale;
-      obstacles.push({ lane: l, x: (l + 0.5) * laneW, y: -h - 8 * scale, w: w, h: h, type: type, seed: Math.random() * 6.28 });
+      obstacles.push({ lane: l, row: rid, x: (l + 0.5) * laneW, y: -h - 8 * scale, w: w, h: h, type: type, seed: Math.random() * 6.28 });
     }
   }
 
@@ -2065,7 +2066,7 @@ const app = document.getElementById('app');
           state: gstate, score: score, dist: distM, best: best, muted: muted,
           speed: speed, lane: lane, px: px, py: py, laneW: laneW,
           playerW: playerW, playerH: playerH, hitHalfW: playerHalfW(), hitHalfH: playerHalfH(),
-          obstacles: obstacles.map(function (o) { return { lane: o.lane, x: o.x, y: o.y, w: o.w, h: o.h, type: o.type }; }),
+          obstacles: obstacles.map(function (o) { return { lane: o.lane, row: o.row, x: o.x, y: o.y, w: o.w, h: o.h, type: o.type }; }),
           nextRowM: nextRowM, curA: curA,
           scale: scale, W: W, H: H,
           startShown: !$.startScreen.classList.contains('gone'),
