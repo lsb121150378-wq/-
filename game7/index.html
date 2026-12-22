@@ -1355,7 +1355,7 @@ const app = document.getElementById('app');
   function resetWorld() {
     computeMetrics();
     score = 0;
-    sleighOmega = 1.0;
+    sleighOmega = 1.2;
     sleighPhase = -0.35;
     sleighX = W / 2 + Math.sin(sleighPhase) * sleighAmp;
     chimX = W / 2;
@@ -1472,7 +1472,7 @@ const app = document.getElementById('app');
       flash = Math.min(1, flash + 0.6);
       spawnConfetti();
     }
-    sleighOmega = 1.0 + Math.min(0.85, score * 0.045);
+    sleighOmega = 1.2 + Math.min(0.85, score * 0.045);
     relocChimney();
   }
 
