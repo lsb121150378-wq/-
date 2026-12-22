@@ -1454,7 +1454,7 @@ const app = document.getElementById('app');
   }
 
   function floater(text, x, y, color, size) {
-    floaters.push({ x: x, y: y, text: text, t: 0, dur: 0.85, color: color, size: size || 23 });
+    floaters.push({ x: clamp(x, 64 * scale, W - 64 * scale), y: y, text: text, t: 0, dur: 0.85, color: color, size: size || 23 });
   }
   function burst(x, y, n, color) {
     for (let i = 0; i < n; i++) {

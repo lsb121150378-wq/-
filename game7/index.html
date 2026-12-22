@@ -1512,7 +1512,7 @@ const app = document.getElementById('app');
      FX
      ============================================================ */
   function floater(text, x, y, color) {
-    floaters.push({ x: x, y: y, text: text, t: 0, dur: 0.95, color: color });
+    floaters.push({ x: clamp(x, 84 * scale, W - 84 * scale), y: y, text: text, t: 0, dur: 0.95, color: color });
   }
   function burst(x, y, n, color) {
     for (let i = 0; i < n; i++) {
