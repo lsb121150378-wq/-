@@ -500,13 +500,13 @@
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">오늘의 큐레이션 · <span id="today">2026.12.22 (화)</span></span>
+    <span class="eyebrow">오늘의 큐레이션 · <span id="today">2026.12.23 (수)</span></span>
     <h1>오늘 뜨는 꿀템 <em id="topCount">TOP 8</em></h1>
     <p>직장인·자취생이 실제로 많이 사는 가전·수납·생활·데일리 케어·식품·간식 제품만 골랐어요. 가격과 스펙, 사기 전에 확인할 점까지 한 카드에 정리했습니다.</p>
     <div class="hero-meta">
       <span class="stamp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        가격은 2026년 12월 22일 확인 기준 참고가예요
+        가격은 2026년 12월 23일 확인 기준 참고가예요
       </span>
       <!-- 픽딜 방문자 배지 (한국 시간 기준 오늘·누적) : 자정 상품 교체 시 이 블록과 아래 방문자 스크립트를 지우지 마세요 -->
       <span class="visits" id="visitBadge" hidden title="한국 시간 기준 오늘 방문자 수와 누적 방문자 수">
@@ -557,11 +557,11 @@
   <nav class="filters" aria-label="카테고리 필터">
     <div class="chips" role="tablist">
       <button class="chip" role="tab" aria-selected="true" data-filter="all">전체 <span class="n">8</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="tech">가전·테크 <span class="n">1</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="tech">가전·테크 <span class="n">2</span></button>
       <button class="chip" role="tab" aria-selected="false" data-filter="store">수납·정리 <span class="n">1</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="life">생활·주방 <span class="n">3</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="care">데일리 케어 <span class="n">1</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="food">식품·간식 <span class="n">2</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="life">생활·주방 <span class="n">5</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="care">데일리 케어 <span class="n">0</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="food">식품·간식 <span class="n">0</span></button>
     </div>
   </nav>
 
@@ -612,7 +612,7 @@
     </div>
 
     <p class="fineprint">
-      가격·구성은 2026년 12월 22일 기준으로 판매처 공개 정보를 확인해 정리한 참고가이며, 이후 변동될 수 있습니다.<br>
+      가격·구성은 2026년 12월 23일 기준으로 판매처 공개 정보를 확인해 정리한 참고가이며, 이후 변동될 수 있습니다.<br>
       이 페이지는 회원가입 없이 이용할 수 있고, 방문자의 개인정보를 따로 수집하지 않습니다.
     </p>
     <p class="copy">© 2026 픽딜 PICKDEAL</p>
@@ -735,7 +735,16 @@
     /* 2026-12-22 생성 (상품 페이지 링크받기, 7.0%) */
     desklamp:      "https://s.click.aliexpress.com/e/_c4XCF9i9",
     mijiatb:       "https://s.click.aliexpress.com/e/_c4qtsTy1",
-    suckrack:      "https://s.click.aliexpress.com/e/_c3C1zHnX"
+    suckrack:      "https://s.click.aliexpress.com/e/_c3C1zHnX",
+    /* 2026-12-23 생성 (크리스마스 전용 · 상품 페이지 링크받기) */
+    xmasairballoon: "https://s.click.aliexpress.com/e/_c3Tk11DC",
+    xmascarousel:   "https://s.click.aliexpress.com/e/_c37RKUsi",
+    xmaslantern:    "https://s.click.aliexpress.com/e/_c4tbkJEK",
+    xmasbookmusic:  "https://s.click.aliexpress.com/e/_c2uI0LPU",
+    xmasnanoblock:  "https://s.click.aliexpress.com/e/_c3nNyXts",
+    xmasornament52: "https://s.click.aliexpress.com/e/_c3g0M7b8",
+    xmastreeyoupan: "https://s.click.aliexpress.com/e/_c3JYBUsK",
+    xmasbirch2:     "https://s.click.aliexpress.com/e/_c3QzEhx4"
   };
 
   /* 오늘의집 큐레이터 제휴 링크 (이웃 큐레이터 3%, 2026-12-11 상품 공유하기 → 주소 복사로 발급) */
@@ -796,7 +805,207 @@
      새 상품은 이 배열에 추가하면 카드·검색·모달에 자동 반영됩니다. */
   var DEALS = [
     {
-      id: "tefaldaisy", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "xmasairballoon", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "[오늘출발] 솔담 크리스마스 공중부양 대형 열기구 산타 행잉 장식 오너먼트 85cm",
+      brand: "솔담 스토어 · 레드 85cm · 공중부양 열기구 + 산타 바스켓 · 천장 행잉",
+      sum: "천장에 매달아 공중에 뜬 것처럼 연출하는 대형 열기구 오너먼트. 골드·레드 벌룬 아래 산타 바스켓이 달려 있어 트리 없이도 크리스마스 분위기를 채워 줍니다.",
+      cardWhy: "솔담 스토어 94.9% 긍정·평점 4.6의 85cm 열기구 행잉 오너먼트. 54,210원·무료배송·한국 발송이에요.",
+      price: "54,210원",
+      priceNote: "알리 54,210원(원가 54,900원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · ₩25,000 이상 주문 시 ₩3,000 할인 · 리뷰 0개",
+      specs: [
+        "레드·골드 열기구 + 산타 바스켓 행잉 오너먼트 · 레드 85cm",
+        "천장에서 매달아 띄우는 공중부양 연출",
+        "솔담 스토어 · 원산지 중국",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "천장에 매달면 열기구가 공중에 떠 있는 것처럼 보이는 행잉 장식이에요. 레드·골드 벌룬 아래 산타가 선물을 든 바스켓이 달려 있어, 벽이나 창가에 걸어 두기만 해도 크리스마스 분위기가 크게 살아납니다. 85cm로 큰 편이라 거실·매장·카페처럼 넓은 공간에도 잘 어울려요.",
+      chk: "54,210원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 아직 없는 신상품이에요. 천장 고리나 걸이에 무게를 견딜 수 있는지 확인하고, 매달 위치의 높이를 재 보세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasairballoon, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasairballoon, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 열기구 행잉 오너먼트") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 열기구 오너먼트") }
+      ],
+      tip: "매달기 전에 줄 길이를 조절해 바스켓이 눈에 잘 보이는 높이에 맞추세요.",
+      keywords: ["크리스마스", "열기구", "오너먼트", "산타", "행잉장식", "천장장식", "솔담", "알리"]
+    },
+    {
+      id: "xmascarousel", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "회전목마 크리스마스 오르골 스노우볼 LED 무드등",
+      brand: "파인굿즈 스토어 · 회전목마 오르골 · 스노우볼 · LED 무드등 · 4가지 디자인",
+      sum: "돌아가는 회전목마 안에 눈이 날리는 스노우볼 오르골. LED 무드등이 함께 켜져 선물·인테리어 소품으로 좋습니다.",
+      cardWhy: "파인굿즈 스토어 100% 긍정 평가의 회전목마 스노우볼 오르골. 58,310원·무료배송이에요.",
+      price: "58,310원",
+      priceNote: "알리 58,310원(원가 59,000원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · 리뷰 0개",
+      specs: [
+        "회전목마 크리스마스 오르골 스노우볼 · LED 무드등",
+        "화이트 레드-깃발 / 그린 레드-깃발 / 화이트 레드-지붕 / 회전의자 4가지 디자인",
+        "파인굿즈 스토어(대한민국 경기도 시흥시) · 원산지 중국",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "회전목마 지붕 아래에 눈 내리는 스노우볼과 LED 불빛이 들어오는 오르골이에요. 손으로 돌리면 회전목마가 돌아가고, 켜 두면 은은한 무드등으로도 쓸 수 있어요. 색상과 지붕 디자인을 4가지 중에 고를 수 있어 트리 아래나 책상 위에 두기 좋습니다.",
+      chk: "58,310원은 신규 회원 전용 혜택가라 1인당 1개만 가능해요. 아직 리뷰가 없어 상세 사진과 배송 옵션을 확인한 뒤 주문하세요. 옵션에 따라 지붕 색이 달라요.",
+      cta: { label: "알리에서 보기", href: ALI.xmascarousel, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmascarousel, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("회전목마 크리스마스 오르골 스노우볼") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("회전목마 오르골 스노우볼") }
+      ],
+      tip: "트리 아래나 선반 위에 놓고, 어두울 때 LED를 켜면 분위기가 살아요.",
+      keywords: ["크리스마스", "오르골", "스노우볼", "회전목마", "LED무드등", "크리스마스소품", "인테리어"]
+    },
+    {
+      id: "xmaslantern", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "크리스마스 미니 랜턴 LED 워터볼 무드등 스노우볼 (눈사람/트리)",
+      brand: "1103637139 Store · 미니 랜턴 LED 워터볼 · 눈사람/트리 2종 · 건전지식",
+      sum: "랜턴 모양 유리 안에 눈사람·트리를 넣은 미니 LED 워터볼. 건전지로 켜서 어디든 놓을 수 있는 크리스마스 무드등입니다.",
+      cardWhy: "1만 2천 원대! 눈사람·트리 2종 중 고르는 미니 랜턴 LED 워터볼, 무료배송이에요.",
+      price: "12,910원",
+      priceNote: "알리 12,910원(원가 13,600원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · 리뷰 0개",
+      specs: [
+        "미니 랜턴 LED 워터볼 스노우볼 무드등 · 바디 컬러 눈사람/트리 2종",
+        "전구 포함 · 건식 배터리 · 광속 60~249lm",
+        "1103637139 Store 98.4% 긍정 평가 · 원산지 중국",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "랜턴 모양 유리 안에 눈사람이나 트리 조형이 들어 있는 미니 LED 워터볼이에요. 불을 켜면 유리창 너머로 은은하게 빛이 새어 나와, 침실 협탁이나 현관, 책상 위에 두기 좋습니다. 건전지로 켜는 방식이라 콘센트가 없어도 자리를 가리지 않아요.",
+      chk: "12,910원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 아직 없어요. 전구 포함·건식 배터리 방식이니 배터리가 따로 필요한지 주문 전에 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmaslantern, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmaslantern, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 미니 랜턴 LED 워터볼") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 랜턴 워터볼") }
+      ],
+      tip: "쉽게 흔들리지 않는 평평한 곳에 놓고, 습한 곳은 피하세요.",
+      keywords: ["크리스마스", "스노우볼", "워터볼", "LED무드등", "랜턴", "미니조명", "크리스마스소품"]
+    },
+    {
+      id: "xmasbookmusic", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "솔담 크리스마스 빈티지 북 LED 눈 내리는 뮤직박스 무드등 (50톤)",
+      brand: "솔담 스토어 · 빈티지 북 LED 워터볼 뮤직박스 · 50톤 · 블랙/화이트",
+      sum: "책을 펼친 모양의 액자 안에서 눈이 내리는 뮤직박스 무드등. 50톤 오르골 음악과 LED 불빛이 함께 나옵니다.",
+      cardWhy: "평점 5.0(리뷰 5)·37개 판매. 50톤 뮤직박스와 LED 눈 내리는 무드등을 합친 4만 원대 선물용 오르골이에요.",
+      price: "42,177원",
+      priceNote: "알리 42,177원(원가 43,900원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · 평점 5.0(리뷰 5개) · 37개 판매 · ₩25,000 이상 주문 시 ₩3,000 할인",
+      specs: [
+        "빈티지 북 모양 LED 워터볼 뮤직박스 무드등",
+        "50톤 오르골 · 음악 메리 크리스마스 · 재료 아크릴",
+        "색상 블랙/화이트 · 정사각형",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "책을 펼친 듯한 거치대 안에 작은 크리스마스 마을이 들어 있고, 전원을 켜면 눈이 날리듯 흔들리며 50톤 오르골 음악이 나오는 무드등이에요. 책장이나 협탁 위에 올려 두면 소품으로도 좋고, 아이·연인·부모님께 주기 좋은 크리스마스 선물이 됩니다. 리뷰 5개 모두가 5점이에요.",
+      chk: "42,177원은 신규 회원 전용 혜택가라 1인당 1개만 가능해요. 리뷰가 5개로 많지 않아요. 배터리인지 USB인지 전원 방식을 상품 페이지에서 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasbookmusic, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasbookmusic, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 빈티지 북 LED 뮤직박스") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 뮤직박스 무드등") }
+      ],
+      tip: "눈이 잘 내리도록 켜기 전에 한 번 흔들고, 물이 새지 않는지 확인하세요.",
+      keywords: ["크리스마스", "뮤직박스", "오르골", "LED무드등", "빈티지북", "워터볼", "크리스마스선물"]
+    },
+    {
+      id: "xmasnanoblock", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "UB 크리스마스 트리 나노블럭 LED 뮤직박스 오르골 6종",
+      brand: "UBAcc KR 공식 스토어 · 나노블럭 LED 뮤직박스 · 5가지 색상 · 14세 이상",
+      sum: "미니 블록으로 크리스마스 트리를 조립하는 LED 뮤직박스 오르골. 직접 조립해 장식으로 두고 음악도 듣습니다.",
+      cardWhy: "UBAcc KR 공식 스토어 100% 긍정, 1만 7천 원대 나노블럭 LED 뮤직박스 오르골 세트예요.",
+      price: "17,110원",
+      priceNote: "알리 17,110원(원가 17,800원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · 브랜드 UBAcc · 리뷰 0개",
+      specs: [
+        "UB 크리스마스 트리 나노블럭 LED 뮤직박스 오르골 미니어처 조립 세트",
+        "색상 퍼플·핑크·옐로우·민트·블루 5가지",
+        "브랜드 UBAcc · 원산지 중국 · 권장 연령 14세 이상",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "작은 블록을 하나씩 끼워 크리스마스 트리 모양 오르골을 만드는 나노블럭 세트예요. 완성하면 LED 불빛과 오르골 음악이 나와 장식 소품이 됩니다. 조립하는 시간 자체가 재미있어 크리스마스에 아이와 함께 하거나, 선물로도 좋아요.",
+      chk: "17,110원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰·판매 내역이 아직 없는 신상품이에요. 작은 부품이 많아 14세 이상 권장이고, 어린이가 만지면 부품을 삼키지 않게 주의하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasnanoblock, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasnanoblock, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 나노블럭 LED 뮤직박스") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 나노블럭 오르골") }
+      ],
+      tip: "블록을 자르지 말고 설명서 순서대로 끼우면 완성 후 탈락이 적어요.",
+      keywords: ["크리스마스", "나노블럭", "LED", "뮤직박스", "오르골", "조립", "크리스마스선물", "인테리어"]
+    },
+    {
+      id: "xmasornament52", on: "today", cat: "store", catName: "수납·정리", cls: "store",
+      name: "꾸민뜰 크리스마스 트리 오너먼트 세트 오로라블랑 52p",
+      brand: "꾸민뜰 · 오로라블랑 52p / 메리브레드 53p · 트리 꾸미기 소품 세트",
+      sum: "트리에 매다는 오너먼트 52피스 세트. 메리브레드 53피스도 있어 트리 스타일대로 골라 꾸밀 수 있습니다.",
+      cardWhy: "1103637139 Store 98.4% 긍정의 꾸민뜰 오너먼트 52p 세트, 42,210원·무료배송이에요.",
+      price: "42,210원",
+      priceNote: "알리 42,210원(원가 42,900원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · 리뷰 0개",
+      specs: [
+        "꾸민뜰 크리스마스 트리 오너먼트 세트 · 오로라 블랑 52P / 메리브레드 53P",
+        "트리 꾸미기 소품 세트",
+        "1103637139 Store 98.4% 긍정 · 사업자 경기도 포천시",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "시중 트리에 매달 수 있는 오너먼트 52피스 세트예요. 화이트·오로라 계열의 오로라블랑과 레드 계열의 메리브레드 두 가지 구성이 있어, 집에 있는 트리나 인테리어 색에 맞춰 고르면 됩니다. 오너먼트를 새로 맞출 때 한 번에 해결돼요.",
+      chk: "42,210원은 신규 회원 전용 혜택가라 1인당 1개만 가능해요. 리뷰가 아직 없어요. 52~53피스 구성이지만 개별 장식의 크기는 상품 페이지에서 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasornament52, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasornament52, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 트리 오너먼트 세트") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 트리 오너먼트") }
+      ],
+      tip: "큰 장식은 아래쪽, 작은 장식은 위쪽에 달면 트리가 더 풍성해 보여요.",
+      keywords: ["크리스마스", "오너먼트", "트리장식", "꾸민뜰", "52p", "트리꾸미기", "크리스마스소품"]
+    },
+    {
+      id: "xmastreeyoupan", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "유판 PE+PVC 혼합 고급 크리스마스 트리 무장식 (150/180/210cm)",
+      brand: "YOUPAN Official Store · PE+PVC 혼합 · 무장식 · 150/180/210cm",
+      sum: "PE와 PVC 가지를 섞어 만든 무장식 크리스마스 트리. 150·180·210cm 중 공간에 맞는 높이로 고릅니다.",
+      cardWhy: "YOUPAN 공식 스토어의 PE+PVC 트리, 150cm 기준 64,310원·무료배송이에요.",
+      price: "64,310원",
+      priceNote: "알리 64,310원(원가 65,000원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 150cm 기준 · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~30일 도착 예정 · 리뷰 0개",
+      specs: [
+        "유판 PE+PVC 혼합 고급 크리스마스 트리 (무장식)",
+        "높이 150 / 180 / 210cm 옵션 · 그린",
+        "YOUPAN Official Store 92.2% 긍정 · 대한민국 서울 구로구",
+        "무료배송 · 한국 발송 · 12월 24~30일 도착 예정"
+      ],
+      why: "PE 가지와 PVC 가지를 섞어 풍성한 느낌을 살린 무장식 트리예요. 장식을 직접 골라 꾸미고 싶은 분께 맞고, 150·180·210cm 중 거실 층고와 방 크기에 맞는 높이를 고를 수 있습니다. 트리와 장식을 한 번에 준비하려면 오너먼트 세트와 함께 쓰기 좋아요.",
+      chk: "64,310원은 150cm·신규 회원 혜택가 기준이에요. 180·210cm는 가격이 더 높아요. 리뷰가 아직 없어요. 무장식이라 장식(오너먼트·전구)은 따로 사야 하고, 조립 후 가지를 펴는 시간이 필요해요.",
+      cta: { label: "알리에서 보기", href: ALI.xmastreeyoupan, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmastreeyoupan, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("PE PVC 크리스마스 트리 무장식") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 트리 PE") }
+      ],
+      tip: "트리를 펼친 뒤 가지를 아래·위로 고르게 펴 주면 사진처럼 풍성해 보여요.",
+      keywords: ["크리스마스", "트리", "크리스마스트리", "PE트리", "무장식트리", "유판", "150cm", "인테리어"]
+    },
+    {
+      id: "xmasbirch2", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "[꾸민뜰] LED 자작나무 트리 카페 감성 인테리어 조명 (120/180/210cm)",
+      brand: "꾸민뜰 · LED 자작나무 트리 · 120cm(어댑터 포함)·180·210cm",
+      sum: "가지를 따라 LED가 켜지는 자작나무 모양 트리 조명. 창가나 거실 구석에 세워 두면 은은한 빛이 흐릅니다.",
+      cardWhy: "꾸민뜰 LED 자작나무 트리, 120cm 22,210원·무료배송. 3개 판매된 인테리어 조명이에요.",
+      price: "22,210원",
+      priceNote: "알리 22,210원(원가 22,900원, 신규 회원 전용 혜택가, 2026.12.23 확인) · 120cm 기준(어댑터 포함) · 1인당 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 24~29일 도착 예정 · 3개 판매",
+      specs: [
+        "[꾸민뜰] LED 자작나무 트리 인테리어 조명",
+        "옵션 120cm(어댑터 포함) / 180cm / 210cm",
+        "1103637139 Store 98.4% 긍정 · 사업자 경기도 포천시",
+        "무료배송 · 한국 발송 · 12월 24~29일 도착 예정"
+      ],
+      why: "가지마다 작은 LED 전구가 박혀 있는 자작나무 모양 트리 조명이에요. 큰 트리를 놓기 어려운 원룸·자취방 창가나 TV장 옆에 세워 두면, 전원만 꽂아도 은은한 크리스마스 조명이 완성됩니다. 120·180·210cm 세 가지 높이로 고를 수 있어요.",
+      chk: "22,210원은 120cm(어댑터 포함)·신규 회원 혜택가 기준이에요. 180·210cm는 가격이 달라요. 리뷰가 아직 없고 판매 3건이에요. 전선이 지나가는 자리와 콘센트 위치를 먼저 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasbirch2, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasbirch2, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("LED 자작나무 트리 조명") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("LED 자작나무 트리 조명") }
+      ],
+      tip: "전원 어댑터를 꽂아 켜는 제품이라 콘센트 가까이에 두는 게 편해요.",
+      keywords: ["크리스마스", "자작나무", "LED트리", "조명", "꾸민뜰", "인테리어소품", "크리스마스조명"]
+    },
+    {
+      id: "tefaldaisy", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "테팔 1+1 인덕션 데이지 냄비·후라이팬 골라담기",
       brand: "테팔 · 인덕션 데이지 · 1+1 골라담기 · 알루미늄·티타늄",
       sum: "인덕션에서도 쓸 수 있는 테팔 데이지 냄비·프라이팬을 두 개 골라 담는 1+1 구성. 편수·양수 냄비, 전골, 프라이팬 중 원하는 조합으로 채웁니다.",
@@ -821,7 +1030,7 @@
       keywords: ["테팔", "데이지", "냄비세트", "프라이팬세트", "인덕션냄비", "1+1", "주방용품", "오늘의집"]
     },
     {
-      id: "dishrack304", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "dishrack304", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "이브리영 자동물빠짐 304올스텐 2단 식기건조대 + 수저통·접시꽂이·도마걸이",
       brand: "이브리영 · 304 올스테인레스 · 2단 · 자동 물빠짐 · 올인원",
       sum: "기울어진 받침으로 물이 바로 빠지는 304 스테인리스 2단 식기건조대. 수저통·접시꽂이·도마걸이가 한 세트에 들어 있습니다.",
@@ -846,7 +1055,7 @@
       keywords: ["식기건조대", "304스텐", "올스텐", "설거지건조대", "이브리영", "자동물빠짐", "주방정리", "오늘의집"]
     },
     {
-      id: "drytick", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "drytick", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "[오늘의집 단독] 언더티 드라이틱 다다핑크 (1세트 2개입)",
       brand: "언더티 · 극세사/PVA · 1세트 2개입 · 7.5×2×12.4cm · 다다핑크",
       sum: "싱크대·수전에 남은 물기를 한 번에 닦아 내는 극세사 드라이틱. 한 박스에 2개가 들어 있고, 낱장으로 떼어 씁니다.",
@@ -871,7 +1080,7 @@
       keywords: ["드라이틱", "언더티", "물기제거", "싱크대정리", "주방행주", "수전물때", "오늘의집", "단독"]
     },
     {
-      id: "desklamp", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      id: "desklamp", on: "past", cat: "tech", catName: "가전·테크", cls: "tech",
       name: "접이식 LED 테이블 램프 (무단계 디밍·터치·USB 충전식)",
       brand: "접이식 LED 테이블 램프 · 3가지 유형 · 터치 무단계 디밍 · USB 충전식 · 화이트",
       sum: "접어서 넣어 두고 꺼내 쓰는 LED 테이블 램프. 터치로 켜고 밝기를 단계 없이 조절하며, USB로 충전해 선 없이 씁니다.",
@@ -896,7 +1105,7 @@
       keywords: ["LED스탠드", "책상램프", "접이식램프", "터치램프", "USB충전", "독서등", "가성비", "알리"]
     },
     {
-      id: "mijiatb", on: "today", cat: "care", catName: "데일리 케어", cls: "care",
+      id: "mijiatb", on: "past", cat: "care", catName: "데일리 케어", cls: "care",
       name: "샤오미 MIJIA 전동칫솔 프로 (스마트 압력 센서·IPX8 방수)",
       brand: "Xiaomi(샤오미) MIJIA 전동칫솔 프로 · 4가지 모드 · IPX8 방수 · 180일 배터리 · Type-C",
       sum: "압력 센서가 칫솔질 세기를 알려 주는 샤오미 미지아 전동칫솔 프로. 180일 배터리와 IPX8 방수, 4가지 모드를 갖췄습니다.",
@@ -921,7 +1130,7 @@
       keywords: ["전동칫솔", "샤오미", "미지아", "MIJIA", "구강케어", "IPX8", "가성비", "알리"]
     },
     {
-      id: "suckrack", on: "today", cat: "store", catName: "수납·정리", cls: "store",
+      id: "suckrack", on: "past", cat: "store", catName: "수납·정리", cls: "store",
       name: "욕실 무타공 흡착식 알루미늄 선반 (30/40/50/60cm·그레이)",
       brand: "YUNJIEYA · 알루미늄 · 무타공 흡착식 · 30/40/50/60cm · 그레이",
       sum: "드릴 없이 흡착판으로 붙이는 알루미늄 욕실 선반. 샴푸·바디워시를 올려 두고 길이와 수건걸이 유무를 고를 수 있습니다.",
@@ -946,7 +1155,7 @@
       keywords: ["욕실선반", "무타공", "흡착식선반", "알루미늄선반", "샤워실", "화장실수납", "수납정리", "알리"]
     },
     {
-      id: "greentea", on: "today", cat: "food", catName: "식품·간식", cls: "food",
+      id: "greentea", on: "past", cat: "food", catName: "식품·간식", cls: "food",
       name: "동서 현미녹차 티백 1.5g × 100티백 (3개 묶음)",
       brand: "동서식품 · 현미녹차 1.5g × 100티백 × 3개 · 현미 70%·녹차 30% · 국산",
       sum: "현미 70%와 녹차 30%를 블렌딩한 국산 티백차. 100티백 3박스 묶음이라 사무실 서랍이나 집에서 오래 두고 마시기 좋습니다.",
@@ -971,7 +1180,7 @@
       keywords: ["현미녹차", "동서", "티백", "차", "사무실차", "상비차", "300티백", "식품"]
     },
     {
-      id: "homerunball", on: "today", cat: "food", catName: "식품·간식", cls: "food",
+      id: "homerunball", on: "past", cat: "food", catName: "식품·간식", cls: "food",
       name: "해태 홈런볼 초코 41g × 12개",
       brand: "해태제과 · 홈런볼 초코 41g · 12개 묶음 · 개별 포장",
       sum: "초코 크림이 든 미니 슈 형태의 과자, 해태 홈런볼 초코 41g 12개 묶음. 사무실 서랍이나 아이들 간식으로 쌓아 둡니다.",
