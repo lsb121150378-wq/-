@@ -500,13 +500,13 @@
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">오늘의 큐레이션 · <span id="today">2026.12.23 (수)</span></span>
+    <span class="eyebrow">오늘의 큐레이션 · <span id="today">2026.12.24 (목)</span></span>
     <h1>오늘 뜨는 꿀템 <em id="topCount">TOP 8</em></h1>
     <p>직장인·자취생이 실제로 많이 사는 가전·수납·생활·데일리 케어·식품·간식 제품만 골랐어요. 가격과 스펙, 사기 전에 확인할 점까지 한 카드에 정리했습니다.</p>
     <div class="hero-meta">
       <span class="stamp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        가격은 2026년 12월 23일 확인 기준 참고가예요
+        가격은 2026년 12월 24일 확인 기준 참고가예요
       </span>
       <!-- 픽딜 방문자 배지 (한국 시간 기준 오늘·누적) : 자정 상품 교체 시 이 블록과 아래 방문자 스크립트를 지우지 마세요 -->
       <span class="visits" id="visitBadge" hidden title="한국 시간 기준 오늘 방문자 수와 누적 방문자 수">
@@ -558,10 +558,10 @@
     <div class="chips" role="tablist">
       <button class="chip" role="tab" aria-selected="true" data-filter="all">전체 <span class="n">8</span></button>
       <button class="chip" role="tab" aria-selected="false" data-filter="tech">가전·테크 <span class="n">2</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="store">수납·정리 <span class="n">1</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="life">생활·주방 <span class="n">5</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="store">수납·정리 <span class="n">0</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="life">생활·주방 <span class="n">4</span></button>
       <button class="chip" role="tab" aria-selected="false" data-filter="care">데일리 케어 <span class="n">0</span></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="food">식품·간식 <span class="n">0</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="food">식품·간식 <span class="n">2</span></button>
     </div>
   </nav>
 
@@ -612,7 +612,7 @@
     </div>
 
     <p class="fineprint">
-      가격·구성은 2026년 12월 23일 기준으로 판매처 공개 정보를 확인해 정리한 참고가이며, 이후 변동될 수 있습니다.<br>
+      가격·구성은 2026년 12월 24일 기준으로 판매처 공개 정보를 확인해 정리한 참고가이며, 이후 변동될 수 있습니다.<br>
       이 페이지는 회원가입 없이 이용할 수 있고, 방문자의 개인정보를 따로 수집하지 않습니다.
     </p>
     <p class="copy">© 2026 픽딜 PICKDEAL</p>
@@ -744,7 +744,16 @@
     xmasnanoblock:  "https://s.click.aliexpress.com/e/_c3nNyXts",
     xmasornament52: "https://s.click.aliexpress.com/e/_c3g0M7b8",
     xmastreeyoupan: "https://s.click.aliexpress.com/e/_c3JYBUsK",
-    xmasbirch2:     "https://s.click.aliexpress.com/e/_c3QzEhx4"
+    xmasbirch2:     "https://s.click.aliexpress.com/e/_c3QzEhx4",
+    /* 2026-12-24 생성 (크리스마스 전용 · 링크 변환기 일괄 생성, 7.0% · 모두 302 확인) */
+    xmasvillage:   "https://s.click.aliexpress.com/e/_c4Ttw94A",
+    xmascandle:    "https://s.click.aliexpress.com/e/_c3lQfxYI",
+    xmastree120:   "https://s.click.aliexpress.com/e/_c3mw2NO2",
+    xmasfelt:      "https://s.click.aliexpress.com/e/_c3pbU0eI",
+    xmasclimber:   "https://s.click.aliexpress.com/e/_c2QZgdK6",
+    xmascup:       "https://s.click.aliexpress.com/e/_c4pmsIC2",
+    xmaschoco:     "https://s.click.aliexpress.com/e/_c3uPspa6",
+    xmaslolli:     "https://s.click.aliexpress.com/e/_c3YxJ6z4"
   };
 
   /* 오늘의집 큐레이터 제휴 링크 (이웃 큐레이터 3%, 2026-12-11 상품 공유하기 → 주소 복사로 발급) */
@@ -805,7 +814,207 @@
      새 상품은 이 배열에 추가하면 카드·검색·모달에 자동 반영됩니다. */
   var DEALS = [
     {
-      id: "xmasairballoon", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "xmasvillage", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "크리스마스 마을 3D 일루미네이션 트리 음악 상자 (USB 라이트업 / 프로젝션 모델)",
+      brand: "아스트라 굿즈 스토어 · 3D 입체 마을 조명 · 음악 상자 · 4가지 색상 · USB 라이트업/프로젝션 2모델",
+      sum: "트리 전체가 작은 마을처럼 꾸며진 3D 입체 조명·음악 상자. 창문마다 불이 들어오고 별·눈송이 빛이 퍼져 거실 분위기를 살려 줍니다.",
+      cardWhy: "아스트라 굿즈 스토어 4.7·누적판매 5,000+의 3D 마을 조명 음악 상자. 27,640원·무료배송·한국 발송이에요.",
+      price: "27,640원",
+      priceNote: "알리 27,640원(원가 59,017원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 29일~1월 1일 도착 예정 · ₩1,515 이상 주문 시 ₩1,500 할인 · 리뷰 0개",
+      specs: [
+        "3D 입체 크리스마스 마을 디테일 트리 · 음악 상자 · LED 조명",
+        "색상 B/A/C/D · USB Light-Up Model / Projection Model 2가지",
+        "아스트라 굿즈 스토어 (4.7 | 누적판매 5,000+) · 82.1% 긍정",
+        "무료배송 · 한국 발송 · 12월 29일~1월 1일 도착 예정"
+      ],
+      why: "트리 전체가 작은 마을처럼 꾸며진 3D 입체 조명·음악 상자예요. 창문마다 불이 들어오고 위쪽으로 별·눈송이 빛이 퍼져서, 켜 두기만 해도 거실 분위기가 확 살아납니다. USB 라이트업 모델과 프로젝션 모델 중 고를 수 있고 색상도 4가지예요.",
+      chk: "27,640원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 아직 없는 신상품이고, 배송이 12월 29일~1월 1일이라 크리스마스 전 도착은 어려워요. USB 라이트업과 프로젝션 모델 중 어떤 옵션인지 주문 전에 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasvillage, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasvillage, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 마을 음악 상자 무드등") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 마을 음악 상자") }
+      ],
+      tip: "프로젝션 모델은 어두운 방에서 벽·천장에 빛이 퍼지는 연출이 좋아요. 크리스마스가 지난 뒤에도 겨울 인테리어 소품으로 쓸 수 있어요.",
+      keywords: ["크리스마스", "3D 마을", "음악 상자", "트리 무드등", "일루미네이션", "오르골", "프로젝션", "아스트라"]
+    },
+    {
+      id: "xmascandle", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      name: "블링블링 LED 미니 촛대 가짜 촛불 3p (크리스마스 전자양초)",
+      brand: "1103637139 Store · 미니 3p/대 3p · 건전지식 LED 촛대 · 전구 포함",
+      sum: "불꽃 없이 켜지는 LED 미니 촛대 3개 세트. 촛농·화재 걱정 없이 식탁·선반에 올려 두는 크리스마스 무드 소품입니다.",
+      cardWhy: "1103637139 Store 98.4% 긍정의 LED 미니 촛대 3개 세트. 10,412원·무료배송·한국 발송이에요.",
+      price: "10,412원",
+      priceNote: "알리 10,412원(원가 11,100원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 대 3p 기준 · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · 1103637139 Store 98.4% 긍정 · 리뷰 0개",
+      specs: [
+        "블링블링 LED 미니 촛대 3개 세트 · 가짜 촛불 전자양초",
+        "바디 컬러: 미니 3p / 대 3p (가격 기준 대 3p)",
+        "건전지(건식) 방식 · 전구 포함",
+        "1103637139 Store (98.4% 긍정) · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정"
+      ],
+      why: "불꽃 없이 켜지는 LED 미니 촛대 3개 세트예요. 촛농·화재 걱정 없이 식탁·선반·욕실에 올려 두기 좋고, 아이·반려동물이 있는 집에서도 안심하고 쓸 수 있어요. 3개가 한 세트라 삼각으로 배치하면 홈파티 분위기가 바로 납니다.",
+      chk: "10,412원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 아직 없는 신상품이고 미니 3p·대 3p 두 가지라 옵션을 확인하세요. 건전지가 포함인지 별매인지 상세에서 확인하는 게 좋아요.",
+      cta: { label: "알리에서 보기", href: ALI.xmascandle, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmascandle, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("LED 미니 촛대") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("LED 미니 촛대") }
+      ],
+      tip: "식탁 러너 위에 3개를 나란히 놓으면 홈파티 사진이 잘 나와요.",
+      keywords: ["크리스마스", "LED촛대", "전자양초", "미니촛대", "무드등", "홈파티", "캔들", "알리"]
+    },
+    {
+      id: "xmastree120", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "[오늘발송] 자연스러운 풍성함 고밀도 무장식 크리스마스 트리 (120/150/180cm)",
+      brand: "솔담 스토어 · 120/150/180cm · 고밀도 전나무 · 무장식 · 120cm 기준 가격",
+      sum: "가지가 촘촘한 무장식 트리. 120cm는 방 한쪽에 놓기 좋은 높이로, 오너먼트·조명은 좋아하는 걸로 골라 꾸미면 됩니다.",
+      cardWhy: "솔담 스토어 95.0% 긍정이 직접 파는 고밀도 무장식 트리. 120cm 22,112원·무료배송·한국 발송이에요.",
+      price: "22,112원",
+      priceNote: "알리 22,112원(원가 22,800원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 120cm 기준 · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · ₩25,000 이상 주문 시 ₩3,000 할인 · 평점 2.0(리뷰 1개)",
+      specs: [
+        "고밀도 무장식 크리스마스 트리 · 120cm / 150cm / 180cm",
+        "솔담 스토어 (4.6 | 누적판매 374) · 95.0% 긍정 · 주식회사 솔담(한국)",
+        "무료배송 · 한국 발송 · 12월 25~30일 도착 예정",
+        "오너먼트·조명은 포함되지 않은 무장식"
+      ],
+      why: "가지가 촘촘한 무장식 트리로, 120cm는 방 한쪽에 놓기 좋은 높이예요. 솔담 스토어가 직접 파는 국내 발송 상품이라 배송이 12월 25~30일로 잡혀 있고, 오너먼트·조명은 좋아하는 걸로 골라 꾸미면 됩니다.",
+      chk: "22,112원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 장식·전구는 들어 있지 않고, 리뷰 1개(평점 2.0)뿐이라 가지 모양·밀도를 사진으로 꼭 확인하세요. 150·180cm는 가격이 달라요.",
+      cta: { label: "알리에서 보기", href: ALI.xmastree120, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmastree120, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("무장식 크리스마스 트리 120cm") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("무장식 크리스마스 트리 120cm") }
+      ],
+      tip: "받으면 가지를 바깥으로 펴 주면 더 풍성해 보여요. 120cm에는 오너먼트 30~40개면 충분해요.",
+      keywords: ["크리스마스", "트리", "120cm", "무장식", "고밀도", "솔담", "인테리어", "알리"]
+    },
+    {
+      id: "xmasfelt", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "[오늘 배송] 솔담 크리스마스 DIY 트리 부직포 펠트 키트 (LED 조명 포함 · 벽걸이 트리 풀세트)",
+      brand: "솔담 스토어 · 부직포 펠트 DIY 키트 · LED 조명 포함 · 벽걸이 트리 · A/B 2세트",
+      sum: "벽에 붙이는 부직포(펠트) 트리 키트. 조각을 떼어 붙이기만 하면 되고 LED 조명까지 한 세트에 들어 있습니다.",
+      cardWhy: "솔담 스토어 95.0% 긍정의 부직포 DIY 벽트리 키트. 14,612원·무료배송·한국 발송이에요.",
+      price: "14,612원",
+      priceNote: "알리 14,612원(원가 19,900원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · ₩25,000 이상 주문 시 ₩3,000 할인 · 리뷰 0개",
+      specs: [
+        "부직포 펠트 DIY 트리 키트 · LED 조명 포함 올인원 벽걸이 트리",
+        "Color: A세트 / B세트",
+        "솔담 스토어 (4.6 | 누적판매 374) · 95.0% 긍정 · 주식회사 솔담(한국) · 권장 연령 14+",
+        "무료배송 · 한국 발송 · 12월 25~30일 도착 예정"
+      ],
+      why: "벽에 붙이는 부직포(펠트) 트리 키트예요. 조각을 떼서 붙이기만 하면 되고 LED 조명까지 한 세트에 들어 있어요. 트리를 놓을 자리가 없는 원룸 벽면·문 뒤·현관에 두기 좋고, 아이와 같이 만들기 좋은 DIY 선물이기도 합니다.",
+      chk: "14,612원은 신규 회원 전용 혜택가라 1인당 1개예요. 리뷰가 아직 없고, 14,612원만으로는 ₩25,000 이상 주문 할인이 붙지 않아요. A세트·B세트 구성이 다르니 조각 수를 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasfelt, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasfelt, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 펠트 벽트리 DIY") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 펠트 벽트리") }
+      ],
+      tip: "붙이기 전에 벽면을 깨끗이 닦고, 조명 전선이 벽에 닿는 위치를 먼저 정해 두면 깔끔해요.",
+      keywords: ["크리스마스", "벽트리", "펠트", "부직포", "DIY", "솔담", "LED", "벽장식"]
+    },
+    {
+      id: "xmasclimber", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "사다리타는 산타 장식 크리스마스 벽트리 오너먼트 (1단~3단)",
+      brand: "1103618894 스토어 · 벽에 거는 사다리 산타 · 1단(스몰/미듐/라지)·2단·3단 · becond",
+      sum: "벽에 걸어 두면 산타가 사다리를 타고 올라가는 것처럼 보이는 장식. 8천 원대로 벽트리·문틀 옆에 하나만 걸어도 분위기가 납니다.",
+      cardWhy: "1103618894 스토어 100% 긍정의 사다리타는 산타 벽장식. 8,212원·무료배송·한국 발송이에요.",
+      price: "8,212원",
+      priceNote: "알리 8,212원(원가 8,900원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · 리뷰 0개",
+      specs: [
+        "사다리를 타고 오르는 산타 벽걸이 장식",
+        "크기: 1단 산타(스몰/미듐/라지) · 2단 산타 · 3단 산타",
+        "1103618894 스토어 (100% 긍정 · 누적판매 151) · 브랜드 becond · 주식회사 비비아뜰리에(한국)",
+        "무료배송 · 한국 발송 · 12월 25~30일 도착 예정"
+      ],
+      why: "벽에 걸어 두면 산타가 사다리를 타고 창문·벽트리로 올라가는 것처럼 보이는 장식이에요. 8천 원대로 가격이 가볍고, 문틀·창가·벽트리 옆에 하나만 걸어도 크리스마스 분위기가 납니다. 1단부터 3단까지 골라 붙일 수 있어요.",
+      chk: "8,212원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 없는 신상품이고, 1단·2단·3단과 사이즈가 나뉘어 있어 주문 전에 옵션을 꼭 확인하세요. 벽에 거는 줄·테이프 포함 여부는 상세에서 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmasclimber, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmasclimber, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("사다리타는 산타 장식") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("사다리타는 산타 장식") }
+      ],
+      tip: "창문 옆에 2단·3단을 이어 걸면 산타가 계속 올라가는 연출이 돼요.",
+      keywords: ["크리스마스", "산타", "사다리", "벽장식", "벽트리", "오너먼트", "장식", "알리"]
+    },
+    {
+      id: "xmascup", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      name: "레토 크리스마스 머그컵 실리콘 뚜껑 머그잔 LMC-CM01 (산타 / 트리)",
+      brand: "LETO Store · 산타·트리 2디자인 · 실리콘 뚜껑 · 301~400ml · LMC-CM01",
+      sum: "산타·트리 패턴에 실리콘 뚜껑이 딸린 크리스마스 머그컵. 홈카페·사무실 책상에서 겨울 내내 쓰기 좋은 301~400ml입니다.",
+      cardWhy: "LETO Store 4.8·누적판매 10,000+의 레토 크리스마스 머그컵 LMC-CM01. 17,212원·무료배송·한국 발송이에요.",
+      price: "17,212원",
+      priceNote: "알리 17,212원(원가 17,900원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · LETO Store 97.4% 긍정 · 리뷰 0개",
+      specs: [
+        "레토 크리스마스 머그컵 LMC-CM01 · 실리콘 뚜껑 포함",
+        "색상: 산타 / 트리 · 용량 301~400ml",
+        "LETO Store (4.8 | 누적판매 10,000+) · 97.4% 긍정",
+        "무료배송 · 한국 발송 · 12월 25~30일 도착 예정"
+      ],
+      why: "산타·트리 패턴에 실리콘 뚜껑이 딸린 크리스마스 머그컵이에요. 뚜껑이 있어 먼지가 덜 들어가고, 홈카페·사무실 책상에서 겨울 내내 쓰기 좋아요. 301~400ml면 커피 한 잔은 넉넉하고, 선물용으로도 부담 없는 가격이에요.",
+      chk: "17,212원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 아직 없는 신상품이라 후기는 시간이 더 필요해요. 전자레인지·식기세척기 사용 가능 여부는 상품 상세에서 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmascup, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmascup, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("레토 크리스마스 머그컵") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 머그컵") }
+      ],
+      tip: "산타·트리 2가지 디자인이라 둘 다 담아 커플·가족 컵으로 맞추기 좋아요.",
+      keywords: ["크리스마스", "머그컵", "레토", "산타", "트리", "실리콘뚜껑", "홈카페", "선물"]
+    },
+    {
+      id: "xmaschoco", on: "today", cat: "food", catName: "식품·간식", cls: "food",
+      name: "크리스마스 초콜릿 900g 대용량 (산타·루돌프 포장)",
+      brand: "마켓햇담 스토어 · 크리스마스 초콜릿 900g · 대용량 · 무료배송 · 한국 발송",
+      sum: "크리스마스 포장에 900g 대용량으로 들어 있는 초콜릿. 홈파티 간식이나 구디백 나눔용으로 양이 넉넉합니다.",
+      cardWhy: "마켓햇담 스토어 96.5% 긍정의 크리스마스 초콜릿 900g 대용량. 15,812원·무료배송·한국 발송이에요.",
+      price: "15,812원",
+      priceNote: "알리 15,812원(원가 16,500원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · 마켓햇담 스토어 96.5% 긍정 · 평점 3.0(리뷰 1개)",
+      specs: [
+        "크리스마스 초콜릿 900g 대용량",
+        "크리스마스 캐릭터 포장 · 나눔용 구디백에 좋은 사이즈",
+        "마켓햇담 스토어 (4.6 | 누적판매 432) · 96.5% 긍정",
+        "무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · 유통기한·원재료는 상품 상세페이지 참고"
+      ],
+      why: "산타·루돌프가 그려진 크리스마스 포장에 900g 대용량으로 들어 있는 초콜릿이에요. 홈파티 간식으로 나눠 먹거나 사무실·학교·유치원 구디백 나눔용으로 양이 넉넉해요. 가격 대비 양이 많아 아이들 선물로도 무난합니다.",
+      chk: "15,812원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 1개(평점 3.0)뿐이라 맛 후기는 더 쌓여야 알 수 있고, 유통기한은 상세페이지에 안내돼 있어 주문 전에 확인하세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmaschoco, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmaschoco, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 초콜릿 대용량") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 초콜릿") }
+      ],
+      tip: "작은 지퍼백을 준비해 두면 받자마자 나눠 담아 구디백으로 쓰기 편해요.",
+      keywords: ["크리스마스", "초콜릿", "간식", "대용량", "구디백", "홈파티", "선물", "알리"]
+    },
+    {
+      id: "xmaslolli", on: "today", cat: "food", catName: "식품·간식", cls: "food",
+      name: "크리스마스 이벤트 젤리 롤리팝 960g (60g × 16개입)",
+      brand: "마켓햇담 스토어 · 젤리 롤리팝 960g · 60g×16개 · 크리스마스 캐릭터 포장",
+      sum: "산타·눈사람·트리 모양 젤리 롤리팝 16개가 한 박스에. 홈파티 테이블에 세워 두면 사진이 잘 나오고 구디백 나눔용으로도 좋습니다.",
+      cardWhy: "마켓햇담 스토어 96.5% 긍정의 크리스마스 젤리 롤리팝 960g(16개입). 19,812원·무료배송·한국 발송이에요.",
+      price: "19,812원",
+      priceNote: "알리 19,812원(원가 20,500원, 신규 회원 전용 혜택가, 2026.12.24 확인) · 1인당 이 가격으로 1개 구매 가능 · 무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · 리뷰 0개 · 마켓햇담 스토어 96.5% 긍정",
+      specs: [
+        "크리스마스 젤리 롤리팝 960g (60g × 16개입)",
+        "산타·눈사람·트리 등 크리스마스 캐릭터 포장",
+        "마켓햇담 스토어 (4.6 | 누적판매 432) · 96.5% 긍정",
+        "무료배송 · 한국 발송 · 12월 25~30일 도착 예정 · 유통기한은 상세페이지 확인"
+      ],
+      why: "산타·눈사람·트리 모양 젤리 롤리팝이 한 박스에 16개 들어 있는 세트예요. 크리스마스 홈파티 테이블에 세워 두면 사진이 잘 나오고, 아이들 간식·구디백·반 친구 나눔용으로 한 번에 해결돼요.",
+      chk: "19,812원은 신규 회원 전용 혜택가라 1인당 1개만 살 수 있어요. 리뷰가 아직 없는 신상품이고, 유통기한 표기가 상세페이지에 있어 주문 전에 확인하세요. 60g 막대 사탕이라 어린아이는 보호자와 함께 드세요.",
+      cta: { label: "알리에서 보기", href: ALI.xmaslolli, aff: true },
+      links: [
+        { label: "알리익스프레스 제품 페이지", href: ALI.xmaslolli, primary: true },
+        { label: "G마켓에서 비슷한 상품 보기", href: GM("크리스마스 젤리 롤리팝") },
+        { label: "다나와 최저가 보기", href: D + encodeURIComponent("크리스마스 젤리 사탕") }
+      ],
+      tip: "박스를 그대로 선물 포장에 넣어도 예뻐요. 남는 건 지퍼백에 나눠 담아 두세요.",
+      keywords: ["크리스마스", "젤리", "롤리팝", "사탕", "간식", "구디백", "홈파티", "알리"]
+    },
+    {
+      id: "xmasairballoon", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "[오늘출발] 솔담 크리스마스 공중부양 대형 열기구 산타 행잉 장식 오너먼트 85cm",
       brand: "솔담 스토어 · 레드 85cm · 공중부양 열기구 + 산타 바스켓 · 천장 행잉",
       sum: "천장에 매달아 공중에 뜬 것처럼 연출하는 대형 열기구 오너먼트. 골드·레드 벌룬 아래 산타 바스켓이 달려 있어 트리 없이도 크리스마스 분위기를 채워 줍니다.",
@@ -830,7 +1039,7 @@
       keywords: ["크리스마스", "열기구", "오너먼트", "산타", "행잉장식", "천장장식", "솔담", "알리"]
     },
     {
-      id: "xmascarousel", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "xmascarousel", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "회전목마 크리스마스 오르골 스노우볼 LED 무드등",
       brand: "파인굿즈 스토어 · 회전목마 오르골 · 스노우볼 · LED 무드등 · 4가지 디자인",
       sum: "돌아가는 회전목마 안에 눈이 날리는 스노우볼 오르골. LED 무드등이 함께 켜져 선물·인테리어 소품으로 좋습니다.",
@@ -855,7 +1064,7 @@
       keywords: ["크리스마스", "오르골", "스노우볼", "회전목마", "LED무드등", "크리스마스소품", "인테리어"]
     },
     {
-      id: "xmaslantern", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      id: "xmaslantern", on: "past", cat: "tech", catName: "가전·테크", cls: "tech",
       name: "크리스마스 미니 랜턴 LED 워터볼 무드등 스노우볼 (눈사람/트리)",
       brand: "1103637139 Store · 미니 랜턴 LED 워터볼 · 눈사람/트리 2종 · 건전지식",
       sum: "랜턴 모양 유리 안에 눈사람·트리를 넣은 미니 LED 워터볼. 건전지로 켜서 어디든 놓을 수 있는 크리스마스 무드등입니다.",
@@ -880,7 +1089,7 @@
       keywords: ["크리스마스", "스노우볼", "워터볼", "LED무드등", "랜턴", "미니조명", "크리스마스소품"]
     },
     {
-      id: "xmasbookmusic", on: "today", cat: "tech", catName: "가전·테크", cls: "tech",
+      id: "xmasbookmusic", on: "past", cat: "tech", catName: "가전·테크", cls: "tech",
       name: "솔담 크리스마스 빈티지 북 LED 눈 내리는 뮤직박스 무드등 (50톤)",
       brand: "솔담 스토어 · 빈티지 북 LED 워터볼 뮤직박스 · 50톤 · 블랙/화이트",
       sum: "책을 펼친 모양의 액자 안에서 눈이 내리는 뮤직박스 무드등. 50톤 오르골 음악과 LED 불빛이 함께 나옵니다.",
@@ -905,7 +1114,7 @@
       keywords: ["크리스마스", "뮤직박스", "오르골", "LED무드등", "빈티지북", "워터볼", "크리스마스선물"]
     },
     {
-      id: "xmasnanoblock", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "xmasnanoblock", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "UB 크리스마스 트리 나노블럭 LED 뮤직박스 오르골 6종",
       brand: "UBAcc KR 공식 스토어 · 나노블럭 LED 뮤직박스 · 5가지 색상 · 14세 이상",
       sum: "미니 블록으로 크리스마스 트리를 조립하는 LED 뮤직박스 오르골. 직접 조립해 장식으로 두고 음악도 듣습니다.",
@@ -930,7 +1139,7 @@
       keywords: ["크리스마스", "나노블럭", "LED", "뮤직박스", "오르골", "조립", "크리스마스선물", "인테리어"]
     },
     {
-      id: "xmasornament52", on: "today", cat: "store", catName: "수납·정리", cls: "store",
+      id: "xmasornament52", on: "past", cat: "store", catName: "수납·정리", cls: "store",
       name: "꾸민뜰 크리스마스 트리 오너먼트 세트 오로라블랑 52p",
       brand: "꾸민뜰 · 오로라블랑 52p / 메리브레드 53p · 트리 꾸미기 소품 세트",
       sum: "트리에 매다는 오너먼트 52피스 세트. 메리브레드 53피스도 있어 트리 스타일대로 골라 꾸밀 수 있습니다.",
@@ -955,7 +1164,7 @@
       keywords: ["크리스마스", "오너먼트", "트리장식", "꾸민뜰", "52p", "트리꾸미기", "크리스마스소품"]
     },
     {
-      id: "xmastreeyoupan", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "xmastreeyoupan", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "유판 PE+PVC 혼합 고급 크리스마스 트리 무장식 (150/180/210cm)",
       brand: "YOUPAN Official Store · PE+PVC 혼합 · 무장식 · 150/180/210cm",
       sum: "PE와 PVC 가지를 섞어 만든 무장식 크리스마스 트리. 150·180·210cm 중 공간에 맞는 높이로 고릅니다.",
@@ -980,7 +1189,7 @@
       keywords: ["크리스마스", "트리", "크리스마스트리", "PE트리", "무장식트리", "유판", "150cm", "인테리어"]
     },
     {
-      id: "xmasbirch2", on: "today", cat: "life", catName: "생활·주방", cls: "life",
+      id: "xmasbirch2", on: "past", cat: "life", catName: "생활·주방", cls: "life",
       name: "[꾸민뜰] LED 자작나무 트리 카페 감성 인테리어 조명 (120/180/210cm)",
       brand: "꾸민뜰 · LED 자작나무 트리 · 120cm(어댑터 포함)·180·210cm",
       sum: "가지를 따라 LED가 켜지는 자작나무 모양 트리 조명. 창가나 거실 구석에 세워 두면 은은한 빛이 흐릅니다.",
