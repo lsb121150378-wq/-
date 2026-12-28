@@ -1480,7 +1480,7 @@ const app = document.getElementById('app');
     let w, h, cy, pair = false;
     if (type === 'wave') {
       w = 52 * s; h = 38 * s; cy = groundY - h * 0.42;
-      pair = m > 220 && Math.random() < 0.28;
+      pair = m > 320 && Math.random() < 0.25;
     } else if (type === 'rock') {
       w = 46 * s; h = 40 * s; cy = groundY - h * 0.46;
     } else {
@@ -1488,7 +1488,7 @@ const app = document.getElementById('app');
     }
     obstacles.push({ id: id, x: x, y: cy, w: w, h: h, type: type, seed: Math.random() * 6.28, flap: Math.random() * 6.28 });
     if (pair) {
-      obstacles.push({ id: id, x: x + w + 34 * s, y: cy, w: w, h: h, type: 'wave', seed: Math.random() * 6.28, flap: 0 });
+      obstacles.push({ id: id, x: x + w + 16 * s, y: cy, w: w, h: h, type: 'wave', seed: Math.random() * 6.28, flap: 0 });
     }
     lastWasGull = type === 'gull';
     let tGap;
