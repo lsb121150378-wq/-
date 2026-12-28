@@ -572,8 +572,8 @@ body {
   .wk-cue { font-size: 11px; }
 }
 
-/* new-game tweak: 긴 탭 힌트도 좌우로 잘리지 않게 */
-.tap-hint { max-width: calc(100vw - 24px); white-space: normal; text-align: center; line-height: 1.25; }
+/* new-game tweak: 긴 탭 힌트가 줄바꿈되지도, 좌우로 잘리지도 않게 */
+.tap-hint { width: max-content; max-width: calc(100vw - 24px); white-space: normal; text-align: center; line-height: 1.25; }
 </style>
 </head>
 <body>
