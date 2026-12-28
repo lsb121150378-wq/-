@@ -1552,6 +1552,7 @@ const app = document.getElementById('app');
     if (gstate !== 'playing') return false;
     const sl = slots[i];
     if (!sl || !sl.item) return false;
+    $.tapHint.classList.remove('show');
     const it = sl.item;
     if (it.type === 'chili') { onChili(sl); return 'chili'; }
     // scoop success

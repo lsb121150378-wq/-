@@ -1521,6 +1521,7 @@ const app = document.getElementById('app');
 
   function doTap() {
     if (gstate !== 'playing') return false;
+    $.tapHint.classList.remove('show');
     if (phase === 'count') { onFail('early'); return 'early'; }
     if (phase === 'zero') {
       const react = zeroAge;
