@@ -210,23 +210,36 @@
   .nb-emoji{flex:0 0 auto;font-size:15px;line-height:1;margin-left:auto}
   .nb-arrow{flex:0 0 auto;width:15px;height:15px;color:rgba(255,255,255,.9)}
 
-  /* ---------- 생활 꿀정보 연결 칩 (life.html) ---------- */
-  .life-chip{
-    display:flex;align-items:center;gap:8px;
-    margin:9px 0 0;padding:10px 13px;border-radius:13px;
-    background:var(--card);border:1px solid var(--line);
-    font-size:13px;font-weight:700;letter-spacing:-.2px;color:var(--ink-2);
-    box-shadow:0 1px 2px rgba(40,44,38,.04);
-    transition:border-color .15s,background .15s,color .15s,transform .12s;
+  /* ---------- 생활 꿀정보 배너 카드 (life.html) ---------- */
+  .life-banner{
+    display:flex;align-items:center;gap:14px;
+    margin:10px 0 6px;padding:16px 18px;border-radius:18px;
+    background:linear-gradient(135deg,#fff5ee 0%,#ffe4d5 58%,#ffd2bb 100%);
+    border:1.5px solid #f6b79f;
+    box-shadow:0 1px 2px rgba(40,44,38,.04), 0 16px 30px -22px rgba(224,65,30,.75);
+    transition:border-color .16s,box-shadow .16s,transform .12s;
   }
-  .life-chip:hover{border-color:#f6c9b9;background:var(--accent-soft);color:var(--accent-deep)}
-  .life-chip:active{transform:scale(.995)}
-  .life-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .life-chip .lc-ico{flex:0 0 auto;font-size:15px;line-height:1}
-  .life-chip .lc-txt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .life-chip .lc-sub{font-weight:600;color:var(--muted)}
-  .life-chip:hover .lc-sub{color:inherit}
-  .life-chip .lc-arrow{flex:0 0 auto;margin-left:auto;font-weight:800;opacity:.55}
+  .life-banner:hover{border-color:#ef9b7c;box-shadow:0 1px 2px rgba(40,44,38,.04), 0 20px 34px -22px rgba(224,65,30,.9)}
+  .life-banner:active{transform:scale(.995)}
+  .life-banner:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .life-banner .lb-ico{
+    flex:0 0 auto;width:52px;height:52px;border-radius:15px;
+    background:#fff;border:1px solid #ffd9c9;
+    display:grid;place-items:center;font-size:26px;line-height:1;
+    box-shadow:0 8px 16px -12px rgba(224,65,30,.7);
+  }
+  .life-banner .lb-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .life-banner .lb-title{font-size:19px;font-weight:800;letter-spacing:-.6px;line-height:1.25;color:#2a1d16}
+  .life-banner .lb-sub{font-size:12.5px;font-weight:600;letter-spacing:-.2px;line-height:1.45;color:#8a5b45}
+  .life-banner .lb-cta{
+    flex:0 0 auto;margin-left:auto;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    padding:10px 15px;border-radius:999px;
+    background:linear-gradient(145deg,#ff6b3d,#e8401b);color:#fff;
+    font-size:13.5px;font-weight:800;letter-spacing:-.2px;
+    box-shadow:0 8px 18px -12px rgba(224,64,27,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .life-banner .lb-arrow{font-size:14px;line-height:1;font-weight:800}
 
   /* ---------- filters ---------- */
   .filters{
@@ -484,7 +497,11 @@
     .npay-banner{margin-top:14px;padding:12px 13px;gap:9px;border-radius:14px}
     .nb-txt b{font-size:12.5px}
     .nb-txt span{font-size:11px}
-    .life-chip{margin-top:8px;padding:9px 12px;font-size:12.5px}
+    .life-banner{margin-top:9px;padding:13px 14px;gap:11px;border-radius:16px}
+    .life-banner .lb-ico{width:44px;height:44px;border-radius:13px;font-size:22px}
+    .life-banner .lb-title{font-size:16.5px;letter-spacing:-.5px}
+    .life-banner .lb-sub{font-size:11.5px;letter-spacing:-.15px}
+    .life-banner .lb-cta{padding:9px 12px;font-size:12.5px;gap:3px}
     .filters{position:static;padding:2px 0 14px;background:transparent}
     .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible}
     .chip{justify-content:center;padding:10px 8px;font-size:13px}
@@ -583,10 +600,13 @@
     <svg class="nb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
   </a>
 
-  <a class="life-chip" href="life.html" aria-label="생활 꿀정보 (청소·인강 무료체험) 보러가기">
-    <span class="lc-ico" aria-hidden="true">🏠</span>
-    <span class="lc-txt">생활 꿀정보 <span class="lc-sub">(청소·인강 무료체험)</span></span>
-    <span class="lc-arrow" aria-hidden="true">→</span>
+  <a class="life-banner" href="life.html" aria-label="생활 꿀정보 모음 (초등 인강 10일 무료체험 · 입주·이사청소 견적) 보러가기">
+    <span class="lb-ico" aria-hidden="true">🏠</span>
+    <span class="lb-txt">
+      <b class="lb-title">생활 꿀정보 모음</b>
+      <span class="lb-sub">초등 인강 10일 무료체험 · 입주·이사청소 견적</span>
+    </span>
+    <span class="lb-cta">보러가기 <span class="lb-arrow" aria-hidden="true">→</span></span>
   </a>
 
   <nav class="filters" aria-label="카테고리 필터">
