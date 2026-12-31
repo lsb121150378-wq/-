@@ -11,12 +11,26 @@
      life.html: pdl_src_day_{YYYYMMDD}_{ch}, pdl_src_total_{ch}, pdl_click_total_{ch}
                + pdl_today-{YYYY-MM-DD}, pdl_total-visits (페이지 전체 방문)
      ch = ig | th | yt | fb | blog | search | kakao | direct | etc
+          + 세부 채널(2026-12-31 추가, 플랫폼 합계에는 stats.html 에서 합산)
+            yt_pogeun | yt_chunsam | fb_pogeun | fb_chunsam |
+            ig_pogeun | ig_chunsam | ig_pickdeal | th_pickdeal
+          * 세부 코드는 자기 카운터 1개만 올립니다(상위 플랫폼 카운터는 따로 올리지 않음 → 중복 없음).
+          * stats.html 이 플랫폼 합계 = 기본 코드 + 세부 코드 로 계산합니다.
 */
 (function () {
   "use strict";
   var API = "https://abacus.jasoncameron.dev";
   var NS = "pickdeal-deals";
-  var CH = ["ig", "th", "yt", "fb", "blog", "search", "kakao", "direct", "etc"];
+  var CH = ["ig", "th", "yt", "fb", "blog", "search", "kakao", "direct", "etc",
+            "yt_pogeun", "yt_chunsam", "fb_pogeun", "fb_chunsam",
+            "ig_pogeun", "ig_chunsam", "ig_pickdeal", "th_pickdeal"];
+  /* 세부 코드 -> 상위 플랫폼 (여기 없는 값은 기존 플랫폼 매핑으로 넘어감) */
+  var SUB = {
+    yt_pogeun: "yt", yt_chunsam: "yt",
+    fb_pogeun: "fb", fb_chunsam: "fb",
+    ig_pogeun: "ig", ig_chunsam: "ig", ig_pickdeal: "ig",
+    th_pickdeal: "th"
+  };
 
   try {
     if (!window.fetch) return;
@@ -58,10 +72,23 @@
       return String(v).trim().toLowerCase();
     }
 
+    /* 세부 채널 코드 판별 (yt_pogeun, youtube-pogeun, ig_chunsam, insta_pickdeal 등 허용) */
+    function subCode(t) {
+      if (Object.prototype.hasOwnProperty.call(SUB, t)) return t;
+      var m = /^(yt|youtube|youtu|fb|facebook|meta|ig|insta|instagram|th|thread|threads)_(pogeun|pogeunnyang|chunsam|chunsam_alley|pickdeal)$/.exec(t);
+      if (!m) return "";
+      var p = m[1], base = (p === "fb" || p === "facebook" || p === "meta") ? "fb" : (p === "ig" || p === "insta" || p === "instagram") ? "ig" : (p === "th" || p === "thread" || p === "threads") ? "th" : "yt";
+      var w = m[2], who = w.indexOf("pogeun") === 0 ? "pogeun" : w.indexOf("chunsam") === 0 ? "chunsam" : "pickdeal";
+      var code = base + "_" + who;
+      return Object.prototype.hasOwnProperty.call(SUB, code) ? code : "";
+    }
+
     /* ?src= / ?utm_source= 값 매핑 */
     function mapToken(v) {
       var t = String(v || "").toLowerCase().replace(/[\s\-.]+/g, "_");
       if (!t) return "";
+      var sc = subCode(t);
+      if (sc) return sc;
       if (/^(ig|insta)/.test(t)) return "ig";
       if (/^(th|thread)/.test(t)) return "th";
       if (/^(yt|youtu)/.test(t)) return "yt";

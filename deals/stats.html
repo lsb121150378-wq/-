@@ -78,11 +78,17 @@
   .ch-name{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink-2)}
   .ch-dot{width:8px;height:8px;border-radius:50%;background:#d8d2c6;flex:0 0 auto}
   .ch-name.hot .ch-dot{background:var(--accent)}
+  .sub-code{display:block;margin:1px 0 0 15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:#9aa094}
+  #subTable{min-width:300px}
+  #subTable th,#subTable td{padding-left:8px;padding-right:8px}
+  #subTable thead th{font-size:10.5px;letter-spacing:-.2px}
+  #subTable .sub-code{font-size:10px}
   .muted{color:#b3b8ae;font-weight:600}
   .note{margin:10px 2px 0;font-size:11.5px;line-height:1.65;color:#8b9187;letter-spacing:-.05px}
   /* 권장 링크 */
   .links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .link-item{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 13px;box-shadow:var(--shadow)}
+  .link-head{font-size:12px;font-weight:800;color:#8b9187;padding:8px 2px 0;letter-spacing:-.1px}
   .link-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .link-top b{font-size:13.5px;letter-spacing:-.2px}
   .link-top .tag{font-size:10.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border:1px solid #ffdccf;border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -186,7 +192,26 @@
         </tfoot>
       </table>
     </div>
-    <p class="note">상품 클릭은 같은 방문(브라우저 세션)에서 채널별로 처음 누른 상품 링크 1건만 셉니다. 같은 세션에서 새로고침해도 방문 수는 한 번만 올라갑니다.</p>
+    <p class="note">상품 클릭은 같은 방문(브라우저 세션)에서 채널별로 처음 누른 상품 링크 1건만 셉니다. 같은 세션에서 새로고침해도 방문 수는 한 번만 올라갑니다. 플랫폼 합계(유튜브·페이스북·인스타그램·스레드)에는 아래 세부 채널 값이 함께 더해져 있습니다.</p>
+  </section>
+
+  <section class="block" aria-labelledby="subTitle">
+    <div class="block-head">
+      <h2 id="subTitle">세부 채널별 유입</h2>
+      <span class="hint">포근냥 · 춘삼이 · 픽딜 구분 · 오늘 / 누적 / 상품 클릭</span>
+    </div>
+    <div class="table-wrap">
+      <table id="subTable">
+        <thead>
+          <tr><th>세부 채널</th><th class="num">오늘</th><th class="num">누적</th><th class="num">상품 클릭</th></tr>
+        </thead>
+        <tbody id="subBody"></tbody>
+        <tfoot>
+          <tr><td>세부 합계</td><td class="num" id="subFootToday">–</td><td class="num" id="subFootTotal">–</td><td class="num" id="subFootClick">–</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">각 세부 채널은 자기 카운터 하나만 올립니다. 그래서 위 플랫폼 표의 값 = 기본 코드(예: <code>?src=yt</code>) + 세부 코드(<code>yt_pogeun</code>·<code>yt_chunsam</code>) 합계이고, 이 표의 세부 합계는 플랫폼 표에 이미 포함된 값이라 다시 더하지 않습니다.</p>
   </section>
 
   <section class="block" aria-labelledby="pageTitle">
@@ -216,6 +241,8 @@
       <h2>링크에 붙는 표시 정리</h2>
       <ul>
         <li><code>?src=ig</code> 인스타그램 · <code>?src=th</code> 스레드 · <code>?src=yt</code> 유튜브 · <code>?src=fb</code> 페이스북 · <code>?src=blog</code> 블로그 · <code>?src=kakao</code> 카카오</li>
+        <li><b>세부 채널</b>: <code>?src=yt_pogeun</code> 유튜브·포근냥 · <code>?src=yt_chunsam</code> 유튜브·춘삼이 · <code>?src=fb_pogeun</code> 페북·포근냥 · <code>?src=fb_chunsam</code> 페북·춘삼이 · <code>?src=ig_pogeun</code> 인스타·포근냥 · <code>?src=ig_chunsam</code> 인스타·춘삼이 · <code>?src=ig_pickdeal</code> 인스타·픽딜 · <code>?src=th_pickdeal</code> 스레드·픽딜</li>
+        <li>세부 채널 값은 따로 집계되면서 해당 플랫폼 합계(예: 유튜브 = <code>yt</code> + <code>yt_pogeun</code> + <code>yt_chunsam</code>)에도 들어갑니다. <code>yt-pogeun</code>, <code>insta_pickdeal</code>처럼 대시·별칭으로 적어도 같은 세부 코드로 잡힙니다.</li>
         <li>표시가 없는 기본 주소(<code>/deals/</code>, <code>/deals/life.html</code>)는 <b>직접</b> 유입으로 셉니다.</li>
         <li>표시가 없어도 <code>document.referrer</code>로 인스타·스레드·유튜브·페북·블로그·검색(구글·네이버·다음·빙)에서 온 게 잡히면 그 채널로 자동 분류됩니다.</li>
         <li>목록에 없는 <code>?src=</code> 값은 <b>기타</b>로 셉니다. 예전에 이미 만들어 둔 링크는 그대로 두어도 괜찮습니다.</li>
@@ -236,7 +263,7 @@
   var API = "https://abacus.jasoncameron.dev";
   var NS = "pickdeal-deals";
   var BASE = "https://lsb121150378-wq.github.io/-/deals/";
-  var CACHE_KEY = "pd_stats_cache_v1";
+  var CACHE_KEY = "pd_stats_cache_v2";
   var CACHE_TTL = 45000;          /* 45초 안에 다시 열면 저장값 재사용 */
   var WIN = 10000, MAX_PER_WIN = 26, MAX_ACTIVE = 4;
 
@@ -252,6 +279,18 @@
     { id: "etc",    name: "기타",       emoji: "📌" }
   ];
 
+  /* 세부 채널 (2026-12-31 추가, track.js 의 SUB 와 같은 코드) — base = 위 CHANNELS 의 상위 플랫폼 id */
+  var SUBCHANNELS = [
+    { id: "yt_pogeun",   base: "yt", name: "유튜브 · 포근냥", emoji: "▶️" },
+    { id: "yt_chunsam",  base: "yt", name: "유튜브 · 춘삼이", emoji: "▶️" },
+    { id: "fb_pogeun",   base: "fb", name: "페북 · 포근냥",   emoji: "👍" },
+    { id: "fb_chunsam",  base: "fb", name: "페북 · 춘삼이",   emoji: "👍" },
+    { id: "ig_pogeun",   base: "ig", name: "인스타 · 포근냥", emoji: "📸" },
+    { id: "ig_chunsam",  base: "ig", name: "인스타 · 춘삼이", emoji: "📸" },
+    { id: "ig_pickdeal", base: "ig", name: "인스타 · 픽딜",   emoji: "📸" },
+    { id: "th_pickdeal", base: "th", name: "스레드 · 픽딜",   emoji: "🧵" }
+  ];
+
   var LINKS = [
     { title: "인스타그램 · 오늘의 꿀템", badge: "릴스·피드·스토리", short: "https://tinyurl.com/2bux6a3v", full: BASE + "?src=ig" },
     { title: "스레드 · 오늘의 꿀템",       badge: "스레드 게시글",   short: "https://tinyurl.com/25hv5e7c", full: BASE + "?src=th" },
@@ -260,6 +299,16 @@
     { title: "블로그 · 오늘의 꿀템",       badge: "네비게이터·디지털 해결사 본문", short: "https://tinyurl.com/2cy9lqsq", full: BASE + "?src=blog" },
     { title: "스레드 · 생활 꿀정보",       badge: "life.html",       short: "https://tinyurl.com/29yfpnhy", full: BASE + "life.html?src=th" },
     { title: "카카오 · 오늘의 꿀템",       badge: "카톡 공유",       short: "https://tinyurl.com/24ldq2pw", full: BASE + "?src=kakao" },
+    { heading: "🔎 세부 채널 링크 (포근냥 · 춘삼이 · 픽딜)" },
+    { title: "유튜브 · 포근냥",           badge: "포근냥 하우스",   short: "https://tinyurl.com/25hmp7sj", full: BASE + "?src=yt_pogeun" },
+    { title: "유튜브 · 춘삼이",           badge: "춘삼이네",         short: "https://tinyurl.com/2a3jgnc8", full: BASE + "?src=yt_chunsam" },
+    { title: "페북 · 포근냥",             badge: "세부 채널",       short: "https://tinyurl.com/2cqp2my3", full: BASE + "?src=fb_pogeun" },
+    { title: "페북 · 춘삼이",             badge: "세부 채널",       short: "https://tinyurl.com/2bstgdk6", full: BASE + "?src=fb_chunsam" },
+    { title: "인스타 · 포근냥",           badge: "세부 채널",       short: "https://tinyurl.com/22uvc2qk", full: BASE + "?src=ig_pogeun" },
+    { title: "인스타 · 춘삼이",           badge: "세부 채널",       short: "https://tinyurl.com/29asmls5", full: BASE + "?src=ig_chunsam" },
+    { title: "인스타 · 픽딜",             badge: "세부 채널",       short: "https://tinyurl.com/29hoy9yu", full: BASE + "?src=ig_pickdeal" },
+    { title: "스레드 · 픽딜",             badge: "세부 채널",       short: "https://tinyurl.com/2d5p6g4m", full: BASE + "?src=th_pickdeal" },
+    { heading: "🛠 그 밖의 링크" },
     { title: "통계 확인 페이지",           badge: "이 화면",         short: "https://tinyurl.com/23295btx", full: BASE + "stats.html" }
   ];
 
@@ -295,13 +344,14 @@
   addKey("total-visits");            /* deals/ 누적 방문 (기존 카운터 키) */
   addKey("pdl_today-" + dayDash);    /* life.html 오늘 방문 */
   addKey("pdl_total-visits");        /* life.html 누적 방문 */
-  CHANNELS.forEach(function (c) {
-    addKey("pd_src_day_" + day + "_" + c.id);
-    addKey("pd_src_total_" + c.id);
-    addKey("pd_click_total_" + c.id);
-    addKey("pdl_src_day_" + day + "_" + c.id);
-    addKey("pdl_src_total_" + c.id);
-    addKey("pdl_click_total_" + c.id);
+  var ALL_IDS = CHANNELS.map(function (c) { return c.id; }).concat(SUBCHANNELS.map(function (s) { return s.id; }));
+  ALL_IDS.forEach(function (id) {
+    addKey("pd_src_day_" + day + "_" + id);
+    addKey("pd_src_total_" + id);
+    addKey("pd_click_total_" + id);
+    addKey("pdl_src_day_" + day + "_" + id);
+    addKey("pdl_src_total_" + id);
+    addKey("pdl_click_total_" + id);
   });
 
   /* ---------- 상태 ---------- */
@@ -408,12 +458,34 @@
     keys.forEach(function (k) { var v = val(k); if (v != null) s += v; });
     return s;
   }
-  function keysFor(prefix, kind) {
-    return CHANNELS.map(function (c) {
-      if (kind === "day") return prefix + "src_day_" + day + "_" + c.id;
-      if (kind === "total") return prefix + "src_total_" + c.id;
-      return prefix + "click_total_" + c.id;
+  function keysForIds(prefix, ids, kind) {
+    return ids.map(function (id) {
+      if (kind === "day") return prefix + "src_day_" + day + "_" + id;
+      if (kind === "total") return prefix + "src_total_" + id;
+      return prefix + "click_total_" + id;
     });
+  }
+  /* 플랫폼 하나 = 기본 코드 + 그 아래 세부 채널 코드 (track.js 는 세부 코드만 올리므로 합쳐서 표시) */
+  function idsFor(baseId) {
+    var ids = [baseId];
+    SUBCHANNELS.forEach(function (s) { if (s.base === baseId) ids.push(s.id); });
+    return ids;
+  }
+  function keysFor(prefix, kind, ids) {
+    return keysForIds(prefix, ids || ALL_IDS, kind);
+  }
+  function sumOrNull(keys) {
+    var any = false, s = 0;
+    keys.forEach(function (k) { var v = val(k); if (v != null) { any = true; s += v; } });
+    return any ? s : null;
+  }
+  /* 한 채널(또는 세부 채널)의 deals + life 합산 값 */
+  function totalOf(ids) {
+    return {
+      today: sumOrNull(keysForIds("pd_", ids, "day").concat(keysForIds("pdl_", ids, "day"))),
+      total: sumOrNull(keysForIds("pd_", ids, "total").concat(keysForIds("pdl_", ids, "total"))),
+      click: sumOrNull(keysForIds("pd_", ids, "click").concat(keysForIds("pdl_", ids, "click")))
+    };
   }
   var DEALS = { day: keysFor("pd_", "day"), total: keysFor("pd_", "total"), click: keysFor("pd_", "click") };
   var LIFE = { day: keysFor("pdl_", "day"), total: keysFor("pdl_", "total"), click: keysFor("pdl_", "click") };
@@ -451,6 +523,26 @@
       chEls[c.id] = { row: row, fill: fill, val: v, nm: nm, tdDay: td1, tdTot: td2, tdClk: td3 };
     });
 
+    /* 세부 채널 표 뼈대 */
+    var sbody = document.getElementById("subBody");
+    sbody.innerHTML = "";
+    SUBCHANNELS.forEach(function (s) {
+      var trr = document.createElement("tr");
+      var td0 = document.createElement("td");
+      var nm = document.createElement("span"); nm.className = "ch-name";
+      var dot = document.createElement("span"); dot.className = "ch-dot";
+      var lab = document.createElement("b"); lab.textContent = s.emoji + " " + s.name;
+      nm.appendChild(dot); nm.appendChild(lab);
+      var code = document.createElement("span"); code.className = "sub-code"; code.textContent = "?src=" + s.id;
+      td0.appendChild(nm); td0.appendChild(code);
+      var sd1 = document.createElement("td"); sd1.className = "num";
+      var sd2 = document.createElement("td"); sd2.className = "num";
+      var sd3 = document.createElement("td"); sd3.className = "num";
+      trr.appendChild(td0); trr.appendChild(sd1); trr.appendChild(sd2); trr.appendChild(sd3);
+      sbody.appendChild(trr);
+      chEls["sub_" + s.id] = { nm: nm, tdDay: sd1, tdTot: sd2, tdClk: sd3 };
+    });
+
     /* 페이지별 표 뼈대 */
     var pb = document.getElementById("pageBody");
     pb.innerHTML = "";
@@ -472,6 +564,12 @@
     var ul = document.getElementById("linkList");
     ul.innerHTML = "";
     LINKS.forEach(function (L) {
+      if (L.heading) {
+        var lh = document.createElement("li");
+        lh.className = "link-head"; lh.textContent = L.heading;
+        ul.appendChild(lh);
+        return;
+      }
       var li = document.createElement("li");
       li.className = "link-item";
       var top = document.createElement("div"); top.className = "link-top";
@@ -497,6 +595,13 @@
   }
 
   function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function setNumCell(td, v) {
+    if (!td) return;
+    td.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = fmt(v);
+    if ((v || 0) === 0) b.className = "muted";
+    td.appendChild(b);
+  }
 
   function render() {
     /* 요약 카드 */
@@ -514,15 +619,10 @@
     setText(document.getElementById("sumTodayNote"), "오늘의 꿀템 " + fmt(dToday) + " · 생활 꿀정보 " + fmt(lToday));
     setText(document.getElementById("sumTotalNote"), "오늘의 꿀템 " + fmt(dTotal) + " · 생활 꿀정보 " + fmt(lTotal));
 
-    /* 채널별 값 */
+    /* 채널별 값 — 플랫폼 합계 = 기본 코드 + 그 아래 세부 채널 코드 (중복 없이 합산) */
     var rows = CHANNELS.map(function (c) {
-      var dd = val("pd_src_day_" + day + "_" + c.id), ld = val("pdl_src_day_" + day + "_" + c.id);
-      var dt = val("pd_src_total_" + c.id), lt = val("pdl_src_total_" + c.id);
-      var dc = val("pd_click_total_" + c.id), lc = val("pdl_click_total_" + c.id);
-      var today = (dd != null || ld != null) ? (dd || 0) + (ld || 0) : null;
-      var total = (dt != null || lt != null) ? (dt || 0) + (lt || 0) : null;
-      var click = (dc != null || lc != null) ? (dc || 0) + (lc || 0) : null;
-      return { c: c, today: today, total: total, click: click };
+      var t = totalOf(idsFor(c.id));
+      return { c: c, today: t.today, total: t.total, click: t.click };
     });
 
     var maxTot = 0;
@@ -545,23 +645,38 @@
 
       /* 표 */
       e.nm.className = "ch-name" + (r.total === maxTot && maxTot > 0 ? " hot" : "");
-      e.tdDay.innerHTML = "";
-      var b1 = document.createElement("b"); b1.textContent = fmt(r.today);
-      if ((r.today || 0) === 0) b1.className = "muted";
-      e.tdDay.appendChild(b1);
-      e.tdTot.innerHTML = "";
-      var b2 = document.createElement("b"); b2.textContent = fmt(r.total);
-      if ((r.total || 0) === 0) b2.className = "muted";
-      e.tdTot.appendChild(b2);
-      e.tdClk.innerHTML = "";
-      var b3 = document.createElement("b"); b3.textContent = fmt(r.click);
-      if ((r.click || 0) === 0) b3.className = "muted";
-      e.tdClk.appendChild(b3);
+      setNumCell(e.tdDay, r.today);
+      setNumCell(e.tdTot, r.total);
+      setNumCell(e.tdClk, r.click);
     });
 
     setText(document.getElementById("chFootToday"), anyToday ? fmt(sumToday) : "–");
     setText(document.getElementById("chFootTotal"), anyTotal ? fmt(sumTotal) : "–");
     setText(document.getElementById("chFootClick"), anyClick ? fmt(sumClick) : "–");
+
+    /* 세부 채널별 값 */
+    var subRows = SUBCHANNELS.map(function (s) {
+      var t = totalOf([s.id]);
+      return { s: s, today: t.today, total: t.total, click: t.click };
+    });
+    var maxSub = 0;
+    subRows.forEach(function (r) { if (r.total != null && r.total > maxSub) maxSub = r.total; });
+    var subToday = 0, subTotal = 0, subClick = 0;
+    var anySubToday = false, anySubTotal = false, anySubClick = false;
+    subRows.forEach(function (r) {
+      var e = chEls["sub_" + r.s.id];
+      if (!e) return;
+      if (r.today != null) { subToday += r.today; anySubToday = true; }
+      if (r.total != null) { subTotal += r.total; anySubTotal = true; }
+      if (r.click != null) { subClick += r.click; anySubClick = true; }
+      e.nm.className = "ch-name" + (r.total === maxSub && maxSub > 0 ? " hot" : "");
+      setNumCell(e.tdDay, r.today);
+      setNumCell(e.tdTot, r.total);
+      setNumCell(e.tdClk, r.click);
+    });
+    setText(document.getElementById("subFootToday"), anySubToday ? fmt(subToday) : "–");
+    setText(document.getElementById("subFootTotal"), anySubTotal ? fmt(subTotal) : "–");
+    setText(document.getElementById("subFootClick"), anySubClick ? fmt(subClick) : "–");
 
     var dd2 = sumKeys(DEALS.day), dt2 = sumKeys(DEALS.total), dc2 = sumKeys(DEALS.click);
     var ld2 = sumKeys(LIFE.day), lt2 = sumKeys(LIFE.total), lc2 = sumKeys(LIFE.click);
