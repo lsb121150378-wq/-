@@ -2,6 +2,9 @@
    - deals/index.html, deals/life.html 공용 경량 스크립트 (외부 라이브러리 없음)
    - 기존 방문자 카운터와 같은 무료 카운터(abacus.jasoncameron.dev) · 같은 네임스페이스(pickdeal-deals) 사용
    - 실패해도 페이지 본문·링크 이동·기존 #visitBadge 에 전혀 영향을 주지 않도록 전부 try/catch 로 감쌌습니다.
+   - 본인 기기 영구 제외 (2027-01-01): ?me=1 로 한 번 열면 이 도메인 localStorage 에 pd_exclude_me=1 저장
+     → 같은 도메인의 deals/index.html · deals/life.html 모두에서 방문·클릭 등 어떤 /hit/ 도 보내지 않음.
+     ?me=0 으로 열면 해제. (같은 GitHub Pages 도메인이라 한 번만 열어도 두 페이지에 적용됨)
    - abacus 는 GET /hit/{ns}/{key} 로만 증가합니다(POST/sendBeacon 은 문서 페이지로 308 리다이렉트되므로 사용하지 않음).
    - 개인정보(IP 포함 어떤 식별자도) 를 저장하거나 전송하지 않습니다. 채널 분류값만 숫자 카운터를 올립니다.
 
@@ -33,6 +36,24 @@
   };
 
   try {
+    /* ---------- 본인 기기 영구 제외 (?me=1 설정 / ?me=0 해제) ---------- */
+    var EXCLUDE_KEY = "pd_exclude_me";
+    try {
+      var meM = /[?&]me=([^&#]*)/i.exec(String(location.search || ""));
+      if (meM) {
+        var mv = String(meM[1] || "").trim().toLowerCase();
+        if (mv === "1" || mv === "true" || mv === "on" || mv === "yes") {
+          window.localStorage.setItem(EXCLUDE_KEY, "1");
+        } else if (mv === "0" || mv === "false" || mv === "off" || mv === "no") {
+          window.localStorage.removeItem(EXCLUDE_KEY);
+        }
+      }
+    } catch (e) {}
+    var excludedMe = false;
+    try { excludedMe = window.localStorage.getItem(EXCLUDE_KEY) === "1"; } catch (e) {}
+    /* 제외 중이면 어떤 카운터(/hit/)도 보내지 않는다 — 클릭 리스너도 붙이지 않음 */
+    if (excludedMe) return;
+
     if (!window.fetch) return;
 
     var path = String(location.pathname || "");
